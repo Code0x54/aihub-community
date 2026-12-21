@@ -47,6 +47,7 @@ shutil.copyfile(source / "runtime.lock", out / "requirements.lock")
 for name in (
     "desktop.py",
     "upgrade.py",
+    "updates.py",
     "desk_worker.py",
     "preferences.py",
     "manage.py",

@@ -61,9 +61,37 @@ const L = (() => {
         const summary=document.createElement("summary");
         summary.textContent=text("about");
         details.append(summary);
-        for(const line of ["AI Hub Community 0.2.4",text("platform"),text("privacyNotice")]){
+        for(const line of ["AI Hub Community 0.2.5",text("platform"),text("privacyNotice")]){
           const p=document.createElement("p");p.textContent=line;details.append(p)
         }
+        const controls=document.createElement("div");
+        controls.className="updates";
+        const label=document.createElement("label"),toggle=document.createElement("input");
+        toggle.type="checkbox";toggle.id="automaticUpdates";
+        label.append(toggle," "+text("updateAuto"));
+        const check=document.createElement("button"),hint=document.createElement("span");
+        check.type="button";check.textContent=text("updateNow");check.id="checkUpdates";
+        hint.role="status";
+        controls.append(label,check,hint);
+        let timer;
+        async function update(action="status"){
+          clearTimeout(timer);
+          check.disabled=toggle.disabled=true;
+          try{
+            const s=await call({op:"updates",action});
+            if(typeof s.enabled!=="boolean")return;
+            if(!controls.isConnected)details.append(controls);
+            toggle.checked=s.enabled;
+            const state=["now","on"].includes(action)?"checking":s.state;
+            hint.textContent=state==="idle"?"":text("update_"+state);
+            check.disabled=!s.enabled||["checking","ready"].includes(state);
+            if(state==="checking" && details.open)timer=setTimeout(()=>update(),1000);
+          }catch{hint.textContent=text("update_failed");check.disabled=false}
+          finally{toggle.disabled=false}
+        }
+        details.ontoggle=()=>{if(details.open)update();else clearTimeout(timer)};
+        toggle.onchange=()=>update(toggle.checked?"on":"off");
+        check.onclick=()=>update("now");
         box.prepend(details);
         const upgrade=document.createElement("a");
         upgrade.className="upgrade";

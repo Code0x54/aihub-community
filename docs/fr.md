@@ -1,8 +1,8 @@
 # AI Hub Community · Français
 
-[**Télécharger pour Windows · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+[**Télécharger pour Windows · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
 
-Mise à jour ? Fermez l’application et sélectionnez le dossier actuel. Ouvrez Pro dans l’application et gardez l’onglet ouvert. Pro se lance automatiquement dès confirmation du paiement. Ouvrez Pro dans Community 0.2.4 avec le même compte Google. Pour la version 0.2.3, lancez la mise à jour dans le dossier actuel. Vos projets et paramètres MCP sont conservés.
+Pour les versions 0.2.3 et 0.2.4, fermez AI Hub et installez la mise à jour dans le même dossier. À partir de la version 0.2.5, l’application Windows vérifie les mises à jour signées sur GitHub une fois par jour au démarrage. Ouvrez Pro dans l’application et gardez l’onglet ouvert. Pro se lance automatiquement dès confirmation du paiement.
 
 SHA256SUMS concerne uniquement le fichier EXE distinct. Pour vérifier le ZIP du code source, utilisez la somme de contrôle fournie séparément avec l’archive.
 
@@ -64,7 +64,7 @@ Puis-je travailler hors ligne ? Oui. En cas d’échec, fermez les sessions, vé
 
 La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
 
-## Notes de version · 0.2.4
+## Notes de version · 0.2.5
 
 Huit langues, validation locale et aperçu du programme d’installation Windows.
 

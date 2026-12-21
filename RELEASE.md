@@ -1,19 +1,17 @@
-# AI Hub Community 0.2.4 · Windows preview
+# AI Hub Community 0.2.5 · Windows 11 x64
 
-The CLI and stdio server provide local project records, search, version checks, human review and an audit history. A replacement proposal preserves earlier review history. Backup and recovery cover the full store. Export covers one project.
+[Download AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [Checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.5)
 
-[Download Community for Windows 11 x64](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe). Setup verifies downloads from NuGet and PyPI. After installation, local use works offline. External AI clients, models and Pro are optional and distributed separately.
+**Upgrading from 0.2.3 or 0.2.4?** Back up MyHub, exit AI Hub, run this installer once and choose the existing folder containing Community.id and MyHub. Select **Install or repair**. Keep the same folder for your records, local MCP profiles and optional Pro module. First-time installation needs an internet connection for Python and dependencies.
 
-The Windows desktop now opens Pro automatically after verified payment. The local core and paid module remain at 0.2.3. The data schema remains at version 3.
+**0.2.3·0.2.4 사용자**는 MyHub를 백업하고 앱을 종료한 뒤 기존 폴더에 한 번만 설치하세요. 0.2.5부터 시작 메뉴나 Start.exe로 실행하면 GitHub에서 업데이트를 확인합니다. 작업 중 다운로드가 끝나면 작업실을 종료하고 다시 실행할 때 적용됩니다. 앱 정보에서 자동 확인을 끄거나 직접 확인할 수 있습니다.
 
-The unsigned EXE is published with [checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.4). The custom source ZIP has its own digest. Automatic GitHub archives may have different byte representations.
+## Automatic desktop updates
 
-## Windows installer preview
+- Start AI Hub from the Windows shortcut or Start.exe. After a successful check it waits 24 hours before checking again at startup. Open About to check now or switch off automatic updates.
+- The launcher verifies an Ed25519 signature and the download digest. An offline PC can still start the existing version. Close earlier workspaces with Exit, including any Pro windows. An update that arrives after startup waits until the next launch.
+- Only compatible Windows desktop files can be replaced. Changes to program files pause installation. The updater saves the previous bytes and recovers an interrupted file replacement before opening the workspace. It does not migrate databases, change MCP settings, or replace the Python environment. Core 0.2.3 and schema 3 are unchanged.
+- The installer is an unsigned Windows preview. The update signature is separate from Windows Authenticode. Other operating systems and source installations do not receive automatic updates.
+- AIHub-Desktop.zip and AIHub-Update.json are for the updater. Use the EXE for installation. Keep the installer for removal.
 
-Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
-
-[Install](docs/en.md) · [Verify the executable](SHA256SUMS) · [Changes](CHANGELOG.md) · [Known limitations](SUPPORT.md)
-
-Keep the installer for removal. If you have the official Community 0.2.3 Windows installation, back up MyHub and close the app. Choose the same folder and click **Install or repair** once. Existing records and dedicated MCP settings remain in place. For other builds use a separate folder.
-
-Start Community and choose **Open or upgrade to Pro**. Keep the app open during checkout. If you have already paid, use the same Google account. After verification the optional module opens automatically in a new tab. Canceled or expired access leaves Community available. Only the desktop has changed version.
+[Setup](docs/en.md) · [Privacy](PRIVACY.md) · [Help](SUPPORT.md)

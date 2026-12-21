@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.5 · Windows desktop
+
+- Check GitHub for signed desktop updates at startup and apply them when all previous windows have exited.
+- Add a switch and an on-demand check under About. Protect edits and recover interrupted writes.
+- Offer an in-place installer for the published 0.2.3 and 0.2.4 Windows releases.
+
+
 ## 0.2.4 · Windows desktop
 
 - Update the published 0.2.3 installer in place and keep MyHub and MCP profiles.

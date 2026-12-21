@@ -54,6 +54,9 @@ def dispatch(x):
         return {"error": "RECOVERY_REQUIRED"}
     python = safe(root / "runtime" / PYTHON)
     marker = safe(root / "installation.json")
+    if op == "updates" and sys.platform == "win32" and root == kit / "MyHub" and marker.is_file() and (kit / "desktop-release.json").is_file():
+        import updates
+        return updates.status(x.get("action"))
     if op == "upgrade" and root == kit / "MyHub" and marker.is_file() and python.is_file():
         import upgrade
         return upgrade.handle(x, http.server_port, python)

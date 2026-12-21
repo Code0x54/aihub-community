@@ -1,8 +1,8 @@
 # AI Hub Community · 简体中文
 
-[**下载 Windows 版 · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
+[**下载 Windows 版 · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
 
-更新时请关闭应用并选择原安装文件夹。 请从应用中打开 Pro 并保留该标签页。确认付款后将自动打开 Pro。 在 Community 0.2.4 中打开 Pro 并使用同一 Google 账号登录。使用 0.2.3 时，请在原安装目录更新一次。项目和 MCP 设置将保留。
+使用 0.2.3 或 0.2.4 时，请退出 AI Hub 并在原目录更新一次。从 0.2.5 起，Windows 版启动时每天检查一次 GitHub 上的签名更新。 请从应用中打开 Pro 并保留该标签页。确认付款后将自动打开 Pro。
 
 SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的独立校验值验证压缩包。
 
@@ -64,7 +64,7 @@ SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的�
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-## 发行说明 · 0.2.4
+## 发行说明 · 0.2.5
 
 提供八种界面语言、本地审核和 Windows 安装程序预览版。
 

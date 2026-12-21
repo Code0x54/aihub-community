@@ -791,6 +791,10 @@ dialog .formerror:empty {display:none}
 .supportInfo summary{cursor:pointer;padding:.45rem .8rem}
 .supportInfo p{padding:0 1rem;margin:.5rem 0 1rem;text-align:left}
 .supportInfo summary:focus-visible{outline:3px solid #6245c8}
+.supportInfo .updates{display:grid;gap:.7rem;padding:1rem;text-align:left;border-top:1px solid #ced6ea}
+.updates label{display:flex;align-items:center;gap:.6rem}
+.updates input[type=checkbox]{width:1.25rem;height:1.25rem;accent-color:#6245c8}
+.updates button{justify-self:start;border:1px solid #c1c5e3;background:#f2f1ff;color:#382593;padding:.5rem .9rem;border-radius:8px}
 
 /* CSS zoom can leave the viewport wide while the review area narrows. */
 .layout main {container-type:inline-size}

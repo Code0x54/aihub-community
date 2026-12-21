@@ -1,5 +1,7 @@
 # Your data
 
+On Windows, Start.exe checks GitHub Releases for a signed desktop update at launch, once per day after a successful check. GitHub and its release CDN receive standard web requests including your IP address. These requests carry no project records, account credentials or MCP settings. Clear **Automatic updates from GitHub** under About to stop future automatic checks and installation. Local work remains available offline.
+
 AI Hub runs on your PC. No vendor account, analytics, update polling or cloud service is required. The desktop uses a local browser and a temporary loopback address. The CLI and MCP server use local files. Treat the workspace URL as private.
 
 Records, review reasons, history, settings, client profiles and backups may contain sensitive information. MyHub/data contains the original database. MyHub/recovered-* contains restored copies. Profiles are under MyHub/connections. Protect the Windows account and disk. Local files, exported JSON and regular backups are not encrypted by the app.

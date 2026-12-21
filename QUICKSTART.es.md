@@ -2,9 +2,9 @@
 
 La primera versión se dirige a Windows 11 x64. Windows 10, Windows en ARM, macOS, Linux y otros sistemas siguen sin verificar. No se garantiza la compatibilidad. Solo se prevé asistencia técnica para Windows 11 x64.
 
-[**Descargar para Windows · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe)
+[**Descargar para Windows · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe)
 
-Para actualizar, cierra la aplicación y elige la carpeta actual. Abre Pro desde la aplicación y deja la pestaña abierta. Pro se abrirá automáticamente cuando se confirme el pago. Abre Pro en Community 0.2.4 con la misma cuenta de Google. Para 0.2.3, actualiza una vez en la carpeta actual. Se conservan tus proyectos y ajustes de MCP.
+Con 0.2.3 o 0.2.4, cierra AI Hub y actualiza una vez en la misma carpeta. Desde la versión 0.2.5, la aplicación de Windows busca actualizaciones firmadas en GitHub una vez al día al iniciarse. Abre Pro desde la aplicación y deja la pestaña abierta. Pro se abrirá automáticamente cuando se confirme el pago.
 
 La instalación inicial requiere internet para descargar Python y sus dependencias de NuGet y PyPI. Después, Community funciona sin conexión ni cuenta.
 

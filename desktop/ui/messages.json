@@ -239,7 +239,15 @@
     "privacyNotice": "데이터는 MyHub에 저장되며 사용 통계는 전송하지 않습니다. AI 앱과 공유할 내용을 확인하세요.",
     "upgrade": "Pro 열기 · 업그레이드",
     "waitPro": "구독을 확인하고 있습니다…",
-    "failPro": "Pro를 열지 못했습니다. 무료판을 열어 둔 채 같은 Google 계정으로 다시 시도하세요. 이미 결제했다면 다시 결제하지 마세요."
+    "failPro": "Pro를 열지 못했습니다. 무료판을 열어 둔 채 같은 Google 계정으로 다시 시도하세요. 이미 결제했다면 다시 결제하지 마세요.",
+    "updateAuto": "GitHub에서 자동 업데이트",
+    "updateNow": "지금 확인",
+    "update_checking": "업데이트 확인 중…",
+    "update_current": "최신 버전입니다.",
+    "update_ready": "업데이트를 받았습니다. AI Hub를 종료하고 다시 열면 적용됩니다.",
+    "update_failed": "업데이트하지 못했습니다. 현재 버전을 계속 사용할 수 있습니다.",
+    "update_modified": "수정된 프로그램 파일을 보호하기 위해 업데이트를 보류했습니다.",
+    "update_off": "자동 업데이트가 꺼져 있습니다."
   },
   "en": {
     "k0": "Switch tools, keep decisions",
@@ -481,7 +489,15 @@
     "privacyNotice": "Local data stays in MyHub. No usage reports are sent. Review what you share with an AI client.",
     "upgrade": "Open or upgrade to Pro",
     "waitPro": "Checking your subscription…",
-    "failPro": "Could not open Pro. Keep Community running and retry with the same Google account. If you paid, do not pay again."
+    "failPro": "Could not open Pro. Keep Community running and retry with the same Google account. If you paid, do not pay again.",
+    "updateAuto": "Automatic updates from GitHub",
+    "updateNow": "Check now",
+    "update_checking": "Checking for updates…",
+    "update_current": "Up to date.",
+    "update_ready": "Update ready. Exit AI Hub and reopen it to apply.",
+    "update_failed": "Could not update. Your current version remains available.",
+    "update_modified": "Local files were changed. Automatic update paused.",
+    "update_off": "Automatic updates are off."
   },
   "ja": {
     "k0": "ツールを変えても決定はそのまま",
@@ -723,7 +739,15 @@
     "privacyNotice": "データは MyHub に保存され、利用統計は送信されません。AI アプリとの共有内容を確認してください。",
     "upgrade": "Pro を開く・アップグレード",
     "waitPro": "契約状況を確認しています…",
-    "failPro": "Pro を開けません。Community を閉じずに同じ Google アカウントで再試行してください。支払い済みの場合は再購入しないでください。"
+    "failPro": "Pro を開けません。Community を閉じずに同じ Google アカウントで再試行してください。支払い済みの場合は再購入しないでください。",
+    "updateAuto": "GitHub から自動更新",
+    "updateNow": "今すぐ確認",
+    "update_checking": "更新を確認中…",
+    "update_current": "最新です。",
+    "update_ready": "AI Hub を終了し、再度開くと更新されます。",
+    "update_failed": "更新できませんでした。現在のバージョンを引き続き使用できます。",
+    "update_modified": "変更されたファイルを保護するため更新を保留しました。",
+    "update_off": "自動更新はオフです。"
   },
   "zh-CN": {
     "k0": "切换工具，保留决策",
@@ -965,7 +989,15 @@
     "privacyNotice": "数据保存在 MyHub 中，不发送使用统计信息。请核对要与 AI 客户端共享的内容。",
     "upgrade": "打开或升级至 Pro",
     "waitPro": "正在验证订阅…",
-    "failPro": "无法打开 Pro。请保持 Community 运行并使用同一 Google 账号重试。已付款请勿重复支付。"
+    "failPro": "无法打开 Pro。请保持 Community 运行并使用同一 Google 账号重试。已付款请勿重复支付。",
+    "updateAuto": "从 GitHub 自动更新",
+    "updateNow": "立即检查",
+    "update_checking": "正在检查更新…",
+    "update_current": "已是最新版本。",
+    "update_ready": "更新已就绪，退出并重新打开 AI Hub 即可应用。",
+    "update_failed": "更新失败，仍可使用当前版本。",
+    "update_modified": "检测到文件已修改，已暂停更新。",
+    "update_off": "已关闭自动更新。"
   },
   "es": {
     "k0": "Cambia de herramienta sin perder decisiones",
@@ -1207,7 +1239,15 @@
     "privacyNotice": "Los datos se guardan en MyHub. No se envían estadísticas de uso. Revise qué comparte con su cliente de IA.",
     "upgrade": "Abrir Pro o cambiar de plan",
     "waitPro": "Comprobando la suscripción…",
-    "failPro": "No se pudo abrir Pro. Mantén Community abierto y vuelve a intentarlo con la misma cuenta de Google. No vuelvas a pagar."
+    "failPro": "No se pudo abrir Pro. Mantén Community abierto y vuelve a intentarlo con la misma cuenta de Google. No vuelvas a pagar.",
+    "updateAuto": "Actualizaciones automáticas desde GitHub",
+    "updateNow": "Buscar ahora",
+    "update_checking": "Buscando actualizaciones…",
+    "update_current": "Versión al día.",
+    "update_ready": "Actualización lista. Cierra AI Hub y vuelve a abrirlo.",
+    "update_failed": "No se pudo actualizar. La versión actual sigue disponible.",
+    "update_modified": "Archivos modificados. Actualización en pausa.",
+    "update_off": "Actualizaciones automáticas desactivadas."
   },
   "pt-BR": {
     "k0": "Troque de ferramenta sem perder decisões",
@@ -1449,7 +1489,15 @@
     "privacyNotice": "Os dados ficam em MyHub. Não enviamos estatísticas de uso. Confira o que compartilha com seu aplicativo de IA.",
     "upgrade": "Abrir ou assinar o Pro",
     "waitPro": "Verificando a assinatura…",
-    "failPro": "Não foi possível abrir o Pro. Mantenha o Community aberto e tente de novo com a mesma Conta do Google. Não pague novamente."
+    "failPro": "Não foi possível abrir o Pro. Mantenha o Community aberto e tente de novo com a mesma Conta do Google. Não pague novamente.",
+    "updateAuto": "Atualizações automáticas pelo GitHub",
+    "updateNow": "Verificar agora",
+    "update_checking": "Verificando atualizações…",
+    "update_current": "Versão atualizada.",
+    "update_ready": "Atualização pronta. Feche e reabra o AI Hub.",
+    "update_failed": "Não foi possível atualizar. A versão atual continua disponível.",
+    "update_modified": "Arquivos alterados. Atualização pausada.",
+    "update_off": "Atualizações automáticas desativadas."
   },
   "fr": {
     "k0": "Changez d’outil en gardant vos décisions",
@@ -1691,7 +1739,15 @@
     "privacyNotice": "Les données restent dans MyHub. Aucune statistique d’utilisation n’est envoyée. Vérifiez les données partagées avec votre outil d’IA.",
     "upgrade": "Ouvrir Pro ou passer à Pro",
     "waitPro": "Vérification de l’abonnement…",
-    "failPro": "Impossible d’ouvrir Pro. Gardez Community ouvert et réessayez avec le même compte Google. Ne payez pas une deuxième fois."
+    "failPro": "Impossible d’ouvrir Pro. Gardez Community ouvert et réessayez avec le même compte Google. Ne payez pas une deuxième fois.",
+    "updateAuto": "Mises à jour automatiques via GitHub",
+    "updateNow": "Vérifier maintenant",
+    "update_checking": "Vérification en cours…",
+    "update_current": "Version à jour.",
+    "update_ready": "Mise à jour prête. Quittez AI Hub et relancez-le.",
+    "update_failed": "Échec de la mise à jour. La version actuelle reste disponible.",
+    "update_modified": "Fichiers modifiés. Mise à jour suspendue.",
+    "update_off": "Mises à jour automatiques désactivées."
   },
   "de": {
     "k0": "Tools wechseln, Entscheidungen behalten",
@@ -1933,6 +1989,14 @@
     "privacyNotice": "Daten liegen in MyHub. Keine Übermittlung von Nutzungsstatistiken. Prüfen Sie, was Sie mit KI-Apps teilen.",
     "upgrade": "Pro öffnen oder upgraden",
     "waitPro": "Abo wird geprüft…",
-    "failPro": "Pro konnte nicht geöffnet werden. Lassen Sie Community geöffnet und versuchen Sie es mit demselben Google-Konto erneut. Zahlen Sie nicht zweimal."
+    "failPro": "Pro konnte nicht geöffnet werden. Lassen Sie Community geöffnet und versuchen Sie es mit demselben Google-Konto erneut. Zahlen Sie nicht zweimal.",
+    "updateAuto": "Automatische Updates von GitHub",
+    "updateNow": "Jetzt prüfen",
+    "update_checking": "Suche nach Updates…",
+    "update_current": "Auf dem neuesten Stand.",
+    "update_ready": "Update bereit. AI Hub beenden und erneut öffnen.",
+    "update_failed": "Update fehlgeschlagen. Die aktuelle Version bleibt verfügbar.",
+    "update_modified": "Geänderte Dateien erkannt. Update pausiert.",
+    "update_off": "Automatische Updates sind deaktiviert."
   }
 }

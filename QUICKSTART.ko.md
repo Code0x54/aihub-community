@@ -2,9 +2,9 @@
 
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 
-[**Windows용 다운로드 · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe)
+[**Windows용 다운로드 · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe)
 
-업데이트 시 앱을 닫고 기존 설치 폴더를 선택하세요. 앱에서 ‘Pro 열기 · 업그레이드’를 누르고 창을 열어 두세요. 결제가 확인되면 Pro가 자동으로 열립니다. Community 0.2.4에서 ‘Pro 열기’를 누르고 같은 Google 계정으로 로그인하세요. 0.2.3 사용자는 기존 폴더에 한 번만 업데이트하세요. 프로젝트와 MCP 설정은 유지됩니다.
+0.2.3·0.2.4 사용자는 AI Hub 종료 후 기존 폴더에 한 번만 업데이트하세요. 0.2.5부터 Windows 앱 실행 시 하루 한 번 GitHub에서 서명된 업데이트를 확인합니다. 앱에서 ‘Pro 열기 · 업그레이드’를 누르고 창을 열어 두세요. 결제가 확인되면 Pro가 자동으로 열립니다.
 
 처음 설치할 때 NuGet과 PyPI에서 Python과 필수 패키지를 받기 위해 인터넷이 필요합니다. 설치 후에는 계정 없이 오프라인으로 쓸 수 있습니다.
 

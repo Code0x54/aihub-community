@@ -1,8 +1,8 @@
 # AI Hub Community · English
 
-[**Download for Windows · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+[**Download for Windows · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
 
-**Already using 0.2.3?** Back up MyHub, close AI Hub and run this installer once. Choose the existing folder containing Community.id and MyHub, then click **Install or repair**. The desktop updates in place and keeps the same database and MCP profiles.
+On 0.2.3 or 0.2.4, close AI Hub and run the new installer once in the same folder. Starting with 0.2.5, the Windows launcher checks GitHub daily for signed updates. Open Pro from the app and keep the tab open. Pro opens automatically when your subscription is confirmed. Select the existing folder containing Community.id and MyHub. Choose **Install or repair** to keep projects and MCP profiles. Change automatic checks in **About AI Hub**.
 
 **Optional Pro** — Open Pro from the app and keep the tab open. Pro opens automatically when your subscription is confirmed. If you subscribed on the website, open Pro in the app with the same Google account. No second installer or purchase is needed.
 
@@ -66,7 +66,7 @@ Can I work offline? Yes. If setup fails, close all sessions, check permissions a
 
 Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
 
-## Release notes · 0.2.4
+## Release notes · 0.2.5
 
 Eight interface languages, local review and a Windows installer preview.
 

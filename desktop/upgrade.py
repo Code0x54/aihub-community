@@ -106,11 +106,16 @@ def install(token):
 
 
 def launch(folder, python):
-    proc = subprocess.Popen(
-        [python, "-I", "-B", "-X", "utf8", folder / "board.pyc", "--test"],
-        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-        creationflags=subprocess.CREATE_NO_WINDOW, cwd=folder,
-    )
+    import updates
+    updates.local(updates.STATE).mkdir(exist_ok=True)
+    with updates.lock("windows", shared=True) as handle:
+        os.set_handle_inheritable(handle, True)
+        startup = subprocess.STARTUPINFO(lpAttributeList={"handle_list": [handle]})
+        proc = subprocess.Popen(
+            [python, "-I", "-B", "-X", "utf8", folder / "board.pyc", "--test"],
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+            creationflags=subprocess.CREATE_NO_WINDOW, cwd=folder, startupinfo=startup,
+        )
     timer = Timer(20, proc.kill)
     timer.start()
     try:

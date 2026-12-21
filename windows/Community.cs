@@ -40,7 +40,7 @@ class Community : Form {
 
     static void Open(string dir) {
         CheckLocation(dir);
-        var info = new ProcessStartInfo(Path.Combine(dir,@"Python\python.exe"),"-I -B -X utf8 desktop.py");
+        var info = new ProcessStartInfo(Path.Combine(dir,@"MyHub\runtime\Scripts\python.exe"),"-I -B -X utf8 updates.py launch");
         info.WorkingDirectory=dir; info.UseShellExecute=false; info.CreateNoWindow=true;
         Process.Start(info);
     }
@@ -155,6 +155,7 @@ class Community : Form {
     // After interruption each destination is either the old or the new file.
     bool Upgrade(string dir,ZipArchive zip) {
         var previous=OLD_FILES;
+        var later=VERSION_024;
         var changes=new List<ZipArchiveEntry>();
         foreach(var e in zip.Entries){
             string path=EntryPath(dir,e.FullName);
@@ -163,8 +164,10 @@ class Community : Form {
                 string current,old;
                 using(var f=File.OpenRead(path))current=Digest(f);
                 using(var f=e.Open())if(Digest(f)==current)continue;
-                if(!previous.TryGetValue(e.FullName,out old)||current!=old)
+                if((!previous.TryGetValue(e.FullName,out old)||current!=old) &&
+                   (!later.TryGetValue(e.FullName,out old)||current!=old))
                     throw new InvalidDataException();
+                previous[e.FullName]=current;
             }
             changes.Add(e);
         }
@@ -282,7 +285,7 @@ class Community : Form {
         ShowStatus(message);
     }
     Community(){
-        Text=Product+" · 0.2.4"; Font=new Font("Segoe UI",10);
+        Text=Product+" · 0.2.5"; Font=new Font("Segoe UI",10);
         AutoScaleMode=AutoScaleMode.Dpi; StartPosition=FormStartPosition.CenterScreen;
         ClientSize=new Size(680,620); BackColor=Color.White; ForeColor=Color.FromArgb(26,38,70);
         var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,Padding=new Padding(22),WrapContents=false,FlowDirection=FlowDirection.TopDown};

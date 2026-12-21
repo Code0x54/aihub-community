@@ -71,12 +71,18 @@ if online:
 old=json.loads((here/'previous.json').read_bytes())
 assert all('..' not in n and not n.startswith(('/','MyHub/')) and len(v)==64 for n,v in old.items())
 code=code.replace('OLD_FILES','new Dictionary<string,string> {'+','.join('{'+json.dumps(n)+','+json.dumps(v.upper())+'}' for n,v in old.items())+'}')
+later=json.loads((here/'previous024.json').read_bytes())
+code=code.replace('VERSION_024','new Dictionary<string,string> {'+','.join('{'+json.dumps(n)+','+json.dumps(v.upper())+'}' for n,v in later.items())+'}')
 def compile_app(path,source,*args):
  cs=out/(path.stem+'.cs')
  cs.write_text(source,'utf-8-sig')
  subprocess.run(['C:/Windows/Microsoft.NET/Framework64/v4.0.30319/csc.exe','/nologo','/target:winexe','/platform:x64','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.IO.Compression.dll','/r:Microsoft.CSharp.dll','/out:'+str(path),*args,cs],check=True)
 compile_app(app/'Start.exe',code)
 files={x.relative_to(app).as_posix():h(x) for x in sorted(app.rglob('*')) if x.is_file()}
+if online:
+ version=re.search(r'^VERSION = "([0-9.]+)"$',(app/'updates.py').read_text('utf8'),re.M)[1]
+ write(app/'desktop-release.json',dict(version=version,files=files))
+ files['desktop-release.json']=h(app/'desktop-release.json')
 write(out/'contents.json',files)
 archive=out/'payload.zip'
 with zipfile.ZipFile(archive,'x',zipfile.ZIP_DEFLATED) as z:
