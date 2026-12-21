@@ -68,6 +68,9 @@ if online:
  assert len(packages)==len(pins)>0
  code=code.replace("PACKAGE_DATA","new string[][] {"+','.join('new string[]{'+','.join(map(json.dumps,row))+'}' for row in packages)+'}')
  code="#define ONLINE\n"+code
+old=json.loads((here/'previous.json').read_bytes())
+assert all('..' not in n and not n.startswith(('/','MyHub/')) and len(v)==64 for n,v in old.items())
+code=code.replace('OLD_FILES','new Dictionary<string,string> {'+','.join('{'+json.dumps(n)+','+json.dumps(v.upper())+'}' for n,v in old.items())+'}')
 def compile_app(path,source,*args):
  cs=out/(path.stem+'.cs')
  cs.write_text(source,'utf-8-sig')

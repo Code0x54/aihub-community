@@ -2,7 +2,9 @@
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-[**下载 Windows 版 · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe)
+[**下载 Windows 版 · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe)
+
+更新时请关闭应用并选择原安装文件夹。 请从应用中打开 Pro 并保留该标签页。确认付款后将自动打开 Pro。 在 Community 0.2.4 中打开 Pro 并使用同一 Google 账号登录。使用 0.2.3 时，请在原安装目录更新一次。项目和 MCP 设置将保留。
 
 首次安装时需要联网从 NuGet 和 PyPI 下载 Python 和依赖包。安装后无需账号即可离线使用。
 

@@ -151,6 +151,52 @@ class Community : Form {
             }
         }
     }
+    // Accept only published bytes or this build. Never enumerate user data.
+    // After interruption each destination is either the old or the new file.
+    bool Upgrade(string dir,ZipArchive zip) {
+        var previous=OLD_FILES;
+        var changes=new List<ZipArchiveEntry>();
+        foreach(var e in zip.Entries){
+            string path=EntryPath(dir,e.FullName);
+            if(Directory.Exists(path))throw new InvalidDataException();
+            if(File.Exists(path)){
+                string current,old;
+                using(var f=File.OpenRead(path))current=Digest(f);
+                using(var f=e.Open())if(Digest(f)==current)continue;
+                if(!previous.TryGetValue(e.FullName,out old)||current!=old)
+                    throw new InvalidDataException();
+            }
+            changes.Add(e);
+        }
+        if(changes.Count==0)return false;
+        string backup=Path.Combine(dir,"Previous-"+Guid.NewGuid().ToString("N"));
+        var undo=new Stack<Action>();
+        try {
+            foreach(var e in changes){
+                string path=EntryPath(dir,e.FullName),copy=EntryPath(backup,e.FullName);
+                string temp=path+"."+Guid.NewGuid().ToString("N")+".tmp";
+                Directory.CreateDirectory(Path.GetDirectoryName(path));
+                try{
+                    using(var source=e.Open())using(var f=new FileStream(temp,FileMode.CreateNew))source.CopyTo(f);
+                    using(var f=File.OpenRead(temp))using(var source=e.Open())
+                        if(Digest(f)!=Digest(source))throw new InvalidDataException();
+                    if(File.Exists(path)){
+                        Directory.CreateDirectory(Path.GetDirectoryName(copy));
+                        using(var f=File.OpenRead(path))if(Digest(f)!=previous[e.FullName])throw new InvalidDataException();
+                        File.Replace(temp,path,copy);
+                        undo.Push(()=>File.Replace(copy,path,null));
+                    }else{
+                        File.Move(temp,path);
+                        undo.Push(()=>File.Delete(path));
+                    }
+                }finally{if(File.Exists(temp))File.Delete(temp);}
+            }
+        } catch {
+            while(undo.Count>0)undo.Pop()();
+            throw;
+        }
+        return true;
+    }
     void Execute(string mode) {
         if(running)return;
         string dir;
@@ -173,6 +219,13 @@ class Community : Form {
                 if(Digest(raw)!="ARCHIVE_DIGEST")throw new InvalidDataException();
                 raw.Position=0;
                 using(var zip=new ZipArchive(raw,ZipArchiveMode.Read)){
+                    if(existing && mode=="install" &&
+                       File.Exists(EntryPath(dir,"MyHub/installation.json")) &&
+                       File.Exists(EntryPath(dir,"MyHub/runtime/Scripts/python.exe")) &&
+                       File.Exists(EntryPath(dir,"Python/python.exe")) &&
+                       !File.Exists(EntryPath(dir,"MyHub/update.pending")) && Upgrade(dir,zip)){
+                        ShowStatus(10);launch.Visible=true;Advance(100);return;
+                    }
                     string stage=existing?dir:dir+"."+Guid.NewGuid().ToString("N")+".part";
                     if(!existing)Directory.CreateDirectory(stage);
                     CheckLocation(dir);
@@ -229,7 +282,7 @@ class Community : Form {
         ShowStatus(message);
     }
     Community(){
-        Text=Product+" · 0.2.3"; Font=new Font("Segoe UI",10);
+        Text=Product+" · 0.2.4"; Font=new Font("Segoe UI",10);
         AutoScaleMode=AutoScaleMode.Dpi; StartPosition=FormStartPosition.CenterScreen;
         ClientSize=new Size(680,620); BackColor=Color.White; ForeColor=Color.FromArgb(26,38,70);
         var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,Padding=new Padding(22),WrapContents=false,FlowDirection=FlowDirection.TopDown};
@@ -262,7 +315,8 @@ class Community : Form {
         string code=CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         language.SelectedIndex=Math.Max(0,Array.FindIndex(tags,x=>x.Split('-')[0]==code));
         browse.Click+=(s,e)=>{using(var dialog=new FolderBrowserDialog()){
-            dialog.Description=L[4];if(dialog.ShowDialog()==DialogResult.OK)folder.Text=Path.Combine(dialog.SelectedPath,Product);
+            dialog.Description=L[4];if(dialog.ShowDialog()==DialogResult.OK)folder.Text=
+                File.Exists(Path.Combine(dialog.SelectedPath,"Community.id"))?dialog.SelectedPath:Path.Combine(dialog.SelectedPath,Product);
         }};
         install.Click+=(s,e)=>Execute("install");remove.Click+=(s,e)=>Execute("remove");
         recover.Click+=(s,e)=>Execute("recover");launch.Click+=(s,e)=>{try{Open(folder.Text);Close();}catch{ShowStatus(11);}};

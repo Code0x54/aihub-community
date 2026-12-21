@@ -1,6 +1,8 @@
 # AI Hub Community · Português do Brasil
 
-[**Baixar para Windows · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [**Começar pelo código-fonte**](../QUICKSTART.pt-BR.md)
+[**Baixar para Windows · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [**Começar pelo código-fonte**](../QUICKSTART.pt-BR.md)
+
+Para atualizar, feche o app e escolha a pasta atual. Abra o Pro no aplicativo e mantenha a aba aberta. O Pro será aberto automaticamente após a confirmação do pagamento. Abra o Pro no Community 0.2.4 com a mesma Conta do Google. Na versão 0.2.3, atualize uma vez na pasta atual. Seus projetos e configurações MCP serão mantidos.
 
 SHA256SUMS se aplica apenas ao EXE separado. Confira o ZIP do código-fonte com a soma de verificação fornecida separadamente com o arquivo.
 
@@ -62,7 +64,7 @@ Funciona offline? Sim. Em caso de falha, feche as sessões, verifique a permiss�
 
 A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, macOS, Linux e outros sistemas ainda não foram validados. Não há garantia de compatibilidade. O suporte técnico está previsto apenas para Windows 11 x64.
 
-## Notas da versão · 0.2.3
+## Notas da versão · 0.2.4
 
 Oito idiomas, revisão local e prévia do instalador para Windows.
 

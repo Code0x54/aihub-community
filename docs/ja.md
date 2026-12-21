@@ -1,6 +1,8 @@
 # AI Hub Community · 日本語
 
-[**Windows 版をダウンロード · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [**ソースコードから始める**](../QUICKSTART.ja.md)
+[**Windows 版をダウンロード · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [**ソースコードから始める**](../QUICKSTART.ja.md)
+
+更新時はアプリを終了し、既存のフォルダーを選択してください。 アプリから Pro を開き、タブを閉じずにお待ちください。決済が確認されると Pro が自動で開きます。 Community 0.2.4 で Pro を開き、同じ Google アカウントでログインしてください。0.2.3 は既存フォルダーに一度だけ更新してください。プロジェクトと MCP 設定は保持されます。
 
 SHA256SUMS は別途用意した EXE 専用です。ソース ZIP はアーカイブに添付のチェックサムで確認してください。
 
@@ -62,7 +64,7 @@ SHA256SUMS は別途用意した EXE 専用です。ソース ZIP はアーカ�
 
 初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。
 
-## リリースノート · 0.2.3
+## リリースノート · 0.2.4
 
 8言語の画面、ローカルでのレビュー、Windows 向け試用版インストーラーを提供します。
 

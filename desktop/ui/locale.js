@@ -61,7 +61,7 @@ const L = (() => {
         const summary=document.createElement("summary");
         summary.textContent=text("about");
         details.append(summary);
-        for(const line of ["AI Hub Community 0.2.3",text("platform"),text("privacyNotice")]){
+        for(const line of ["AI Hub Community 0.2.4",text("platform"),text("privacyNotice")]){
           const p=document.createElement("p");p.textContent=line;details.append(p)
         }
         box.prepend(details);
@@ -69,6 +69,12 @@ const L = (() => {
         upgrade.className="upgrade";
         upgrade.textContent=text("upgrade");
         upgrade.href="https://aihub.centurymin.com/"+lang.toLowerCase()+"/#pricing";
+        if(navigator.platform.startsWith("Win") && location.hostname==="127.0.0.1"){
+          upgrade.addEventListener("click",e=>{
+            e.preventDefault();
+            window.open("/upgrade#"+token+"."+lang,"_blank","noopener,noreferrer");
+          });
+        }
         upgrade.target="_blank";
         upgrade.rel="noopener noreferrer";
         box.append(upgrade);

@@ -54,6 +54,9 @@ def dispatch(x):
         return {"error": "RECOVERY_REQUIRED"}
     python = safe(root / "runtime" / PYTHON)
     marker = safe(root / "installation.json")
+    if op == "upgrade" and root == kit / "MyHub" and marker.is_file() and python.is_file():
+        import upgrade
+        return upgrade.handle(x, http.server_port, python)
     store = x.get("store", "data")
     if not re.fullmatch(r"data|recovered-[0-9a-f]{32}", store):
         raise ValueError()
@@ -201,6 +204,8 @@ files = {
     "/locale.js": ("locale.js", "text/javascript"),
     "/messages.json": ("messages.json", "application/json"),
     "/app.js": ("app.js", "text/javascript"),
+    "/upgrade": ("upgrade.html", "text/html"),
+    "/upgrade.js": ("upgrade.js", "text/javascript"),
     "/style.css": ("style.css", "text/css"),
 }
 

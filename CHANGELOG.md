@@ -1,5 +1,12 @@
 # Changes
 
+## 0.2.4 · Windows desktop
+
+- Update the published 0.2.3 installer in place and keep MyHub and MCP profiles.
+- Open Pro after subscription verification. Check module integrity before use.
+- Community CLI, MCP server and schema stay at 0.2.3 and schema version 3.
+
+
 ## 0.2.3 · Windows preview
 
 - Eight interface languages, automatic selection and a manual switch.

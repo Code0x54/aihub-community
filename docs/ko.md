@@ -1,6 +1,8 @@
 # AI Hub Community · 한국어
 
-[**Windows용 다운로드 · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
+[**Windows용 다운로드 · 0.2.4**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
+
+업데이트 시 앱을 닫고 기존 설치 폴더를 선택하세요. 앱에서 ‘Pro 열기 · 업그레이드’를 누르고 창을 열어 두세요. 결제가 확인되면 Pro가 자동으로 열립니다. Community 0.2.4에서 ‘Pro 열기’를 누르고 같은 Google 계정으로 로그인하세요. 0.2.3 사용자는 기존 폴더에 한 번만 업데이트하세요. 프로젝트와 MCP 설정은 유지됩니다.
 
 SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 제공되는 별도 체크섬으로 확인하세요.
 
@@ -62,7 +64,7 @@ SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 
 
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 
-## 릴리스 노트 · 0.2.3
+## 릴리스 노트 · 0.2.4
 
 8개 언어 UI, 로컬 검토, Windows 설치기 시험판을 제공합니다.
 

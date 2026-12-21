@@ -237,7 +237,9 @@
     "about": "AI Hub 정보",
     "platform": "출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.",
     "privacyNotice": "데이터는 MyHub에 저장되며 사용 통계는 전송하지 않습니다. AI 앱과 공유할 내용을 확인하세요.",
-    "upgrade": "Pro로 업그레이드"
+    "upgrade": "Pro 열기 · 업그레이드",
+    "waitPro": "구독을 확인하고 있습니다…",
+    "failPro": "Pro를 열지 못했습니다. 무료판을 열어 둔 채 같은 Google 계정으로 다시 시도하세요. 이미 결제했다면 다시 결제하지 마세요."
   },
   "en": {
     "k0": "Switch tools, keep decisions",
@@ -477,7 +479,9 @@
     "about": "About AI Hub",
     "platform": "Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.",
     "privacyNotice": "Local data stays in MyHub. No usage reports are sent. Review what you share with an AI client.",
-    "upgrade": "Upgrade to Pro"
+    "upgrade": "Open or upgrade to Pro",
+    "waitPro": "Checking your subscription…",
+    "failPro": "Could not open Pro. Keep Community running and retry with the same Google account. If you paid, do not pay again."
   },
   "ja": {
     "k0": "ツールを変えても決定はそのまま",
@@ -717,7 +721,9 @@
     "about": "AI Hub について",
     "platform": "初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。",
     "privacyNotice": "データは MyHub に保存され、利用統計は送信されません。AI アプリとの共有内容を確認してください。",
-    "upgrade": "Pro にアップグレード"
+    "upgrade": "Pro を開く・アップグレード",
+    "waitPro": "契約状況を確認しています…",
+    "failPro": "Pro を開けません。Community を閉じずに同じ Google アカウントで再試行してください。支払い済みの場合は再購入しないでください。"
   },
   "zh-CN": {
     "k0": "切换工具，保留决策",
@@ -957,7 +963,9 @@
     "about": "关于 AI Hub",
     "platform": "首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。",
     "privacyNotice": "数据保存在 MyHub 中，不发送使用统计信息。请核对要与 AI 客户端共享的内容。",
-    "upgrade": "升级到 Pro"
+    "upgrade": "打开或升级至 Pro",
+    "waitPro": "正在验证订阅…",
+    "failPro": "无法打开 Pro。请保持 Community 运行并使用同一 Google 账号重试。已付款请勿重复支付。"
   },
   "es": {
     "k0": "Cambia de herramienta sin perder decisiones",
@@ -1197,7 +1205,9 @@
     "about": "Acerca de AI Hub",
     "platform": "La primera versión se dirige a Windows 11 x64. Windows 10, Windows en ARM, macOS, Linux y otros sistemas siguen sin verificar. No se garantiza la compatibilidad. Solo se prevé asistencia técnica para Windows 11 x64.",
     "privacyNotice": "Los datos se guardan en MyHub. No se envían estadísticas de uso. Revise qué comparte con su cliente de IA.",
-    "upgrade": "Pasar a Pro"
+    "upgrade": "Abrir Pro o cambiar de plan",
+    "waitPro": "Comprobando la suscripción…",
+    "failPro": "No se pudo abrir Pro. Mantén Community abierto y vuelve a intentarlo con la misma cuenta de Google. No vuelvas a pagar."
   },
   "pt-BR": {
     "k0": "Troque de ferramenta sem perder decisões",
@@ -1437,7 +1447,9 @@
     "about": "Sobre o AI Hub",
     "platform": "A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, macOS, Linux e outros sistemas ainda não foram validados. Não há garantia de compatibilidade. O suporte técnico está previsto apenas para Windows 11 x64.",
     "privacyNotice": "Os dados ficam em MyHub. Não enviamos estatísticas de uso. Confira o que compartilha com seu aplicativo de IA.",
-    "upgrade": "Assinar o Pro"
+    "upgrade": "Abrir ou assinar o Pro",
+    "waitPro": "Verificando a assinatura…",
+    "failPro": "Não foi possível abrir o Pro. Mantenha o Community aberto e tente de novo com a mesma Conta do Google. Não pague novamente."
   },
   "fr": {
     "k0": "Changez d’outil en gardant vos décisions",
@@ -1677,7 +1689,9 @@
     "about": "À propos d’AI Hub",
     "platform": "La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.",
     "privacyNotice": "Les données restent dans MyHub. Aucune statistique d’utilisation n’est envoyée. Vérifiez les données partagées avec votre outil d’IA.",
-    "upgrade": "Passer à Pro"
+    "upgrade": "Ouvrir Pro ou passer à Pro",
+    "waitPro": "Vérification de l’abonnement…",
+    "failPro": "Impossible d’ouvrir Pro. Gardez Community ouvert et réessayez avec le même compte Google. Ne payez pas une deuxième fois."
   },
   "de": {
     "k0": "Tools wechseln, Entscheidungen behalten",
@@ -1917,6 +1931,8 @@
     "about": "Über AI Hub",
     "platform": "Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf ARM, macOS, Linux und weitere Systeme sind ungeprüft. Keine Kompatibilitätsgarantie. Technischer Support ist nur für Windows 11 x64 geplant.",
     "privacyNotice": "Daten liegen in MyHub. Keine Übermittlung von Nutzungsstatistiken. Prüfen Sie, was Sie mit KI-Apps teilen.",
-    "upgrade": "Auf Pro umsteigen"
+    "upgrade": "Pro öffnen oder upgraden",
+    "waitPro": "Abo wird geprüft…",
+    "failPro": "Pro konnte nicht geöffnet werden. Lassen Sie Community geöffnet und versuchen Sie es mit demselben Google-Konto erneut. Zahlen Sie nicht zweimal."
   }
 }

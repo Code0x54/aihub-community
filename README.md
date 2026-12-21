@@ -6,7 +6,11 @@ Give your next coding assistant a reliable answer to “What did we decide, and 
 
 An agent reports that deployment is complete. A reviewer wants to wait for a recovery test. AI Hub keeps both statements and records who approved the decision. The next assistant can pick up the work without reading the entire chat.
 
-[**Download for Windows 11 x64**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [Release files](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.3) · [Run from source](#developer-quick-start-in-powershell)
+[**Download for Windows 11 x64**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.4/AIHub-Community.exe) · [Release files](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.4) · [Run from source](#developer-quick-start-in-powershell)
+
+**Already using 0.2.3?** Back up MyHub, close AI Hub and run this installer once. Choose the existing folder containing Community.id and MyHub, then click **Install or repair**. The desktop updates in place and keeps the same database and MCP profiles.
+
+**Optional Pro** — Open Pro from the app and keep the tab open. Pro opens automatically when your subscription is confirmed. If you subscribed on the website, open Pro in the app with the same Google account. No second installer or purchase is needed.
 
 The SHA256SUMS file covers the separate EXE only. Verify the source ZIP against its own checksum supplied alongside the archive.
 
@@ -18,7 +22,7 @@ Release target: Windows 11 x64. Other systems, including Windows 10, Windows on 
 
 This preview is unsigned. Verify the SHA-256 above before opening the installer. Keep Windows security enabled. No AI Hub account, subscription, or separate Python installation is required.
 
-1. Open **AIHub-Community.exe**, pick a new private folder and choose **Install or repair**. First setup downloads a private Python runtime from NuGet and pinned dependencies from PyPI. The installer verifies their hashes. Allow 1 GB of free disk space.
+1. Open **AIHub-Community.exe**, for a first install pick a new private folder and choose **Install or repair**. First setup downloads a private Python runtime from NuGet and pinned dependencies from PyPI. The installer verifies their hashes. Allow 1 GB of free disk space.
 2. Choose **Open AI Hub** and **Open sample project**. Read the proposal. Give a reason and approve the hold.
 3. Return to the handoff. Check what was approved and which test is still due. Try a second review with your own sample project.
 
