@@ -1,0 +1,38 @@
+[Windows · 한국어](docs/ko.md)
+
+출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
+
+**현재 소스 코드만 제공합니다. Windows 설치 파일은 아직 배포하지 않습니다.**
+
+CLI · Python 3.12
+
+# AI Hub Community 시작하기
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+한 AI가 배포를 마쳤다고 보고했습니다. 검토자는 복구 시험을 먼저 해야 한다고 봅니다. 이 예제에서는 **배포를 보류**한 뒤, 다음 작업자가 어떤 결정을 전달받는지 확인합니다.
+
+Windows 64비트와 Python 3.12가 필요합니다. 쓰기 가능한 새 소스 폴더에서 `demo.py`가 보이는지 확인하고 PowerShell을 여세요. 처음에는 설치 파일을 내려받을 수 있습니다. 설치 후에는 인터넷이나 AI 계정 없이 예제를 실행할 수 있습니다.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## 터미널에서 확인할 내용
+
+1. `Review reason:` — 배포 보류 제안을 읽고 동의하면 `복구 시험을 먼저 진행합니다.`처럼 이유를 적고 Enter를 누르세요.
+2. `Type project ID to confirm:` — `atlas`를 입력하고 Enter를 누르세요. 승인 전에 중단하려면 Ctrl+C를 누르세요.
+
+새 프로세스가 승인된 결정을 읽습니다. 아래 두 줄이 나오면 배포 보류와 다음 작업인 복구 시험이 모두 전달된 것입니다.
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+실제 배포는 일어나지 않습니다. 실행할 때마다 `handoff-`로 시작하는 새 폴더가 생깁니다. 마지막 줄에 표시되는 JSON은 한 프로젝트의 내보내기 파일입니다. 전체 저장소를 복구하려면 별도 백업이 필요합니다.
+
+[MCP 연결, 백업 및 복구 안내(영어)](OPERATIONS.md)

@@ -1,0 +1,38 @@
+[Windows · 日本語](docs/ja.md)
+
+初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。
+
+**現在はソースコードのみを提供しています。Windows インストーラーは未配布です。**
+
+CLI · Python 3.12
+
+# AI Hub Community クイックスタート
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+AI がデプロイ完了を報告しました。ところが、復旧テストはまだです。このデモでは、レビュー担当者が**リリースを保留する**と決めたとき、次の担当者にその判断がどう引き継がれるかを確認します。
+
+Windows x64 と Python 3.12 を用意してください。書き込み可能な場所にソース一式を展開し、`demo.py` があるフォルダーで PowerShell を開きます。初回のセットアップでは依存パッケージをダウンロードする場合があります。インストール後は、AI のアカウントがなくてもオフラインで試せます。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## ターミナルでの操作
+
+1. `Review reason:` — 保留の提案を読み、承認する場合は `復旧テストが終わるまで待ちます。` などの理由を入力して Enter キーを押します。
+2. `Type project ID to confirm:` — `atlas` と入力して Enter キーを押します。確定する前なら Ctrl+C で中止できます。
+
+別のプロセスが承認済みの決定を読み取ります。次の 2 行が表示されれば、リリースの保留と、次に行う復旧テストの両方が引き継がれています。
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+実際にデプロイされることはありません。実行するたびに `handoff-` で始まるフォルダーが作成されます。最後に表示される JSON ファイルは 1 プロジェクト分のエクスポートです。保存先全体を復元するには、別途バックアップを取ってください。
+
+[MCP の接続、バックアップ、復元の手順（英語）](OPERATIONS.md)

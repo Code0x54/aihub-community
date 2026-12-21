@@ -1,0 +1,38 @@
+[Windows · 简体中文](docs/zh-CN.md)
+
+首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
+
+**目前仅提供源代码。Windows 安装程序尚未发布。**
+
+CLI · Python 3.12
+
+# AI Hub Community 快速上手
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+AI 报告说部署已完成，但恢复测试还没做。你决定**暂缓发布**。这个示例会让你看到，下一位接手的人如何查到这项决定和待办事项。
+
+请准备 Windows x64 和 Python 3.12。将源码解压到一个有写入权限的新文件夹，在 `demo.py` 所在的目录打开 PowerShell。首次安装可能需要下载依赖包。安装完成后，无需联网或登录 AI 账号即可运行示例。
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## 在终端中确认提案
+
+1. `Review reason:` — 阅读暂缓发布的提案。如果同意，请输入理由，例如 `等恢复测试完成后再发布。`，然后按 Enter。
+2. `Type project ID to confirm:` — 输入 `atlas` 并按 Enter 确认。确认前可以按 Ctrl+C 退出。
+
+另一个进程会读取已批准的决定。如果看到下面两行，说明暂缓发布的决定和下一步要做的恢复测试都已记录。
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+示例不会触发实际部署。每次运行都会新建一个以 `handoff-` 开头的文件夹。最后一行显示的 JSON 文件只包含一个项目的数据。要恢复整个数据库，请另外创建完整备份。
+
+[连接 MCP 客户端、备份与恢复（英文）](OPERATIONS.md)

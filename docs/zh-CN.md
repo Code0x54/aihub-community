@@ -1,0 +1,73 @@
+# AI Hub Community · 简体中文
+
+**目前仅提供源代码。Windows 安装程序尚未发布。** [**从源代码开始**](../QUICKSTART.zh-CN.md)
+
+SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的独立校验值验证压缩包。
+
+[English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português do Brasil](pt-BR.md)
+
+## 下载与系统要求
+
+首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
+
+### Windows 安装程序预览（尚未发布）
+
+`AIHub-Community.exe` · [EXE SHA-256](../SHA256SUMS) · ≥ 1 GiB · .NET Framework 4.8 · Edge / Chrome
+
+此预览版未签名。安装前请验证校验和。
+
+## 安装
+
+请选择个人本地文件夹。无需管理员权限。 双击前请核对 SHA-256。使用默认位置，或在本地固定磁盘上指定新文件夹名。已包含 Python，可按需创建快捷方式。
+
+**开始菜单** / **桌面快捷方式** → **安装或修复** → **打开 AI Hub** (`Start.exe`)
+
+![安装](images/setup-zh-CN.png)
+
+## 五分钟示例
+
+**打开示例项目** → **审核** → **批准** / **拒绝**
+
+阅读提案并填写理由，确认后在主页查看决定。无需账户。
+
+![示例 · 发布准备](images/home-zh-CN.png)
+
+## 连接 AI · MCP
+
+请另行安装所需的 AI 客户端。打开项目专用配置，请 AI 总结交接信息。 仅为此项目创建配置。应用默认设置不变。
+
+**AI 连接** → **配置两个应用** → **重新诊断** → **打开 Codex** / **打开 Claude Code**
+
+本地诊断不会登录应用。使用 AI 应用可能向服务商发送数据并产生费用。
+
+## 备份与恢复
+
+**备份与恢复** → **立即备份** → **恢复为新副本**
+
+保存记录、决策和审核历史。恢复时创建副本并保留原件。 确认当前使用的是恢复后的副本，然后用对应的配置重新打开 AI 会话。请在其他磁盘上妥善保管一份备份。
+
+`MyHub/data` · `MyHub/recovered-*` · `MyHub/connections`
+
+## 隐私
+
+数据保存在 MyHub 中，不发送使用统计信息。请核对要与 AI 客户端共享的内容。 本地诊断不会登录应用。使用 AI 应用可能向服务商发送数据并产生费用。
+
+## 常见问题与故障排除
+
+能离线使用吗？可以。如果安装失败，请关闭所有会话，检查写入权限，然后在同一位置重试。更新前请备份。卸载时请再次运行安装程序。
+
+- **安装或修复** — 请检查写入权限和可用空间后重试。请保留 MyHub。
+- **恢复中断的更新** — 保留 MyHub 数据和备份。请先关闭 AI Hub 和已连接的应用。
+- **卸载应用** — 已卸载，数据仍保存在 MyHub 中。
+
+首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
+
+## 发行说明 · 0.2.3
+
+提供八种界面语言、本地审核和 Windows 安装程序预览版。
+
+首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
+
+[已安装版本的离线恢复指南（英文）](../SUPPORT.md#windows-offline-recovery)
+
+[Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)

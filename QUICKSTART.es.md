@@ -1,0 +1,38 @@
+[Windows · Español](docs/es.md)
+
+La primera versión se dirige a Windows 11 x64. Windows 10, Windows en ARM, macOS, Linux y otros sistemas siguen sin verificar. No se garantiza la compatibilidad. Solo se prevé asistencia técnica para Windows 11 x64.
+
+**Por ahora solo se ofrece el código fuente. El instalador de Windows aún no se ha publicado.**
+
+CLI · Python 3.12
+
+# Primeros pasos con AI Hub Community
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+Un asistente informa de que el despliegue ha terminado. Aún falta probar la recuperación. En este ejemplo vas a **aplazar el lanzamiento** y comprobar qué información recibe quien retome el trabajo.
+
+Necesitas Windows x64 y Python 3.12. Guarda una copia del código en una carpeta nueva donde tengas permiso de escritura. Abre PowerShell en la carpeta que contiene `demo.py`. Es posible que se descarguen paquetes durante la instalación. Después, la demostración funciona sin conexión y sin una cuenta de IA.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## Cómo aprobar la propuesta
+
+1. `Review reason:` — Lee la propuesta. Si estás de acuerdo, escribe un motivo, por ejemplo `Falta probar la recuperación.`, y pulsa Enter.
+2. `Type project ID to confirm:` — Escribe `atlas` y pulsa Enter. Puedes cancelar con Ctrl+C antes de confirmar.
+
+Otro proceso leerá la decisión aprobada. Estas dos líneas indican que se ha aplazado el lanzamiento y que la siguiente tarea es probar la recuperación.
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+La demostración no realiza ningún despliegue. Cada vez que la ejecutas, se crea una carpeta cuyo nombre empieza por `handoff-`. El archivo JSON de la última línea contiene los datos de un solo proyecto. Para restaurar todos los proyectos, haz una copia de seguridad completa.
+
+[Conexión por MCP, copias de seguridad y restauración (en inglés)](OPERATIONS.md)

@@ -1,0 +1,73 @@
+# AI Hub Community · Français
+
+**Seul le code source est disponible ici. Le programme d’installation Windows n’est pas encore publié.** [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+
+SHA256SUMS concerne uniquement le fichier EXE distinct. Pour vérifier le ZIP du code source, utilisez la somme de contrôle fournie séparément avec l’archive.
+
+[English](en.md) · [한국어](ko.md) · [日本語](ja.md) · [简体中文](zh-CN.md) · [Deutsch](de.md) · [Français](fr.md) · [Español](es.md) · [Português do Brasil](pt-BR.md)
+
+## Téléchargement et configuration requise
+
+La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
+
+### Aperçu du programme d’installation Windows (non publié)
+
+`AIHub-Community.exe` · [EXE SHA-256](../SHA256SUMS) · ≥ 1 GiB · .NET Framework 4.8 · Edge / Chrome
+
+Version préliminaire non signée. Vérifiez la somme de contrôle avant l’installation.
+
+## Installation
+
+Choisissez un dossier local privé. Aucun droit d’administration requis. Vérifiez le SHA-256 avant de double-cliquer. Gardez le chemin proposé ou indiquez un nouveau dossier sur un disque fixe. Python est inclus. Les raccourcis sont facultatifs.
+
+**Menu Démarrer** / **Raccourci sur le bureau** → **Installer ou réparer** → **Ouvrir AI Hub** (`Start.exe`)
+
+![Installation](images/setup-fr.png)
+
+## Exemple en cinq minutes
+
+**Ouvrir l’exemple** → **Révision** → **Approuver** / **Refuser**
+
+Lisez la proposition, motivez votre choix puis confirmez. Vérifiez la décision sur la page d’accueil. Aucun compte requis.
+
+![Exemple · Préparer la sortie](images/home-fr.png)
+
+## Connexion à une IA · MCP
+
+Installez séparément le client de votre choix. Ouvrez le profil du projet et demandez un résumé de passation. Créez des profils dédiés au projet sans changer les réglages par défaut.
+
+**Connexions IA** → **Configurer les deux applications** → **Relancer le diagnostic** → **Ouvrir Codex** / **Ouvrir Claude Code**
+
+Le test local ne vous connecte pas. Les applications peuvent transmettre des données et entraîner des frais.
+
+## Sauvegarde et restauration
+
+**Sauvegarde et restauration** → **Sauvegarder maintenant** → **Restaurer une copie**
+
+Sauvegardez entrées, décisions et révisions. La restauration crée une copie et conserve l’original. Vérifiez que la copie est active et rouvrez les sessions avec son profil. Conservez une sauvegarde en lieu sûr sur un autre disque.
+
+`MyHub/data` · `MyHub/recovered-*` · `MyHub/connections`
+
+## Confidentialité
+
+Les données restent dans MyHub. Aucune statistique d’utilisation n’est envoyée. Vérifiez les données partagées avec votre outil d’IA. Le test local ne vous connecte pas. Les applications peuvent transmettre des données et entraîner des frais.
+
+## Questions fréquentes et dépannage
+
+Puis-je travailler hors ligne ? Oui. En cas d’échec, fermez les sessions, vérifiez les droits d’écriture et réessayez au même endroit. Sauvegardez avant la mise à jour. Pour désinstaller, relancez le programme d’installation.
+
+- **Installer ou réparer** — Vérifiez les droits d’écriture et l’espace disponible, puis réessayez. Conservez MyHub.
+- **Récupérer une mise à jour interrompue** — Les données et sauvegardes de MyHub seront conservées. Fermez AI Hub et les applications connectées.
+- **Désinstaller** — Application supprimée. Vos données restent dans MyHub.
+
+La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
+
+## Notes de version · 0.2.3
+
+Huit langues, validation locale et aperçu du programme d’installation Windows.
+
+La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
+
+[Restauration hors ligne de la version installée (en anglais)](../SUPPORT.md#windows-offline-recovery)
+
+[Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)

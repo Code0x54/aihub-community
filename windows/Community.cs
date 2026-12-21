@@ -1,0 +1,210 @@
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Drawing;
+using System.Globalization;
+using System.IO;
+using System.IO.Compression;
+using System.Reflection;
+using System.Security.Cryptography;
+using System.Text;
+using System.Windows.Forms;
+
+class Community : Form {
+    const string Product = "AI Hub Community";
+    const string Stamp = "AIHub.Community.0.2.3";
+    static string[] tags = { "en","ko","ja","zh-CN","de","fr","es","pt-BR" };
+    static string[][] catalog = CATALOG_DATA;
+    string[] L { get { return catalog[language.SelectedIndex]; } }
+    ComboBox language = new ComboBox();
+    TextBox folder = new TextBox();
+    Label policy = new Label(), help = new Label(), result = new Label(), caution = new Label();
+    CheckBox menu = new CheckBox(), desktop = new CheckBox();
+    Button browse = new Button(), install = new Button(), remove = new Button(), recover = new Button(), launch = new Button();
+    ProgressBar progress = new ProgressBar();
+    bool running;
+    int message = -1;
+
+    [STAThread] static int Main() {
+        Application.EnableVisualStyles();
+        Application.SetCompatibleTextRenderingDefault(false);
+#if SETUP
+        Application.Run(new Community());
+        return 0;
+#else
+        try { Open(AppDomain.CurrentDomain.BaseDirectory); return 0; }
+        catch(Exception e) { MessageBox.Show(e.Message,Product);return 2; }
+#endif
+    }
+
+    static void Open(string dir) {
+        CheckLocation(dir);
+        var info = new ProcessStartInfo(Path.Combine(dir,@"Python\python.exe"),"-I -B -X utf8 desktop.py");
+        info.WorkingDirectory=dir; info.UseShellExecute=false; info.CreateNoWindow=true;
+        Process.Start(info);
+    }
+    static void CheckLocation(string dir) {
+        if(dir.StartsWith(@"\\") || dir.Length>116 || Path.GetPathRoot(dir)==dir ||
+           new DriveInfo(Path.GetPathRoot(dir)).DriveType!=DriveType.Fixed)throw new IOException();
+        for(var p=new DirectoryInfo(dir);p!=null;p=p.Parent)
+            if(p.Exists && (p.Attributes & FileAttributes.ReparsePoint)!=0)throw new IOException();
+    }
+    static string Digest(Stream s) {
+        using(var alg=SHA256.Create())return BitConverter.ToString(alg.ComputeHash(s)).Replace("-","");
+    }
+    static string EntryPath(string dir,string name){
+        string p=Path.GetFullPath(Path.Combine(dir,name));
+        if(!p.StartsWith(dir+Path.DirectorySeparatorChar,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
+        for(var parent=new DirectoryInfo(Path.GetDirectoryName(p));parent!=null;parent=parent.Parent)
+            if(parent.Exists && (parent.Attributes & FileAttributes.ReparsePoint)!=0)throw new InvalidDataException();
+        if(File.Exists(p)&&(File.GetAttributes(p)&FileAttributes.ReparsePoint)!=0)throw new InvalidDataException();
+        return p;
+    }
+    void Advance(int value) {
+        progress.Value=value;progress.Refresh();Application.DoEvents();
+    }
+    void RunManager(string dir,string action) {
+        var info=new ProcessStartInfo(Path.Combine(dir,@"Python\python.exe"),"-I -B -X utf8 manage.py "+action+" MyHub");
+        info.WorkingDirectory=dir; info.CreateNoWindow=true; info.UseShellExecute=false;
+        info.EnvironmentVariables["PIP_NO_INDEX"]="1";
+        using(var p=Process.Start(info)) {
+            while(!p.WaitForExit(125)) Application.DoEvents();
+            if(p.ExitCode!=0)throw new IOException();
+        }
+    }
+    void Links(string dir,bool deleting) {
+        string target=Path.Combine(dir,"Start.exe");
+        foreach(var choice in new[]{menu,desktop}){
+            if(!deleting&&!choice.Checked)continue;
+            string home=Environment.GetFolderPath(choice==menu?Environment.SpecialFolder.Programs:Environment.SpecialFolder.DesktopDirectory);
+            if(String.IsNullOrEmpty(home))continue;
+            string link=Path.Combine(home,Product+".lnk");
+            if(deleting&&!File.Exists(link))continue;
+            if(!deleting&&File.Exists(link))continue;
+            dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
+            dynamic item=shell.CreateShortcut(link);
+            if(deleting){
+                if(item.Description==Stamp && String.Equals((string)item.TargetPath,target,StringComparison.OrdinalIgnoreCase)
+                    && String.IsNullOrEmpty((string)item.Arguments))File.Delete(link);
+            } else {
+                item.TargetPath=target;item.WorkingDirectory=dir;item.Description=Stamp;item.Save();
+            }
+        }
+    }
+    void Execute(string mode) {
+        if(running)return;
+        string dir;
+        try{dir=Path.GetFullPath(folder.Text.Trim()).TrimEnd('\\');CheckLocation(dir);}
+        catch{ShowStatus(11);return;}
+        bool deleting=mode=="remove";
+        if(deleting&&MessageBox.Show(this,L[8]+"?\n"+dir+"\n\n"+L[9],Product,MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+        running=true;
+        foreach(Control c in new Control[]{install,remove,recover,launch,browse,menu,desktop,folder,language})c.Enabled=false;
+        launch.Visible=false;
+        ShowStatus(15);Advance(1);
+        try {
+            string marker=Path.Combine(dir,"Community.id");
+            bool existing=Directory.Exists(dir);
+            if(File.Exists(dir) || (existing&&(!File.Exists(marker)||File.ReadAllText(marker)!=Stamp)) ||
+               (!existing&&mode!="install")){ShowStatus(12);return;}
+            if(mode=="install"&&new DriveInfo(Path.GetPathRoot(dir)).AvailableFreeSpace<1073741824L){ShowStatus(13);return;}
+            using(var raw=Assembly.GetExecutingAssembly().GetManifestResourceStream("payload")){
+                if(Digest(raw)!="ARCHIVE_DIGEST")throw new InvalidDataException();
+                raw.Position=0;
+                using(var zip=new ZipArchive(raw,ZipArchiveMode.Read)){
+                    string stage=existing?dir:dir+"."+Guid.NewGuid().ToString("N")+".part";
+                    if(!existing)Directory.CreateDirectory(stage);
+                    CheckLocation(dir);
+                    var files=new List<string>();
+                    int n=0;
+                    foreach(var e in zip.Entries){
+                        string path=EntryPath(stage,e.FullName);
+                        if(File.Exists(path)){
+                            using(var source=e.Open())using(var local=File.OpenRead(path))
+                                if(Digest(source)!=Digest(local)){ShowStatus(12);return;}
+                        } else if(!deleting) {
+                            Directory.CreateDirectory(Path.GetDirectoryName(path));
+                            using(var source=e.Open())using(var dest=new FileStream(path,FileMode.CreateNew))source.CopyTo(dest);
+                        }
+                        files.Add(path);
+                        if(++n%20==0)Advance(5+40*n/zip.Entries.Count);
+                    }
+                    if(!existing){
+                        File.WriteAllText(Path.Combine(stage,"Community.id"),Stamp);
+                        Directory.Move(stage,dir);
+                    }
+                    Advance(50);
+                    progress.Style=ProgressBarStyle.Marquee;
+                    if(deleting){
+                        if(File.Exists(Path.Combine(dir,@"MyHub\runtime\Lib\site-packages\aihub\__init__.py")))RunManager(dir,"remove");
+                        Links(dir,true);
+                        foreach(string file in files)if(File.Exists(file))File.Delete(file);
+                        ShowStatus(16);
+                    } else {
+                        RunManager(dir,mode);
+                        if(mode=="install")Links(dir,false);
+                        ShowStatus(10); launch.Visible=true;
+                    }
+                    Advance(100);
+                }
+            }
+        } catch(Exception e){
+            ShowStatus(11);
+            result.Text+="  ("+e.GetType().Name+")";
+        } finally{
+            progress.Style=ProgressBarStyle.Blocks;
+            running=false;
+            foreach(Control c in new Control[]{install,remove,recover,launch,browse,menu,desktop,folder,language})c.Enabled=true;
+        }
+    }
+    void ShowStatus(int key){message=key;result.Text=key<0?"":L[key];}
+    void Translate(){
+        policy.Text=L[2]; help.Text=L[4]+"\n"+L[3];caution.Text=L[19]+"\n"+L[9];
+        install.Text=L[5];menu.Text=L[6];desktop.Text=L[7];remove.Text=L[8];
+        recover.Text=L[14];launch.Text=L[10];browse.Text=L[18];folder.AccessibleName=L[4];
+        ShowStatus(message);
+    }
+    Community(){
+        Text=Product+" · 0.2.3"; Font=new Font("Segoe UI",10);
+        AutoScaleMode=AutoScaleMode.Dpi; StartPosition=FormStartPosition.CenterScreen;
+        ClientSize=new Size(680,620); BackColor=Color.White; ForeColor=Color.FromArgb(26,38,70);
+        var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,Padding=new Padding(22),WrapContents=false,FlowDirection=FlowDirection.TopDown};
+        Controls.Add(panel);
+        var heading=new Label{Text=Product,Font=new Font("Segoe UI",18,FontStyle.Bold),AutoSize=true};
+        panel.Controls.Add(heading);
+        language.DropDownStyle=ComboBoxStyle.DropDownList;language.Width=230;language.AccessibleName="Language";
+        foreach(var row in catalog)language.Items.Add(row[0]);
+        panel.Controls.Add(language);
+        foreach(var label in new[]{policy,help,caution,result}){
+            label.AutoSize=true;label.MaximumSize=new Size(596,0);label.Margin=new Padding(4,9,4,6);
+        }
+        panel.Controls.Add(policy);panel.Controls.Add(help);
+        folder.Width=466;folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Product);
+        folder.TextChanged+=(s,e)=>{launch.Visible=false;ShowStatus(-1);};
+        foreach(var c in new Control[]{browse,menu,desktop,install,remove,recover,launch}){
+            c.AutoSize=true;c.Padding=new Padding(6,4,6,4);
+        }
+        foreach(var btn in new[]{launch,install}){
+            btn.BackColor=Color.FromArgb(74,58,191);btn.ForeColor=Color.White;btn.FlatStyle=FlatStyle.Flat;
+        }
+        foreach(var row in new[]{new Control[]{folder,browse},new Control[]{menu,desktop},new Control[]{install,remove},new Control[]{recover}}){
+            var group=new FlowLayoutPanel{AutoSize=true,MaximumSize=new Size(608,0)};
+            group.Controls.AddRange(row);panel.Controls.Add(group);
+            if(row[0]==menu)panel.Controls.Add(caution);
+        }
+        progress.Width=580;progress.Height=12;panel.Controls.Add(progress);panel.Controls.Add(result);
+        panel.Controls.Add(launch);launch.Visible=false;
+        language.SelectedIndexChanged+=(s,e)=>Translate();
+        string code=CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+        language.SelectedIndex=Math.Max(0,Array.FindIndex(tags,x=>x.Split('-')[0]==code));
+        browse.Click+=(s,e)=>{using(var dialog=new FolderBrowserDialog()){
+            dialog.Description=L[4];if(dialog.ShowDialog()==DialogResult.OK)folder.Text=Path.Combine(dialog.SelectedPath,Product);
+        }};
+        install.Click+=(s,e)=>Execute("install");remove.Click+=(s,e)=>Execute("remove");
+        recover.Click+=(s,e)=>Execute("recover");launch.Click+=(s,e)=>{try{Open(folder.Text);Close();}catch{ShowStatus(11);}};
+        FormClosing+=(s,e)=>{if(running)e.Cancel=true;};
+        var area=Screen.FromControl(this).WorkingArea;
+        Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
+    }
+}

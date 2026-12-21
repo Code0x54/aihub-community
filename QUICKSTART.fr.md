@@ -1,0 +1,38 @@
+[Windows · Français](docs/fr.md)
+
+La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
+
+**Seul le code source est disponible ici. Le programme d’installation Windows n’est pas encore publié.**
+
+CLI · Python 3.12
+
+# Prendre en main AI Hub Community
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+Un assistant signale que le déploiement est terminé. Il reste pourtant à tester la restauration. Dans cet exemple, vous allez **reporter la mise en production** et vérifier ce que verra la personne qui reprendra le travail.
+
+Utilisez Windows x64 et Python 3.12. Placez une copie du code source dans un nouveau dossier où vous pouvez écrire, puis ouvrez PowerShell dans le dossier qui contient `demo.py`. L’installation peut nécessiter le téléchargement de dépendances. Une fois les dépendances installées, la démonstration fonctionne hors ligne et sans compte de service d’IA.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## Valider la proposition dans le terminal
+
+1. `Review reason:` — Lisez la proposition. Si vous l’acceptez, précisez votre motif, par exemple `Attendons la fin du test de restauration.`, puis appuyez sur Entrée.
+2. `Type project ID to confirm:` — Saisissez `atlas` et appuyez sur Entrée. Pour annuler avant la confirmation, utilisez Ctrl+C.
+
+Un autre processus relit la décision validée. Les deux lignes suivantes confirment le report de la mise en production et indiquent la prochaine étape, à savoir le test de restauration.
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+La démonstration ne déploie rien. Chaque exécution crée un dossier dont le nom commence par `handoff-`. Le fichier JSON indiqué à la dernière ligne contient les données d’un seul projet. Pour restaurer l’ensemble des projets, effectuez une sauvegarde complète.
+
+[Connexion MCP, sauvegarde et restauration (en anglais)](OPERATIONS.md)

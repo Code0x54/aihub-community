@@ -1,0 +1,38 @@
+[Windows · Deutsch](docs/de.md)
+
+Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf ARM, macOS, Linux und weitere Systeme sind ungeprüft. Keine Kompatibilitätsgarantie. Technischer Support ist nur für Windows 11 x64 geplant.
+
+**Hier ist nur der Quellcode verfügbar. Das Windows-Installationsprogramm wurde noch nicht veröffentlicht.**
+
+CLI · Python 3.12
+
+# Erste Schritte mit AI Hub Community
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+Ein KI-Assistent meldet, dass das Deployment abgeschlossen ist. Der Wiederherstellungstest steht aber noch aus. In diesem Beispiel **verschiebst du die Freigabe** und prüfst, welche Informationen beim nächsten Assistenten ankommen.
+
+Du brauchst Windows x64 und Python 3.12. Entpacke den Quellcode in einen neuen Ordner mit Schreibzugriff. Öffne PowerShell in dem Ordner, der `demo.py` enthält. Bei der Installation werden bei Bedarf Pakete heruntergeladen. Anschließend läuft das Beispiel offline und ohne Konto bei einem KI-Anbieter.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## Vorschlag im Terminal bestätigen
+
+1. `Review reason:` — Lies den Vorschlag. Wenn du zustimmst, gib eine Begründung ein, etwa `Der Wiederherstellungstest steht noch aus.`, und drücke die Eingabetaste.
+2. `Type project ID to confirm:` — Gib `atlas` ein und drücke die Eingabetaste. Vor der Bestätigung kannst du mit Ctrl+C abbrechen.
+
+Ein neuer Prozess liest die bestätigte Entscheidung. Die folgenden zwei Zeilen zeigen, dass die Freigabe verschoben wurde und als Nächstes die Wiederherstellung getestet werden soll.
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+Die Demo führt kein echtes Deployment aus. Bei jedem Durchlauf entsteht ein neuer Ordner mit dem Präfix `handoff-`. Die in der letzten Zeile genannte JSON-Datei enthält nur ein Projekt. Für die Wiederherstellung aller Projekte brauchst du eine vollständige Sicherung.
+
+[MCP-Verbindung, Sicherung und Wiederherstellung (Englisch)](OPERATIONS.md)

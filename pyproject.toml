@@ -1,0 +1,16 @@
+[build-system]
+requires=["setuptools==84.2.1"]
+build-backend="setuptools.build_meta"
+[project]
+license="Apache-2.0"
+license-files=["LICENSE", "THIRD_PARTY.md"]
+name="aihub-community"
+version="0.2.3"
+requires-python=">=3.12"
+dependencies=["mcp==1.30.0","pydantic==2.14.4","portalocker==4.5.0"]
+[project.scripts]
+aihub="aihub.cli:main"
+[tool.setuptools.package-data]
+aihub=["languages.json","sql/*.sql","sql/*.json"]
+[tool.pytest.ini_options]
+testpaths=["tests/acceptance"]

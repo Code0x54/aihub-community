@@ -1,0 +1,38 @@
+[Windows · Português do Brasil](docs/pt-BR.md)
+
+A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, macOS, Linux e outros sistemas ainda não foram validados. Não há garantia de compatibilidade. O suporte técnico está previsto apenas para Windows 11 x64.
+
+**Por enquanto, apenas o código-fonte está disponível. O instalador do Windows ainda não foi lançado.**
+
+CLI · Python 3.12
+
+# Primeiros passos com o AI Hub Community
+
+[English](README.md) · [한국어](QUICKSTART.ko.md) · [日本語](QUICKSTART.ja.md) · [简体中文](QUICKSTART.zh-CN.md) · [Español](QUICKSTART.es.md) · [Português (Brasil)](QUICKSTART.pt-BR.md) · [Français](QUICKSTART.fr.md) · [Deutsch](QUICKSTART.de.md)
+
+Um assistente informou que concluiu a implantação, mas o teste de recuperação ainda está pendente. Neste exemplo, você vai **adiar o lançamento** e conferir como essa decisão aparece para quem retomar o trabalho.
+
+Use o Windows x64 e o Python 3.12. Extraia o código em uma nova pasta com permissão de gravação e abra o PowerShell na pasta que contém o arquivo `demo.py`. A instalação pode baixar os pacotes necessários. Depois disso, você pode testar o exemplo sem conexão com a internet e sem uma conta de IA.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements.lock
+.\.venv\Scripts\python.exe -m pip install --no-build-isolation --no-deps .
+.\.venv\Scripts\python.exe -I -X utf8 demo.py
+```
+
+## Como confirmar a decisão
+
+1. `Review reason:` — Leia a proposta. Se concordar, informe o motivo, por exemplo `Vamos aguardar o teste de recuperação.`, e pressione Enter.
+2. `Type project ID to confirm:` — Digite `atlas` e pressione Enter. Para cancelar antes da confirmação, pressione Ctrl+C.
+
+Outro processo lê a decisão aprovada. As duas linhas abaixo indicam que o lançamento foi adiado e que o próximo passo é executar o teste de recuperação.
+
+```text
+Approved decision: Hold the release
+Next action: Run the recovery test
+```
+
+O exemplo não faz uma implantação real. Cada execução cria uma pasta com o prefixo `handoff-`. O arquivo JSON indicado na última linha contém os dados de um único projeto. Para restaurar todos os projetos, faça um backup completo.
+
+[Conexão via MCP, backup e restauração (em inglês)](OPERATIONS.md)

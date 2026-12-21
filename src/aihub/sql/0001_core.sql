@@ -1,0 +1,11 @@
+CREATE TABLE meta(id TEXT PRIMARY KEY, owner TEXT NOT NULL, format INTEGER NOT NULL);
+CREATE TABLE schema_migrations(version INTEGER PRIMARY KEY,name TEXT NOT NULL,checksum TEXT NOT NULL, applied_at TEXT NOT NULL);
+CREATE TABLE projects(p TEXT PRIMARY KEY,name TEXT NOT NULL,revision INTEGER NOT NULL,created_at TEXT NOT NULL);
+CREATE TABLE entities(p TEXT NOT NULL REFERENCES projects(p),id TEXT NOT NULL,kind TEXT NOT NULL,revision INTEGER NOT NULL,doc TEXT NOT NULL CHECK(json_valid(doc)),PRIMARY KEY(p,id));
+CREATE UNIQUE INDEX active_key ON entities(p,json_extract(doc,'$.key')) WHERE kind='decision' AND json_extract(doc,'$.status')='active';
+CREATE TABLE links(p TEXT NOT NULL,src TEXT NOT NULL,dst TEXT NOT NULL,PRIMARY KEY(p,src,dst),FOREIGN KEY(p,src) REFERENCES entities(p,id),FOREIGN KEY(p,dst) REFERENCES entities(p,id));
+CREATE TABLE audit(p TEXT NOT NULL REFERENCES projects(p),seq INTEGER NOT NULL,event TEXT NOT NULL,digest TEXT NOT NULL,PRIMARY KEY(p,seq));
+CREATE TABLE revisions(p TEXT NOT NULL,id TEXT NOT NULL,revision INTEGER NOT NULL,seq INTEGER NOT NULL,snapshot TEXT NOT NULL,PRIMARY KEY(p,id,revision),FOREIGN KEY(p,id) REFERENCES entities(p,id),FOREIGN KEY(p,seq) REFERENCES audit(p,seq) DEFERRABLE INITIALLY DEFERRED);
+CREATE TABLE receipts(p TEXT NOT NULL,actor TEXT NOT NULL,key TEXT NOT NULL,request_hash TEXT NOT NULL,result TEXT NOT NULL,seq INTEGER NOT NULL,PRIMARY KEY(p,actor,key),FOREIGN KEY(p,seq) REFERENCES audit(p,seq));
+CREATE TRIGGER audit_events_no_update BEFORE UPDATE ON audit BEGIN SELECT RAISE(ABORT,'append-only'); END;
+CREATE TRIGGER audit_events_no_delete BEFORE DELETE ON audit BEGIN SELECT RAISE(ABORT,'append-only'); END;
