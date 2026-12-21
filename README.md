@@ -2,11 +2,13 @@
 
 **Carry project decisions between Claude Code and Codex.** AI Hub keeps proposals, human decisions, and next steps in a local SQLite database that both assistants can read through MCP.
 
-[**Try the interactive demo →**](https://aihub.centurymin.com/en/#demo)　·　[**한국어 데모 →**](https://aihub.centurymin.com/ko/#demo)　·　[Download for Windows 11 x64](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe)　·　[Run from source](#developer-quick-start-in-powershell)
+[**Try the interactive demo**](https://aihub.centurymin.com/en/#demo)　·　[**한국어 데모**](https://aihub.centurymin.com/ko/#demo)
+
+[Windows 11 x64 download](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe) · [Run from source](#developer-quick-start-in-powershell)
 
 Claude Code proposes a deployment. **What should Codex do if you say no?** Try both choices with sample data. The browser demo needs no install, account, or live AI model.
 
-[![Sample handoff from Claude Code through human review to Codex. Click to try both decisions.](docs/images/handoff-demo.gif)](https://aihub.centurymin.com/en/#demo)
+[![Sample handoff showing how rejecting or approving a Claude Code proposal changes the next step for Codex.](docs/images/handoff-demo.gif)](https://aihub.centurymin.com/en/#demo)
 
 | Your decision in the demo | Next step shown to Codex |
 | --- | --- |
