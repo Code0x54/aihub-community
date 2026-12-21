@@ -1,4 +1,4 @@
-"""Build offline. Supply the assembled kit, reviewed Python 3.12.10 layout and an empty output path."""
+"""Build Windows installer. Supply KIT, --online or a reviewed Python layout, and OUTPUT."""
 import sys,zipfile,subprocess,hashlib,re,json,shutil,email
 from pathlib import Path
 here=Path(__file__).resolve().parent
@@ -14,21 +14,30 @@ def copy(a,b):
  assert a.resolve()==a and a.is_file() and not b.exists()
  b.parent.mkdir(parents=True,exist_ok=True)
  shutil.copyfile(a,b)
+online=sys.argv[2]=="--online"
+pins=json.loads((here/"downloads.json").read_bytes())
+packages=[]
 checks=json.loads((kit/'checksums.json').read_bytes())
 for name,digest in checks.items():
  f=kit/name
  assert f.is_relative_to(kit) and '..' not in Path(name).parts and h(f)==digest
+ if online and name.startswith("wheels/"):
+  url,sha=pins[f.name]
+  assert url.startswith("https://files.pythonhosted.org/") and url.endswith("/"+f.name) and sha==digest
+  packages.append([name,url,sha.upper()])
+  continue
  copy(f,app/name)
 copy(kit/'checksums.json',app/'checksums.json')
 for f in ('LICENSE','THIRD_PARTY.md'):copy(src/f,app/f)
-# Ship a private Python home. Exclude user modules, bytecode, test tools and Tk.
-for name in ('LICENSE.txt','python.exe','pythonw.exe','python3.dll','python312.dll','vcruntime140.dll','vcruntime140_1.dll'):
- copy(python/name,app/'Python'/name)
-for directory in ('DLLs','Lib'):
- for f in sorted((python/directory).rglob('*')):
-  rel=f.relative_to(python)
-  if f.is_file() and f.suffix!='.pyc' and not set(rel.parts).intersection({'__pycache__','site-packages','idlelib','tkinter','turtledemo','tests','test'}) and not f.name.startswith(('tk86','tcl86','_tkinter')):
-   copy(f,app/'Python'/rel)
+if not online:
+ # Ship a private Python home. Exclude user modules, bytecode, test tools and Tk.
+ for name in ('LICENSE.txt','python.exe','pythonw.exe','python3.dll','python312.dll','vcruntime140.dll','vcruntime140_1.dll'):
+  copy(python/name,app/'Python'/name)
+ for directory in ('DLLs','Lib'):
+  for f in sorted((python/directory).rglob('*')):
+   rel=f.relative_to(python)
+   if f.is_file() and f.suffix!='.pyc' and not set(rel.parts).intersection({'__pycache__','site-packages','idlelib','tkinter','turtledemo','tests','test'}) and not f.name.startswith(('tk86','tcl86','_tkinter')):
+    copy(f,app/'Python'/rel)
 notes=app/'Notices'
 notes.mkdir()
 db=[]
@@ -55,6 +64,10 @@ write(notes/'index.json',db)
 tags=['en','ko','ja','zh-CN','de','fr','es','pt-BR']
 rows=json.loads((here/'locales.json').read_bytes())
 code=(here/'Community.cs').read_text('utf8').replace("CATALOG_DATA","new string[][] {"+','.join("new string[]{"+','.join(json.dumps(x,ensure_ascii=False) for x in rows[t])+"}" for t in tags)+"}")
+if online:
+ assert len(packages)==len(pins)>0
+ code=code.replace("PACKAGE_DATA","new string[][] {"+','.join('new string[]{'+','.join(map(json.dumps,row))+'}' for row in packages)+'}')
+ code="#define ONLINE\n"+code
 def compile_app(path,source,*args):
  cs=out/(path.stem+'.cs')
  cs.write_text(source,'utf-8-sig')

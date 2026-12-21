@@ -1,6 +1,6 @@
 # AI Hub Community · 한국어
 
-**현재 소스 코드만 제공합니다. Windows 설치 파일은 아직 배포하지 않습니다.** [**소스로 시작하기**](../QUICKSTART.ko.md)
+[**Windows용 다운로드 · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
 
 SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 제공되는 별도 체크섬으로 확인하세요.
 
@@ -10,7 +10,7 @@ SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 
 
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 
-### Windows 설치기 미리보기 · 미배포
+### Windows용 다운로드
 
 `AIHub-Community.exe` · [EXE SHA-256](../SHA256SUMS) · ≥ 1 GiB · .NET Framework 4.8 · Edge / Chrome
 
@@ -18,7 +18,7 @@ SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 
 
 ## 설치
 
-나만 사용하는 로컬 폴더를 선택하세요. 관리자 권한은 필요하지 않습니다. 더블클릭하기 전에 SHA-256을 대조하세요. 기본 위치를 쓰거나 고정 드라이브에 새 폴더 이름을 입력하세요. Python이 포함되어 있습니다. 바로가기는 선택 사항입니다.
+처음 설치할 때 NuGet과 PyPI에서 Python과 필수 패키지를 받기 위해 인터넷이 필요합니다. 설치 후에는 계정 없이 오프라인으로 쓸 수 있습니다. 개인용 로컬 폴더를 선택하세요. 관리자 권한은 필요 없으며 바로가기는 선택 사항입니다.
 
 **시작 메뉴** / **바탕 화면 바로가기** → **설치 또는 복구** → **AI Hub 열기** (`Start.exe`)
 

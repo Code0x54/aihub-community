@@ -1,6 +1,6 @@
 # Which edition do I need?
 
-| Task | Community | Pro preview |
+| Task | Community | Pro |
 |---|---|---|
 | Work locally | Offline records, search, decisions and a project handoff | Compare selected projects and resume longer work |
 | Review | Submit a proposal, inspect evidence, approve or reject, follow history | Check evidence, overlapping work and stale entries |
@@ -9,4 +9,4 @@
 | Protect data | Manual backups, restore as a copy, JSON export | Scheduled backup while open and experimental encrypted transfers to user-controlled storage |
 | Interface | Eight languages | Eight languages |
 
-The separate Pro preview is not included or required. Personal server tools are experimental. No hosted service or third-party account is provided. Review results still require human judgment. [Return to setup](en.md).
+Community is free. [Compare subscription plans](https://aihub.centurymin.com/en/#pricing) if you want Pro. Pro is installed separately. Back up existing records before switching. Personal server tools are experimental. No hosted service or third-party account is provided. Review results still require human judgment. [Return to setup](en.md).

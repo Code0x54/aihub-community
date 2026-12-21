@@ -1,6 +1,6 @@
 # AI Hub Community · English
 
-**Only source code is available here. The Windows installer has not been released.** [**Start from source**](../README.md#developer-quick-start-in-powershell)
+[**Download for Windows · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
 
 The SHA256SUMS file covers the separate EXE only. Verify the source ZIP against its own checksum supplied alongside the archive.
 
@@ -10,7 +10,7 @@ The SHA256SUMS file covers the separate EXE only. Verify the source ZIP against 
 
 Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
 
-### Windows installer preview (unreleased)
+### Download for Windows
 
 `AIHub-Community.exe` · [EXE SHA-256](../SHA256SUMS) · ≥ 1 GiB · .NET Framework 4.8 · Edge / Chrome
 
@@ -18,7 +18,7 @@ Unsigned preview. Verify the checksum before installation.
 
 ## Install
 
-Choose a private local folder. No administrator access is required. Check the SHA-256 before you double-click. Keep the default or enter a new folder name on a fixed drive. Python is included. Choose shortcuts if needed.
+The first installation needs internet access to download Python and dependencies from NuGet and PyPI. After setup, Community works offline without an account. Choose a private local folder. Installing does not require administrator access. Shortcuts are optional.
 
 **Start menu** / **Desktop shortcut** → **Install or repair** → **Open AI Hub** (`Start.exe`)
 

@@ -2,7 +2,9 @@
 
 Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf ARM, macOS, Linux und weitere Systeme sind ungeprüft. Keine Kompatibilitätsgarantie. Technischer Support ist nur für Windows 11 x64 geplant.
 
-**Hier ist nur der Quellcode verfügbar. Das Windows-Installationsprogramm wurde noch nicht veröffentlicht.**
+[**Für Windows herunterladen · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe)
+
+Die Ersteinrichtung lädt Python und Pakete von NuGet und PyPI und benötigt Internet. Danach läuft Community offline ohne Konto.
 
 CLI · Python 3.12
 

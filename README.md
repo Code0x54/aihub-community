@@ -6,19 +6,19 @@ Give your next coding assistant a reliable answer to “What did we decide, and 
 
 An agent reports that deployment is complete. A reviewer wants to wait for a recovery test. AI Hub keeps both statements and records who approved the decision. The next assistant can pick up the work without reading the entire chat.
 
-**Only source code is available here. The Windows installer has not been released.** [**Start from source**](README.md#developer-quick-start-in-powershell)
+[**Download for Windows 11 x64**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [Release files](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.3) · [Run from source](#developer-quick-start-in-powershell)
 
 The SHA256SUMS file covers the separate EXE only. Verify the source ZIP against its own checksum supplied alongside the archive.
 
-## Windows installer preview (unreleased)
+## Install on Windows
 
 Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
 
 [Download checklist and installation](docs/en.md) · [EXE SHA-256](SHA256SUMS) · [Troubleshooting](SUPPORT.md)
 
-This is an unsigned preview. The installer is a separate artifact. There is no public download in this source tree. Check the publisher and checksum before opening a copy. Leave Windows security enabled.
+This preview is unsigned. Verify the SHA-256 above before opening the installer. Keep Windows security enabled. No AI Hub account, subscription, or separate Python installation is required.
 
-1. Double-click **AIHub-Community.exe**. Pick a new private local folder and choose **Install or repair**. The installer includes Python.
+1. Open **AIHub-Community.exe**, pick a new private folder and choose **Install or repair**. First setup downloads a private Python runtime from NuGet and pinned dependencies from PyPI. The installer verifies their hashes. Allow 1 GB of free disk space.
 2. Choose **Open AI Hub** and **Open sample project**. Read the proposal. Give a reason and approve the hold.
 3. Return to the handoff. Check what was approved and which test is still due. Try a second review with your own sample project.
 
@@ -76,3 +76,5 @@ Set AIHUB_LANG to en, ko, ja, zh-CN, es, pt-BR, fr or de for localized CLI help,
 ## Optional desktop source
 
 From a private copy of this source, use a Python 3.12 virtual environment with the pinned build tools and a trusted wheelhouse for the target OS. Run python -I -X utf8 desktop/assemble.py WHEELHOUSE NEW_FOLDER. The kit is generated locally. Follow START.md in the resulting folder. No other edition is required.
+
+To build the small Windows installer, run `python -I -B windows/build.py KIT --online OUTPUT` with absolute paths to the assembled kit and a new output folder. It packages Community and a launcher. It does not bundle Python or third-party wheels.

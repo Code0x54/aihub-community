@@ -236,7 +236,8 @@
     "keyboard": "Tab으로 이동 · Esc로 대화상자 취소",
     "about": "AI Hub 정보",
     "platform": "출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.",
-    "privacyNotice": "데이터는 MyHub에 저장되며 사용 통계는 전송하지 않습니다. AI 앱과 공유할 내용을 확인하세요."
+    "privacyNotice": "데이터는 MyHub에 저장되며 사용 통계는 전송하지 않습니다. AI 앱과 공유할 내용을 확인하세요.",
+    "upgrade": "Pro로 업그레이드"
   },
   "en": {
     "k0": "Switch tools, keep decisions",
@@ -475,7 +476,8 @@
     "keyboard": "Tab to navigate · Esc to cancel dialog",
     "about": "About AI Hub",
     "platform": "Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.",
-    "privacyNotice": "Local data stays in MyHub. No usage reports are sent. Review what you share with an AI client."
+    "privacyNotice": "Local data stays in MyHub. No usage reports are sent. Review what you share with an AI client.",
+    "upgrade": "Upgrade to Pro"
   },
   "ja": {
     "k0": "ツールを変えても決定はそのまま",
@@ -714,7 +716,8 @@
     "keyboard": "Tab で移動 · Esc でキャンセル",
     "about": "AI Hub について",
     "platform": "初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。",
-    "privacyNotice": "データは MyHub に保存され、利用統計は送信されません。AI アプリとの共有内容を確認してください。"
+    "privacyNotice": "データは MyHub に保存され、利用統計は送信されません。AI アプリとの共有内容を確認してください。",
+    "upgrade": "Pro にアップグレード"
   },
   "zh-CN": {
     "k0": "切换工具，保留决策",
@@ -953,7 +956,8 @@
     "keyboard": "Tab 导航 · Esc 取消对话框",
     "about": "关于 AI Hub",
     "platform": "首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。",
-    "privacyNotice": "数据保存在 MyHub 中，不发送使用统计信息。请核对要与 AI 客户端共享的内容。"
+    "privacyNotice": "数据保存在 MyHub 中，不发送使用统计信息。请核对要与 AI 客户端共享的内容。",
+    "upgrade": "升级到 Pro"
   },
   "es": {
     "k0": "Cambia de herramienta sin perder decisiones",
@@ -1192,7 +1196,8 @@
     "keyboard": "Tab para navegar · Esc para cancelar",
     "about": "Acerca de AI Hub",
     "platform": "La primera versión se dirige a Windows 11 x64. Windows 10, Windows en ARM, macOS, Linux y otros sistemas siguen sin verificar. No se garantiza la compatibilidad. Solo se prevé asistencia técnica para Windows 11 x64.",
-    "privacyNotice": "Los datos se guardan en MyHub. No se envían estadísticas de uso. Revise qué comparte con su cliente de IA."
+    "privacyNotice": "Los datos se guardan en MyHub. No se envían estadísticas de uso. Revise qué comparte con su cliente de IA.",
+    "upgrade": "Pasar a Pro"
   },
   "pt-BR": {
     "k0": "Troque de ferramenta sem perder decisões",
@@ -1431,7 +1436,8 @@
     "keyboard": "Tab para navegar · Esc para cancelar",
     "about": "Sobre o AI Hub",
     "platform": "A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, macOS, Linux e outros sistemas ainda não foram validados. Não há garantia de compatibilidade. O suporte técnico está previsto apenas para Windows 11 x64.",
-    "privacyNotice": "Os dados ficam em MyHub. Não enviamos estatísticas de uso. Confira o que compartilha com seu aplicativo de IA."
+    "privacyNotice": "Os dados ficam em MyHub. Não enviamos estatísticas de uso. Confira o que compartilha com seu aplicativo de IA.",
+    "upgrade": "Assinar o Pro"
   },
   "fr": {
     "k0": "Changez d’outil en gardant vos décisions",
@@ -1670,7 +1676,8 @@
     "keyboard": "Tab pour naviguer · Échap pour annuler",
     "about": "À propos d’AI Hub",
     "platform": "La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.",
-    "privacyNotice": "Les données restent dans MyHub. Aucune statistique d’utilisation n’est envoyée. Vérifiez les données partagées avec votre outil d’IA."
+    "privacyNotice": "Les données restent dans MyHub. Aucune statistique d’utilisation n’est envoyée. Vérifiez les données partagées avec votre outil d’IA.",
+    "upgrade": "Passer à Pro"
   },
   "de": {
     "k0": "Tools wechseln, Entscheidungen behalten",
@@ -1909,6 +1916,7 @@
     "keyboard": "Tab zum Navigieren · Esc zum Abbrechen",
     "about": "Über AI Hub",
     "platform": "Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf ARM, macOS, Linux und weitere Systeme sind ungeprüft. Keine Kompatibilitätsgarantie. Technischer Support ist nur für Windows 11 x64 geplant.",
-    "privacyNotice": "Daten liegen in MyHub. Keine Übermittlung von Nutzungsstatistiken. Prüfen Sie, was Sie mit KI-Apps teilen."
+    "privacyNotice": "Daten liegen in MyHub. Keine Übermittlung von Nutzungsstatistiken. Prüfen Sie, was Sie mit KI-Apps teilen.",
+    "upgrade": "Auf Pro umsteigen"
   }
 }

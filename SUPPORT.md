@@ -18,7 +18,7 @@ Report only the app and Windows versions, language, action, sanitized error and 
 
 ## Windows offline recovery
 
-These steps are for a copy installed with **AIHub-Community.exe**. Source users should follow [Back up and restore](OPERATIONS.md#back-up-and-restore).
+Reinstalling missing components may require internet access to NuGet and PyPI. These steps are for a copy installed with **AIHub-Community.exe**. Source users should follow [Back up and restore](OPERATIONS.md#back-up-and-restore).
 
 1. Exit AI Hub and all connected AI clients. Stop writes. Copy the **entire MyHub folder** to a private location outside the installation, including any database side files, backups, recovered stores and profiles. Keep the original intact. Do not initialize a new database, edit selection.json or delete WAL or SHM files.
 2. If an update was interrupted, use **Recover interrupted update** in the matching installer before continuing. If the runtime is missing or damaged, do not rely on its CLI. After preserving MyHub, use **Install or repair** in the original folder with the same verified installer. If repair fails, use a clean installation of the same version in a new private folder. With both apps closed, copy only a verified backup directory (including its manifest.json and core.db) into the new installation's MyHub/data/backups under the same ID, without overwriting anything. Use data as the source below. If a trusted installer or backup is unavailable, stop and request help.

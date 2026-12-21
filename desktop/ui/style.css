@@ -761,6 +761,9 @@ button,select,input,textarea{max-width:100%}
 select:focus-visible,button:focus-visible{outline:3px solid #7876ee;outline-offset:2px}
 
 #language{padding:8px 4%;background:#f2f5fb}
+#language .upgrade{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:8px;background:#5137b8;color:white;font-size:14px;font-weight:650;text-decoration:none}
+#language .upgrade:hover{background:#392181}
+#language .upgrade:focus-visible{outline:3px solid #1a366c;outline-offset:3px}
 .langBox{margin-bottom:12px}
 .start{min-height:calc(100dvh - 52px)}
 aside nav button{text-align:left;line-height:1.35}

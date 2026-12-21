@@ -9,6 +9,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 using System.Windows.Forms;
+using System.Net;
 
 class Community : Form {
     const string Product = "AI Hub Community";
@@ -63,6 +64,65 @@ class Community : Form {
     void Advance(int value) {
         progress.Value=value;progress.Refresh();Application.DoEvents();
     }
+#if ONLINE
+    // Each public dependency is pinned at build time. Never execute a partial download.
+    static string[][] packages = PACKAGE_DATA;
+    void Fetch(string dir,string relative,string url,string sha) {
+        string path=EntryPath(dir,relative);
+        if(File.Exists(path)){
+            using(var f=File.OpenRead(path))if(Digest(f)==sha)return;
+            throw new InvalidDataException();
+        }
+        Directory.CreateDirectory(Path.GetDirectoryName(path));
+        string temp=path+"."+Guid.NewGuid().ToString("N")+".part";
+        try {
+            using(var wc=new WebClient()){
+                var job=wc.DownloadFileTaskAsync(new Uri(url),temp);
+                while(!job.IsCompleted){ Application.DoEvents(); System.Threading.Thread.Sleep(35); }
+                job.GetAwaiter().GetResult();
+            }
+            using(var f=File.OpenRead(temp))if(Digest(f)!=sha)throw new InvalidDataException();
+            File.Move(temp,path);
+        } finally {if(File.Exists(temp))File.Delete(temp);}
+    }
+    void PrepareRuntime(string dir,bool deleting,List<string> files) {
+        const string name="python.nupkg";
+        const string sha="0EB85C2DFCCCCF1B17352DE4C397F69194035B7D37149EACC16F1147D93DE3B8";
+        string archive=EntryPath(dir,name);
+        ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
+        if(!deleting)Fetch(dir,name,"https://api.nuget.org/v3-flatcontainer/python/3.12.10/python.3.12.10.nupkg",sha);
+        using(var raw=File.OpenRead(archive)){
+            if(Digest(raw)!=sha)throw new InvalidDataException();
+            raw.Position=0;
+            using(var zip=new ZipArchive(raw,ZipArchiveMode.Read)){
+                foreach(var e in zip.Entries){
+                    if(!e.FullName.StartsWith("tools/",StringComparison.Ordinal)||e.Name=="")continue;
+                    string path=EntryPath(dir,"Python/"+e.FullName.Substring(6));
+                    if(File.Exists(path)){
+                        using(var local=File.OpenRead(path))using(var source=e.Open())
+                            if(Digest(local)!=Digest(source))throw new InvalidDataException();
+                    } else if(!deleting){
+                        Directory.CreateDirectory(Path.GetDirectoryName(path));
+                        string temp=path+"."+Guid.NewGuid().ToString("N")+".part";
+                        using(var dest=File.OpenWrite(temp))using(var source=e.Open())source.CopyTo(dest);
+                        File.Move(temp,path);
+                    }
+                    files.Add(path);
+                    if(files.Count%50==0)Application.DoEvents();
+                }
+            }
+        }
+        files.Add(archive);
+        int count=0;
+        foreach(var item in packages){
+            string path=EntryPath(dir,item[0]);
+            if(!deleting)Fetch(dir,item[0],item[1],item[2]);
+            else if(File.Exists(path))using(var f=File.OpenRead(path))if(Digest(f)!=item[2])throw new InvalidDataException();
+            files.Add(path);
+            Advance(53+32*++count/packages.Length);
+        }
+    }
+#endif
     void RunManager(string dir,string action) {
         var info=new ProcessStartInfo(Path.Combine(dir,@"Python\python.exe"),"-I -B -X utf8 manage.py "+action+" MyHub");
         info.WorkingDirectory=dir; info.CreateNoWindow=true; info.UseShellExecute=false;
@@ -135,6 +195,9 @@ class Community : Form {
                         Directory.Move(stage,dir);
                     }
                     Advance(50);
+#if ONLINE
+                    PrepareRuntime(dir,deleting,files);
+#endif
                     progress.Style=ProgressBarStyle.Marquee;
                     if(deleting){
                         if(File.Exists(Path.Combine(dir,@"MyHub\runtime\Lib\site-packages\aihub\__init__.py")))RunManager(dir,"remove");

@@ -1,12 +1,12 @@
-# Community 0.2.3 · source preview
+# AI Hub Community 0.2.3 · Windows preview
 
 The CLI and stdio server provide local project records, search, version checks, human review and an audit history. A replacement proposal preserves earlier review history. Backup and recovery cover the full store. Export covers one project.
 
-Test target: Windows x64 and Python 3.12. The source preview does not ship a Python interpreter, Windows desktop installer, external AI clients, model weights or a payment service. No external account or payment is required to run the demo. See [Operations](OPERATIONS.md) before using an existing store.
+[Download Community for Windows 11 x64](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe). Setup verifies downloads from NuGet and PyPI. After installation, local use works offline. External AI clients, models and Pro are optional and distributed separately.
 
-0.2.3 adds opt-in human-facing translations. The data schema remains at version 3. This preview has not been published.
+0.2.3 includes eight languages and a manual link to compare Pro. The data schema remains at version 3.
 
-Only source code is available here. The Windows installer has not been released. The SHA256SUMS file covers the separate EXE only. Verify the source ZIP against its own checksum supplied alongside the archive.
+The unsigned EXE is published with [checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.3). The custom source ZIP has its own digest. Automatic GitHub archives may have different byte representations.
 
 ## Windows installer preview
 

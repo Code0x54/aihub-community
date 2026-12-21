@@ -65,6 +65,13 @@ const L = (() => {
           const p=document.createElement("p");p.textContent=line;details.append(p)
         }
         box.prepend(details);
+        const upgrade=document.createElement("a");
+        upgrade.className="upgrade";
+        upgrade.textContent=text("upgrade");
+        upgrade.href="https://aihub.centurymin.com/"+lang.toLowerCase()+"/#pricing";
+        upgrade.target="_blank";
+        upgrade.rel="noopener noreferrer";
+        box.append(upgrade);
       }
       const info=document.createElement("span");info.role="status";box.append(info);
       if(state?.damaged||state?.error)info.textContent=text("unsaved");

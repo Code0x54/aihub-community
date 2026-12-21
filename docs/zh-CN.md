@@ -1,6 +1,6 @@
 # AI Hub Community · 简体中文
 
-**目前仅提供源代码。Windows 安装程序尚未发布。** [**从源代码开始**](../QUICKSTART.zh-CN.md)
+[**下载 Windows 版 · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
 
 SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的独立校验值验证压缩包。
 
@@ -10,7 +10,7 @@ SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的�
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-### Windows 安装程序预览（尚未发布）
+### 下载 Windows 版
 
 `AIHub-Community.exe` · [EXE SHA-256](../SHA256SUMS) · ≥ 1 GiB · .NET Framework 4.8 · Edge / Chrome
 
@@ -18,7 +18,7 @@ SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的�
 
 ## 安装
 
-请选择个人本地文件夹。无需管理员权限。 双击前请核对 SHA-256。使用默认位置，或在本地固定磁盘上指定新文件夹名。已包含 Python，可按需创建快捷方式。
+首次安装时需要联网从 NuGet 和 PyPI 下载 Python 和依赖包。安装后无需账号即可离线使用。 请选择私人本地文件夹。无需管理员权限，可选择创建快捷方式。
 
 **开始菜单** / **桌面快捷方式** → **安装或修复** → **打开 AI Hub** (`Start.exe`)
 

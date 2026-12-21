@@ -2,7 +2,9 @@
 
 初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。
 
-**現在はソースコードのみを提供しています。Windows インストーラーは未配布です。**
+[**Windows 版をダウンロード · 0.2.3**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.3/AIHub-Community.exe)
+
+初回インストール時に NuGet と PyPI から Python と必要なパッケージを取得するため、ネット接続が必要です。設定後はアカウントなしでオフラインでも利用できます。
 
 CLI · Python 3.12
 
