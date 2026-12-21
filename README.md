@@ -1,38 +1,63 @@
 # AI Hub Community
 
+**Carry project decisions between Claude Code and Codex.** AI Hub keeps proposals, human decisions, and next steps in a local SQLite database that both assistants can read through MCP.
+
+[**Try the interactive demo →**](https://aihub.centurymin.com/en/#demo)　·　[**한국어 데모 →**](https://aihub.centurymin.com/ko/#demo)　·　[Download for Windows 11 x64](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe)　·　[Run from source](#developer-quick-start-in-powershell)
+
+Claude Code proposes a deployment. **What should Codex do if you say no?** Try both choices with sample data. The browser demo needs no install, account, or live AI model.
+
+[![Sample handoff from Claude Code through human review to Codex. Click to try both decisions.](docs/images/handoff-demo.gif)](https://aihub.centurymin.com/en/#demo)
+
+| Your decision in the demo | Next step shown to Codex |
+| --- | --- |
+| Reject the deployment | Keep the release on hold and ask for another review. |
+| Approve the deployment | Run a smoke test on staging. |
+
+**Community is free and open source** under [Apache 2.0](LICENSE). After setup, the desktop app works offline. You can try the sample project without connecting either assistant.
+
 [English](docs/en.md) · [한국어](docs/ko.md) · [日本語](docs/ja.md) · [简体中文](docs/zh-CN.md) · [Deutsch](docs/de.md) · [Français](docs/fr.md) · [Español](docs/es.md) · [Português do Brasil](docs/pt-BR.md)
-
-Give your next coding assistant a reliable answer to “What did we decide, and what still needs testing?”
-
-An agent reports that deployment is complete. A reviewer wants to wait for a recovery test. AI Hub keeps both statements and records who approved the decision. The next assistant can pick up the work without reading the entire chat.
-
-[**Download for Windows 11 x64**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [Release files](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.5) · [Run from source](#developer-quick-start-in-powershell)
-
-On 0.2.3 or 0.2.4, close AI Hub and run the new installer once in the same folder. Starting with 0.2.5, the Windows launcher checks GitHub daily for signed updates. Open Pro from the app and keep the tab open. Pro opens automatically when your subscription is confirmed. Select the existing folder containing Community.id and MyHub. Choose **Install or repair** to keep projects and MCP profiles. Change automatic checks in **About AI Hub**.
-
-**Optional Pro** — Open Pro from the app and keep the tab open. Pro opens automatically when your subscription is confirmed. If you subscribed on the website, open Pro in the app with the same Google account. No second installer or purchase is needed.
-
-Updates are checked by **Start.exe** (including shortcuts). A download that completes while you work is applied on the next clean start. See [update details](RELEASE.md).
-
-The SHA256SUMS file covers the separate EXE only. Verify the source ZIP against its own checksum supplied alongside the archive.
 
 ## Install on Windows
 
-Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
+The Windows 11 x64 preview has an **unsigned installer**. Check the installer against the `SHA256SUMS` file on the [same release](https://github.com/Code0x54/aihub-community/releases/latest) before opening it. Windows 10, Windows on ARM, macOS, and Linux are unverified.
 
-[Download checklist and installation](docs/en.md) · [EXE SHA-256](SHA256SUMS) · [Troubleshooting](SUPPORT.md)
+1. **Install.** Run [AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe), choose a private folder, and select **Install or repair**. Allow 1 GB of space. Setup downloads Python and dependencies from NuGet and PyPI and verifies their hashes.
+2. **Review a proposal.** Select **Open AI Hub** and **Open sample project**. Read the proposal to hold a release, enter a reason, and approve it.
+3. **Check the handoff.** Return home to see the decision and the recovery test that still needs to run.
 
-This preview is unsigned. Verify the SHA-256 above before opening the installer. Keep Windows security enabled. No AI Hub account, subscription, or separate Python installation is required.
+<details>
+<summary>See the desktop review and handoff screens</summary>
 
-1. Open **AIHub-Community.exe**, for a first install pick a new private folder and choose **Install or repair**. First setup downloads a private Python runtime from NuGet and pinned dependencies from PyPI. The installer verifies their hashes. Allow 1 GB of free disk space.
-2. Choose **Open AI Hub** and **Open sample project**. Read the proposal. Give a reason and approve the hold.
-3. Return to the handoff. Check what was approved and which test is still due. Try a second review with your own sample project.
+![Review a sample proposal](docs/images/review.png)
 
-![Review a synthetic proposal](docs/images/review.png)
+![Read the approved decision and the next action](docs/images/handoff.png)
 
-![Read the approved decision](docs/images/handoff.png)
+</details>
 
-Open **AI connections** for dedicated Codex and Claude Code profiles. Existing app defaults stay in place. The AI clients are optional and installed separately. See the [MCP guide](docs/en.md#connect-an-assistant--mcp), [backup guide](docs/en.md#back-up-and-recover), [privacy guide](PRIVACY.md) and [edition comparison](docs/EDITIONS.md).
+<details>
+<summary>Update an existing installation or open Pro</summary>
+
+**Coming from 0.2.3 or 0.2.4?** Back up `MyHub`, exit AI Hub, and run the installer once in the existing folder containing `Community.id` and `MyHub`. Select **Install or repair** to keep your records and MCP profiles.
+
+From 0.2.5, the Windows shortcut and `Start.exe` check GitHub for signed desktop updates at startup, once a day after a successful check. Downloads that finish while you work are applied on the next clean start. You can change this under **About AI Hub**. [Update details](RELEASE.md)
+
+**Optional Pro.** Open Pro in Community and keep the tab open during checkout. Once the subscription is verified, Pro opens in the same workspace. If you already subscribed, use the same Google account. [Compare editions](docs/EDITIONS.md)
+
+</details>
+
+[Windows setup](docs/en.md) · [Backup and recovery](docs/en.md#back-up-and-recover) · [Troubleshooting](SUPPORT.md) · [Privacy](PRIVACY.md)
+
+## Connect an assistant
+
+In **AI connections**, choose **Configure both apps** and then **Check again**. Open Claude Code or Codex with the same project profile. Your existing client defaults stay in place. Install the clients separately. They may send data to their providers and incur charges.
+
+Start a new session with a request like this, replacing `atlas` with your project ID.
+
+> Call `handoff` for project `atlas`. List approved decisions, unverified reports, and pending proposals separately. What should I check next? Leave the project unchanged.
+
+Assistants can record results and propose changes. You approve or reject proposals in AI Hub. The CLI and the Model Context Protocol (MCP) server use the same local store for one person on one PC.
+
+[Desktop MCP setup](docs/en.md#connect-an-assistant--mcp) · [Create a project from the CLI](OPERATIONS.md#start-a-project) · [Connect over stdio](OPERATIONS.md#connect-over-stdio)
 
 ## Developer quick start in PowerShell
 
@@ -61,26 +86,17 @@ Next action: Run the recovery test
 
 The final line shows the path to your JSON export. Each run creates a separate project folder. Keep it private.
 
-## Connect an assistant
+## Build the desktop app
 
-1. [Create a store outside the repository](OPERATIONS.md#start-a-project). Each project gets its own ID.
-2. [Configure an MCP client](OPERATIONS.md#connect-over-stdio) to start the local server for one project. Ask it to call `handoff` first.
-3. Use the terminal to review changes. Assistants can submit reports and proposals. A human confirms decisions.
+Use a private source copy, a Python 3.12 virtual environment, the pinned build tools, and a trusted wheelhouse for your target OS.
 
-The CLI and the Model Context Protocol (MCP) server use the same local SQLite store. This preview is for one user on one computer. It doesn't include cloud sync or team access controls.
+1. Run `python -I -X utf8 desktop/assemble.py WHEELHOUSE NEW_FOLDER` and follow `START.md` in the generated kit.
+2. To build the Windows installer, run `python -I -B windows/build.py KIT --online OUTPUT` with absolute paths to the assembled kit and a new output folder. The installer packages the launcher and Community. It downloads Python and third-party wheels at setup.
 
-[Backup and recovery](OPERATIONS.md#back-up-and-restore) · [Release notes](RELEASE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+Set `AIHUB_LANG` to `en`, `ko`, `ja`, `zh-CN`, `es`, `pt-BR`, `fr`, or `de` for localized CLI help, confirmation prompts, and error hints. Leave it unset for the English demo above. Machine keys and confirmation values stay unchanged.
 
 ## License and development
 
-[Apache License 2.0](LICENSE) applies to this source release. [Third-party dependencies](THIRD_PARTY.md) have their own licenses. AI coding tools were used in design and implementation.
+[Apache License 2.0](LICENSE) applies to the Community source. [Third-party dependencies](THIRD_PARTY.md) have their own licenses. AI coding tools were used in design and implementation.
 
-## Language and platform preview
-
-Set AIHUB_LANG to en, ko, ja, zh-CN, es, pt-BR, fr or de for localized CLI help, confirmation prompts and error hints on stderr. Leave it unset for the demo above. Machine keys and confirmation values stay unchanged. Test only in a fresh local directory. macOS and Linux have not passed native validation.
-
-## Optional desktop source
-
-From a private copy of this source, use a Python 3.12 virtual environment with the pinned build tools and a trusted wheelhouse for the target OS. Run python -I -X utf8 desktop/assemble.py WHEELHOUSE NEW_FOLDER. The kit is generated locally. Follow START.md in the resulting folder. No other edition is required.
-
-To build the small Windows installer, run `python -I -B windows/build.py KIT --online OUTPUT` with absolute paths to the assembled kit and a new output folder. It packages Community and a launcher. It does not bundle Python or third-party wheels.
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release notes](RELEASE.md) · [Backup and recovery](OPERATIONS.md#back-up-and-restore)
