@@ -1,6 +1,6 @@
-# AI Hub Community 0.2.5 · Windows 11 x64
+# AI Hub Community 0.2.6 · Windows 11 x64
 
-[Download AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [Checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.5)
+[Download AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [Checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.6)
 
 **Upgrading from 0.2.3 or 0.2.4?** Back up MyHub, exit AI Hub, run this installer once and choose the existing folder containing Community.id and MyHub. Select **Install or repair**. Keep the same folder for your records, local MCP profiles and optional Pro module. First-time installation needs an internet connection for Python and dependencies.
 

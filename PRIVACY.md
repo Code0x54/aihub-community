@@ -1,5 +1,11 @@
 # Your data
 
+## Optional cloud snapshots
+
+Only the project ID, revision and selected text are sent. The server can decrypt them. Access expires after 30 days and expired copies are removed on a 30-minute schedule. A linked AI can read subsequent copies for up to seven days per authorization. Revoke access or delete a copy online without changing the local project. Keep secrets out. Google sign-in links a pseudonymous account ID to the hosted copy. Share only content you have permission to send. An authorized AI provider may retain what it has already received. Your original SQLite database and connection profiles stay local. Keep your own backups.
+
+## Local application
+
 On Windows, Start.exe checks GitHub Releases for a signed desktop update at launch, once per day after a successful check. GitHub and its release CDN receive standard web requests including your IP address. These requests carry no project records, account credentials or MCP settings. Clear **Automatic updates from GitHub** under About to stop future automatic checks and installation. Local work remains available offline.
 
 AI Hub runs on your PC. No vendor account, analytics, update polling or cloud service is required. The desktop uses a local browser and a temporary loopback address. The CLI and MCP server use local files. Treat the workspace URL as private.

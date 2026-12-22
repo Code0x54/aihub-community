@@ -1,6 +1,10 @@
 # AI Hub Community · English
 
-[**Download for Windows · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+[**Download for Windows · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+
+**[Open cloud snapshots ↗](https://aihub.centurymin.com/billing/cloud)** · Read your last handoff on your phone, even with your PC off. Community includes one project and Pro includes ten.
+
+In AI connections, select the notes, decisions and next step to share. Review the selection, sign in with Google, then enter the one-time code in the desktop app to send. Open the link again on your phone with the same account.
 
 On 0.2.3 or 0.2.4, close AI Hub and run the new installer once in the same folder. Starting with 0.2.5, the Windows launcher checks GitHub daily for signed updates. Open Pro from the app and keep the tab open. Pro opens automatically when your subscription is confirmed. Select the existing folder containing Community.id and MyHub. Choose **Install or repair** to keep projects and MCP profiles. Change automatic checks in **About AI Hub**.
 
@@ -75,3 +79,10 @@ Release target: Windows 11 x64. Other systems, including Windows 10, Windows on 
 [Offline recovery for an installed copy (English)](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### Open cloud snapshots · 0.2.6
+
+Only the project ID, revision and selected text are sent. The server can decrypt them. Access expires after 30 days and expired copies are removed on a 30-minute schedule. A linked AI can read subsequent copies for up to seven days per authorization. Revoke access or delete a copy online without changing the local project. Keep secrets out.
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

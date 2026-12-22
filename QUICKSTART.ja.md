@@ -2,7 +2,11 @@
 
 初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。
 
-[**Windows 版をダウンロード · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe)
+[**Windows 版をダウンロード · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe)
+
+**[クラウド保管庫を開く ↗](https://aihub.centurymin.com/billing/cloud)** · PC の電源を切っても、最後に送った引き継ぎをスマホで読めます。無料版は 1 件、Pro は 10 件のプロジェクトに対応します。
+
+Windows アプリの AI 接続で記録、決定事項、次の作業を選び、内容を確認します。Google でログインし、使い捨てコードをアプリに入力して送信します。スマホで同じアカウントから保管庫を開きます。
 
 0.2.3 または 0.2.4 ではアプリを終了し、同じフォルダーに一度だけ更新してください。0.2.5 以降は Windows で起動時に 1 日 1 回、GitHub で署名付き更新を確認します。 アプリから Pro を開き、タブを閉じずにお待ちください。決済が確認されると Pro が自動で開きます。
 

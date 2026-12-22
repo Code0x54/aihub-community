@@ -1,6 +1,10 @@
 # AI Hub Community · Deutsch
 
-[**Für Windows herunterladen · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+[**Für Windows herunterladen · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+
+**[Cloud-Kopien öffnen ↗](https://aihub.centurymin.com/billing/cloud)** · Lesen Sie die letzte Übergabe auf dem Smartphone, auch wenn der PC ausgeschaltet ist. Community umfasst ein Projekt, Pro bis zu zehn.
+
+Wählen Sie in der Windows-App unter KI-Verbindungen Notizen, Entscheidungen und den nächsten Schritt aus. Prüfen Sie die Auswahl, melden Sie sich mit Google an und geben Sie den Einmalcode zum Senden in der App ein. Verwenden Sie auf dem Smartphone dasselbe Konto.
 
 Bei 0.2.3 oder 0.2.4 schließen Sie AI Hub und aktualisieren Sie einmal im selben Ordner. Ab 0.2.5 prüft die Windows-App beim Start einmal täglich auf signierte Updates von GitHub. Öffnen Sie Pro in der App und lassen Sie den Tab geöffnet. Nach der Zahlungsbestätigung startet Pro automatisch.
 
@@ -73,3 +77,10 @@ Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf AR
 [Offline-Wiederherstellung der installierten Version (Englisch)](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### Cloud-Kopien öffnen · 0.2.6
+
+Nur die Projekt-ID, die Version und die ausgewählten Texte werden manuell gesendet. Der Server kann sie entschlüsseln. Der Zugriff endet nach 30 Tagen. Abgelaufene Kopien werden alle 30 Minuten entfernt. Die verbundene KI kann bis zu sieben Tage nach Freigabe auch neue Kopien lesen. Ein Widerruf oder das Löschen einer Kopie ändert das lokale Projekt nicht. Senden Sie keine Geheimnisse.
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

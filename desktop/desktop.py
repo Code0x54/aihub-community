@@ -43,6 +43,83 @@ def last_selection():
     return read_selection(root)
 
 
+"""One project, one explicit snapshot. The PC verifier never goes into a URL."""
+import hashlib
+from http.client import HTTPSConnection, HTTPException
+import json
+import re
+import secrets
+import threading
+import time
+
+lock=threading.Lock()
+pending={}
+
+
+def send(secret,confirm,raw):
+    connection=HTTPSConnection("mcp.centurymin.com",timeout=10)
+    try:
+        connection.request("POST","/sync",body=raw,headers={
+            "Authorization":"Bearer "+secret,"Content-Type":"application/json","X-AIHub-Confirm":confirm})
+        r=connection.getresponse()
+        doc=json.loads(r.read(1024))
+        if r.status!=200:
+            return {"error":doc.get("error","unavailable")}
+        return doc
+    finally:
+        connection.close()
+
+
+def matches_view(doc,view):
+    from collections import Counter
+    return (view.get("revision")==doc["revision"] and
+            (not doc["next"] or view["state"].get("next")==doc["next"]) and
+            Counter(doc["notes"])<=Counter(r["body"] for r in view["records"]) and
+            Counter(doc["decisions"])<=Counter(d["statement"] for d in view["decisions"] if d["status"]=="active"))
+
+
+def handle(x,transmit=send,view=None):
+    project=x["project"]
+    if not re.fullmatch("[a-z0-9][a-z0-9_-]{0,63}",project):
+        return {"error":"slug"}
+    pair=(x.get("store","data"),project)
+    if x["op"]=="cloud_cancel":
+        with lock:
+            pending.pop(x["challenge"],None)
+        return {}
+    if x["op"]=="cloud_prepare":
+        doc=x["snapshot"]
+        if set(doc)!={"project","revision","notes","decisions","next"} or doc["project"]!=project:
+            return {"error":"invalid_request"}
+        if view and not matches_view(doc,view()):
+            return {"error":"stale"}
+        raw=json.dumps(doc,ensure_ascii=False,separators=(",",":")).encode()
+        if len(raw)>49152 or any(len(doc[f])>50 for f in ("decisions","notes")):
+            return {"error":"too_large"}
+        rows=doc["notes"]+doc["decisions"]+[doc["next"]]
+        if any(len(s)>8000 for s in rows) or not any(s.strip() for s in rows):
+            return {"error":"empty"}
+        secret=secrets.token_urlsafe(32)
+        challenge=hashlib.sha256(secret.encode()).hexdigest()
+        with lock:
+            pending.clear()
+            pending[challenge]=(pair,secret,raw,time.monotonic()+300)
+        return {"challenge":challenge,"url":"https://aihub.centurymin.com/billing/cloud#pair="+challenge+"."+project}
+    code=x["confirm"].strip().lower()
+    if not re.fullmatch("[0-9a-f]{12}",code):
+        return {"error":"code"}
+    with lock:
+        req=pending.pop(x["challenge"],None)
+    if not req or req[0]!=pair or req[3]<=time.monotonic():
+        return {"error":"invalid_grant"}
+    if view and not matches_view(json.loads(req[2]),view()):
+        return {"error":"stale"}
+    try:
+        return transmit(req[1],code,req[2])
+    except (OSError,ValueError,HTTPException):
+        return {"error":"unknown"}
+
+
 def dispatch(x):
     op = x["op"]
     if op == "language":
@@ -86,6 +163,8 @@ def dispatch(x):
         "format": "aihub-windows-1"
     }:
         raise ValueError()
+    if op in ("cloud_prepare","cloud_send","cloud_cancel"):
+        return handle(x,view=lambda: dispatch(dict(op="view",store=store,project=x["project"])))
     if op in ("diagnose", "connect", "reset", "launch"):
         project = x["project"]
         plan = plans(python, data, project)

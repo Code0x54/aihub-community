@@ -1,6 +1,10 @@
 # AI Hub Community · 简体中文
 
-[**下载 Windows 版 · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
+[**下载 Windows 版 · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
+
+**[打开云端快照 ↗](https://aihub.centurymin.com/billing/cloud)** · 电脑关机后也能用手机查看上次交接的内容。免费版支持 1 个项目，Pro 支持 10 个。
+
+在 Windows 应用的 AI 连接中选择记录、决策和下一步操作，确认后用 Google 登录，在应用中输入一次性代码并发送。在手机上用同一账号打开云端快照。
 
 使用 0.2.3 或 0.2.4 时，请退出 AI Hub 并在原目录更新一次。从 0.2.5 起，Windows 版启动时每天检查一次 GitHub 上的签名更新。 请从应用中打开 Pro 并保留该标签页。确认付款后将自动打开 Pro。
 
@@ -73,3 +77,10 @@ SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的�
 [已安装版本的离线恢复指南（英文）](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### 打开云端快照 · 0.2.6
+
+仅手动发送项目 ID、版本和所选内容。服务器可以解密。30 天后无法访问，每 30 分钟清理一次过期副本。授权后的 7 天内，关联的 AI 也可读取后续发送的副本。撤销权限或删除副本不会影响电脑上的原件。请勿发送机密信息。
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

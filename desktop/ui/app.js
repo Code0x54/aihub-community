@@ -605,7 +605,7 @@ function content() {
         : "<p>" + T("k106") + "</p>") +
       "</section>"
     );
-  if (page === "connect") return connections();
+  if (page === "connect") return cloudCard()+connections();
   if (page === "review") return reviewPage();
   if (page === "records")
     return (
@@ -1190,3 +1190,73 @@ async function repaint(){
   }finally{repainting=false}
 }
 L.start(()=>task(() => load(), T("k211")),repaint);
+
+const cloudText=k=>T("cloud_"+k);
+const cloudHome="https://aihub.centurymin.com/billing/cloud";
+function cloudCard(){
+  const t=cloudText;
+  const options=(title,rows,key)=>!rows.length?"":'<div><h3>'+esc(title)+'</h3>'+rows.map(s=>
+    '<label class="check"><input type="checkbox" name="'+key+'"><span>'+esc(s)+'</span></label>').join("")+'</div>';
+  return '<details id="remote"><summary><span>'+esc(t("title"))+'</span><small>Free · 1 &nbsp; / &nbsp; Pro · 10</small></summary>'+
+    '<p>'+esc(t("intro"))+'</p><a target="_blank" rel="noreferrer noopener" href="'+cloudHome+'">'+esc(t("open"))+' ↗</a>'+
+    '<h3>'+esc(project)+' · '+esc(t("version"))+' '+esc(view.revision)+'</h3>'+
+    '<fieldset>'+options(T("k44"),view.records.map(r=>r.body),"notes")+options(t("decisions"),active().map(d=>d.statement),"decisions")+
+    options(t("next"),view.state?.next?[view.state.next]:[],"next")+'</fieldset>'+
+    '<p class="cloudNotice">'+esc(t("privacy"))+'</p>'+
+    '<div class="actions"><button disabled class="primary" type="button" id="remoteBegin">'+esc(t("pick"))+'</button><small id="remoteCount" aria-live="polite">0 / 48 KiB</small></div>'+
+    '<div id="remoteConfirm" aria-live="polite"></div></details>';
+}
+function selection(){
+  const fields=$("#remote fieldset");
+  const checked=(k,rows)=>Array.from(fields.querySelectorAll('[name="'+k+'"]')).flatMap((v,i)=>v.checked?[rows[i]]:[]);
+  return {project,revision:view.revision,notes:checked("notes",view.records.map(r=>r.body)),
+    decisions:checked("decisions",active().map(d=>d.statement)),next:checked("next",[view.state?.next])[0]||""};
+}
+function checkCloud(){
+  if(!$("#remote")||$("#remote fieldset").disabled)return;
+  const d=selection(),rows=[...d.notes,...d.decisions,d.next];
+  const bytes=new TextEncoder().encode(JSON.stringify(d)).length;
+  const over=bytes>49152||rows.some(s=>Array.from(s).length>8000)||d.notes.length>50||d.decisions.length>50;
+  $("#remoteCount").textContent=over?cloudText("large"):(bytes/1024).toFixed(1)+" / 48 KiB";
+  $("#remoteBegin").disabled=over||!rows.some(s=>s.trim());
+  $("#remoteConfirm").replaceChildren();
+}
+document.addEventListener("change",e=>{if(e.target.closest("#remote fieldset"))checkCloud()});
+document.addEventListener("click",async event=>{
+  if(!["remoteBegin","remoteSend","remoteReset"].includes(event.target.id))return;
+  const box=$("#remoteConfirm"),fields=$("#remote fieldset"),start=$("#remoteBegin"),t=cloudText;
+  if(!box)return;
+  const reset=()=>{box.replaceChildren();fields.disabled=false;checkCloud()};
+  if(event.target.id==="remoteReset"){
+    const challenge=box.dataset.challenge;
+    reset();await api("cloud_cancel",{challenge}).catch(()=>{});return;
+  }
+  event.target.disabled=true;
+  try{
+    if(event.target===start){
+      fields.disabled=true;
+      const snapshot=selection();
+      const pair=await api("cloud_prepare",{snapshot});
+      box.dataset.challenge=pair.challenge;
+      box.innerHTML='<section><h3>'+esc(t("match"))+' &nbsp; <code>'+esc(pair.challenge.slice(0,8))+'</code></h3>'+
+       '<p>'+esc(t("time"))+'</p><a href="'+esc(pair.url)+'" target="_blank" rel="noreferrer noopener">'+esc(t("get"))+' ↗</a>'+
+       '<label>'+esc(t("code"))+'<input autocomplete="off" spellcheck="false" maxlength="12" id="remoteCode" placeholder="•••• •••• ••••"></label>'+
+       '<div class="actions"><button class="primary" id="remoteSend" type="button" disabled>'+esc(t("send"))+'</button><button type="button" id="remoteReset">'+esc(t("change"))+'</button></div></section>';
+      const code=box.querySelector("input");
+      code.oninput=()=>{box.querySelector("#remoteSend").disabled=!/^[a-fA-F0-9]{12}$/.test(code.value.trim())};
+      const timer=setTimeout(()=>{if(box.isConnected&&box.dataset.challenge===pair.challenge&&box.querySelector("#remoteReset:not(:disabled)")){reset();box.textContent=t("retry")}},300000);
+      box.querySelector("#remoteReset").addEventListener("click",()=>clearTimeout(timer));
+      box.querySelector("a").focus();
+    }else{
+      const confirm=$("#remoteCode").value;
+      $("#remoteReset").disabled=true;
+      const result=await api("cloud_send",{confirm,challenge:box.dataset.challenge});
+      reset();
+      box.innerHTML='<p>'+esc(result.project)+' · '+esc(t("version"))+' '+esc(result.revision)+' · '+esc(t("sent"))+'</p>'+
+        '<a href="'+cloudHome+'" target="_blank" rel="noreferrer noopener">'+esc(t("open"))+' ↗</a>';
+    }
+  }catch(e){
+    reset();
+    box.textContent=t(({empty:"large",too_large:"large",invalid_grant:"retry",plan_limit:"limit",revision_conflict:"conflict",stale:"conflict"})[e.message]||"unknown");
+  }
+});

@@ -1,6 +1,10 @@
 # AI Hub Community · 日本語
 
-[**Windows 版をダウンロード · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**ソースコードから始める**](../QUICKSTART.ja.md)
+[**Windows 版をダウンロード · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**ソースコードから始める**](../QUICKSTART.ja.md)
+
+**[クラウド保管庫を開く ↗](https://aihub.centurymin.com/billing/cloud)** · PC の電源を切っても、最後に送った引き継ぎをスマホで読めます。無料版は 1 件、Pro は 10 件のプロジェクトに対応します。
+
+Windows アプリの AI 接続で記録、決定事項、次の作業を選び、内容を確認します。Google でログインし、使い捨てコードをアプリに入力して送信します。スマホで同じアカウントから保管庫を開きます。
 
 0.2.3 または 0.2.4 ではアプリを終了し、同じフォルダーに一度だけ更新してください。0.2.5 以降は Windows で起動時に 1 日 1 回、GitHub で署名付き更新を確認します。 アプリから Pro を開き、タブを閉じずにお待ちください。決済が確認されると Pro が自動で開きます。
 
@@ -73,3 +77,10 @@ SHA256SUMS は別途用意した EXE 専用です。ソース ZIP はアーカ�
 [インストール版のオフライン復元手順（英語）](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### クラウド保管庫を開く · 0.2.6
+
+手動で送信するのはプロジェクト ID、版番号、選んだ内容だけです。サーバーで復号できます。閲覧期限は 30 日で、期限切れのコピーは 30 分ごとに削除します。接続した AI は承認後最長 7 日間、新しいコピーも読めます。アクセスの取り消しやコピーの削除は PC の原本に影響しません。機密情報は含めないでください。
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

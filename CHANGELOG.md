@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.6 · Windows desktop
+
+- Send a selected handoff to a private, read-only cloud snapshot, with a manual review and confirmation code.
+- Recognize the Codex session trust entry without replacing edited connection profiles.
+- Keep local projects and existing client settings during signed updates from 0.2.5.
+
 ## 0.2.5 · Windows desktop
 
 - Check GitHub for signed desktop updates at startup and apply them when all previous windows have exited.

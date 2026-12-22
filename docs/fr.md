@@ -1,6 +1,10 @@
 # AI Hub Community · Français
 
-[**Télécharger pour Windows · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+[**Télécharger pour Windows · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+
+**[Ouvrir les copies en ligne ↗](https://aihub.centurymin.com/billing/cloud)** · Consultez le dernier résumé sur votre téléphone, même si le PC est éteint. Community inclut un projet et Pro en inclut dix.
+
+Dans les connexions IA de l’application Windows, choisissez les notes, les décisions et la prochaine étape. Vérifiez le contenu, connectez-vous avec Google et saisissez le code à usage unique dans l’application pour envoyer la copie. Utilisez le même compte sur votre téléphone.
 
 Pour les versions 0.2.3 et 0.2.4, fermez AI Hub et installez la mise à jour dans le même dossier. À partir de la version 0.2.5, l’application Windows vérifie les mises à jour signées sur GitHub une fois par jour au démarrage. Ouvrez Pro dans l’application et gardez l’onglet ouvert. Pro se lance automatiquement dès confirmation du paiement.
 
@@ -73,3 +77,10 @@ La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Li
 [Restauration hors ligne de la version installée (en anglais)](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### Ouvrir les copies en ligne · 0.2.6
+
+Seuls l’identifiant du projet, la version et les textes sélectionnés sont envoyés manuellement. Le serveur peut les déchiffrer. L’accès expire après 30 jours. Les copies expirées sont supprimées toutes les 30 minutes. L’IA connectée peut lire les nouvelles copies pendant sept jours maximum après autorisation. Révoquer l’accès ou supprimer la copie ne modifie pas le projet local. Excluez les données confidentielles.
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

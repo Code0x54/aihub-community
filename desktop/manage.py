@@ -179,6 +179,34 @@ def probe(spec, project):
             process.wait()
 
 
+def session_trust_only(raw, expected, session):
+    """Allow just the desktop session trust entry, never any extra Codex options."""
+    import tomllib
+
+    if len(raw) > len(expected.encode()) + 4096:
+        return False
+    try:
+        source = raw.decode("utf8").replace("\r\n", "\n")
+        if not source.startswith(expected) or "\r" in source:
+            return False
+        suffix = source[len(expected):].strip()
+        if not re.fullmatch(r'\[projects\.[^\r\n]+\]\ntrust_level = "trusted"', suffix):
+            return False
+        parsed = tomllib.loads(source)
+        projects = parsed.pop("projects")
+        if parsed != tomllib.loads(expected) or len(projects) != 1:
+            return False
+        path, settings = next(iter(projects.items()))
+        return (
+            isinstance(path, str)
+            and os.path.normcase(path) == os.path.normcase(str(safe(session)))
+            and session.is_dir()
+            and settings == {"trust_level": "trusted"}
+        )
+    except (ValueError, KeyError, AttributeError, RecursionError, OSError, SystemExit):
+        return False
+
+
 def profiles(root, plan, op, *, home=None):
     import tomllib
 
@@ -207,12 +235,20 @@ def profiles(root, plan, op, *, home=None):
         p = files[n]
         if not p.exists():
             return "MISSING"
-        if (
-            not p.is_file()
-            or p.read_bytes() != plan[n].replace("\n", os.linesep).encode()
-        ):
+        if not p.is_file():
             return "EDITED"
-        return "MATCH"
+        raw = p.read_bytes()
+        if raw == plan[n].replace("\n", os.linesep).encode():
+            return "MATCH"
+        if (
+            os.name == "nt"
+            and op in ("doctor", "configure")
+            and n == "codex/config.toml"
+            and home == root / "connections" / Path(data).name / project
+            and session_trust_only(raw, plan[n], home / "session")
+        ):
+            return "MATCH"
+        return "EDITED"
 
     states = {n: state(n) for n in files}
     if op == "doctor":

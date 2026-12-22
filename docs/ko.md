@@ -1,6 +1,10 @@
 # AI Hub Community · 한국어
 
-[**Windows용 다운로드 · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
+[**Windows용 다운로드 · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
+
+**[원격 보관함 열기 ↗](https://aihub.centurymin.com/billing/cloud)** · PC를 꺼도 휴대폰에서 마지막 인수인계를 읽을 수 있습니다. 무료 1개, Pro 10개 프로젝트를 지원합니다.
+
+Windows 앱의 AI 연결에서 공유할 기록·결정·다음 작업을 선택하세요. 내용을 확인한 뒤 Google로 로그인하고 일회용 코드를 앱에 입력해 전송하세요. 휴대폰에서 같은 계정으로 보관함을 열면 됩니다.
 
 0.2.3·0.2.4 사용자는 AI Hub 종료 후 기존 폴더에 한 번만 업데이트하세요. 0.2.5부터 Windows 앱 실행 시 하루 한 번 GitHub에서 서명된 업데이트를 확인합니다. 앱에서 ‘Pro 열기 · 업그레이드’를 누르고 창을 열어 두세요. 결제가 확인되면 Pro가 자동으로 열립니다.
 
@@ -73,3 +77,10 @@ SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 
 [설치본 오프라인 복구 안내(영어)](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### 원격 보관함 열기 · 0.2.6
+
+직접 보낼 때만 프로젝트 ID와 버전, 선택한 내용이 전송됩니다. 서버에서 복호화할 수 있습니다. 30일 뒤 열람이 만료되며 30분마다 만료된 사본을 정리합니다. 연결한 AI는 승인 후 최대 7일 동안 새로 보낸 사본도 읽을 수 있습니다. 보관함에서 권한을 회수하거나 사본을 삭제해도 PC 원본은 유지됩니다. 비밀정보는 제외하세요.
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

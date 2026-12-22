@@ -1,6 +1,10 @@
 # AI Hub Community · Português do Brasil
 
-[**Baixar para Windows · 0.2.5**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.5/AIHub-Community.exe) · [**Começar pelo código-fonte**](../QUICKSTART.pt-BR.md)
+[**Baixar para Windows · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**Começar pelo código-fonte**](../QUICKSTART.pt-BR.md)
+
+**[Abrir cópias na nuvem ↗](https://aihub.centurymin.com/billing/cloud)** · Leia o último resumo no celular mesmo com o PC desligado. A versão Community inclui um projeto e a Pro inclui dez.
+
+Nas conexões de IA do aplicativo para Windows, selecione as notas, decisões e a próxima etapa. Confira o conteúdo, entre com o Google e digite o código de uso único no aplicativo para enviar. Use a mesma conta no celular.
 
 Na versão 0.2.3 ou 0.2.4, feche o AI Hub e atualize uma vez na mesma pasta. A partir da 0.2.5, o aplicativo para Windows verifica atualizações assinadas no GitHub uma vez por dia ao iniciar. Abra o Pro no aplicativo e mantenha a aba aberta. O Pro será aberto automaticamente após a confirmação do pagamento.
 
@@ -73,3 +77,10 @@ A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, m
 [Recuperação offline da versão instalada (em inglês)](../SUPPORT.md#windows-offline-recovery)
 
 [Community / Pro](EDITIONS.md) · [CLI](../OPERATIONS.md)
+
+
+### Abrir cópias na nuvem · 0.2.6
+
+Somente o ID do projeto, a versão e os textos selecionados são enviados manualmente. O servidor pode descriptografar esses dados. O acesso expira em 30 dias e as cópias vencidas são removidas a cada 30 minutos. A IA conectada pode ler novas cópias por até sete dias após a autorização. Revogar o acesso ou apagar uma cópia não altera o projeto local. Não envie dados confidenciais.
+
+MCP (OAuth) · https://mcp.centurymin.com/mcp · handoff / search

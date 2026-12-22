@@ -19,6 +19,12 @@ Claude Code proposes a deployment. **What should Codex do if you say no?** Try b
 
 [English](docs/en.md) · [한국어](docs/ko.md) · [日本語](docs/ja.md) · [简体中文](docs/zh-CN.md) · [Deutsch](docs/de.md) · [Français](docs/fr.md) · [Español](docs/es.md) · [Português do Brasil](docs/pt-BR.md)
 
+## Continue on your phone
+
+**Optional in 0.2.6.** Open AI connections on Windows. Pick the notes, decisions and next step you want to share. Review the selection, sign in with Google and enter the one-time code in the Windows app. [Open the snapshot on your phone](https://aihub.centurymin.com/billing/cloud) using the same account, even after turning off the PC. Community covers one project, Pro up to ten. Send again to update it.
+
+For a client that supports custom remote MCP and OAuth, enter https://mcp.centurymin.com/mcp and approve one published project. The current OAuth callback is restricted to ChatGPT. Installing on Windows does not connect a chat automatically. Try “Call handoff and tell me when the snapshot was sent.” The remote tools are read-only. [Data and access limits](PRIVACY.md#optional-cloud-snapshots).
+
 ## Install on Windows
 
 The Windows 11 x64 preview has an **unsigned installer**. Check the installer against the `SHA256SUMS` file on the [same release](https://github.com/Code0x54/aihub-community/releases/latest) before opening it. Windows 10, Windows on ARM, macOS, and Linux are unverified.

@@ -807,3 +807,23 @@ dialog .formerror:empty {display:none}
   .columns .actions {display:grid;grid-template-columns:minmax(0,1fr)}
   .columns .spread {flex-wrap:wrap}
 }
+
+#remote{background:#fff;border:1px solid #cfcef8;border-radius:18px;padding:16px 20px;margin-bottom:20px;min-width:0}
+#remote summary{color:#352b98;font-size:18px;font-weight:700;cursor:pointer}
+#remote summary small{display:inline-block;margin-inline-start:12px;font-weight:500}
+#remote p,#remote h3,#remote label,#remote .actions{margin-top:12px}
+#remote fieldset{border:0;margin:10px 0;padding:0 6px 10px;min-width:0;max-height:42vh;overflow:auto}
+#remote fieldset:disabled label:has(input:not(:checked)){display:none}
+#remote fieldset:disabled>div:not(:has(input:checked)){display:none}
+#remote:has(#remoteCode) #remoteBegin{display:none}
+#remote .check{border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;align-items:flex-start}
+#remote .check:has(input:checked){background:#f3f2ff;border-color:#a9a4f7}
+#remote .check span{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+#remote input{max-width:100%}
+#remote a{display:inline-block;color:#4033b7;text-underline-offset:4px;font-weight:650;padding:10px 0}
+#remoteConfirm a:focus-visible{outline-offset:1px}
+#remote code{background:#ebebfa;padding:5px;letter-spacing:2px}
+#remote .cloudNotice{font-size:14px}
+#remoteConfirm:not(:empty){margin-top:14px}
+#remoteConfirm section{background:#fafaff}
+#remoteCode{font:18px monospace;letter-spacing:2px;max-width:100%;width:280px}
