@@ -12,7 +12,7 @@ AI Hub runs on your PC. No vendor account, analytics, update polling or cloud se
 
 Records, review reasons, history, settings, client profiles and backups may contain sensitive information. MyHub/data contains the original database. MyHub/recovered-* contains restored copies. Profiles are under MyHub/connections. Protect the Windows account and disk. Local files, exported JSON and regular backups are not encrypted by the app.
 
-Use Operations to export one project or make a backup of the whole store. Removal preserves MyHub. To erase your information, first verify your backups and the exact installation path, then remove your retained files, exports and any separate copies you control. This cannot erase data already shared with another service.
+Use Operations to export one project or make a backup of the whole store. Removal keeps MyHub by default. The optional deletion step erases that local MyHub folder, including backups inside it. To erase your information, first verify your backups and the exact installation path, then remove your retained files, exports and any separate copies you control. This cannot erase data already shared with another service.
 
 You choose whether to open an AI client. Providers may receive your project information under their own terms and charge fees. Browser history, operating system checks and client network activity are separate from AI Hub. Never post real profiles, credentials or database files.
 

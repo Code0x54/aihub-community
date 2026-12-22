@@ -1,6 +1,8 @@
 # AI Hub Community · Español
 
-[**Descargar para Windows · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Empezar con el código fuente**](../QUICKSTART.es.md)
+[**Descargar para Windows · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Empezar con el código fuente**](../QUICKSTART.es.md)
+
+**0.2.8** · Abre AI Hub desde Inicio. Para quitarlo, ve a Configuración → Aplicaciones → Aplicaciones instaladas → AI Hub Community → Desinstalar. Los datos de MyHub se conservan por defecto.
 
 A partir de la versión 0.2.7 para Windows, AI Hub se abre en su propia ventana. Pulsa × para salir. Cuando haya una actualización, puedes instalarla y reiniciar la aplicación al momento o dejarla para más tarde.
 
@@ -62,11 +64,11 @@ Los datos se guardan en MyHub. No se envían estadísticas de uso. Revise qué c
 
 ## Preguntas frecuentes y solución de problemas
 
-¿Funciona sin conexión? Sí. Si la instalación falla, cierra las sesiones, comprueba los permisos de escritura y vuelve a intentarlo en la misma ruta. Haz una copia antes de actualizar. Para desinstalar, abre el instalador de nuevo.
+¿Funciona sin conexión? Sí. Si la instalación falla, cierra las sesiones, comprueba los permisos de escritura y vuelve a intentarlo en la misma ruta. Haz una copia antes de actualizar.
 
 - **Instalar o reparar** — Compruebe los permisos de escritura y el espacio libre antes de reintentar. Conserve MyHub.
 - **Recuperar la actualización interrumpida** — Se conservarán los datos y las copias de MyHub. Cierre AI Hub y las aplicaciones conectadas.
-- **Desinstalar** — Aplicación eliminada. Los datos siguen en MyHub.
+- **Desinstalar** — AI Hub se cerrará automáticamente. Se conservarán los registros, las copias y la configuración MCP en MyHub. La suscripción seguirá activa.
 
 La primera versión se dirige a Windows 11 x64. Windows 10, Windows en ARM, macOS, Linux y otros sistemas siguen sin verificar. No se garantiza la compatibilidad. Solo se prevé asistencia técnica para Windows 11 x64.
 

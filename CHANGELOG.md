@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.8 · Windows app management
+
+- Register new and updated installations in Installed apps and Start, with a separate entry per installation path.
+- Close running workspace windows on removal. Keep MyHub by default and require confirmation before deleting it.
+- Preserve the existing desktop update channel, core and database format.
+
 ## 0.2.7 · Windows application preview
 
 - Open Community in its own window. Close it with × and use the shortcut to bring an open window forward.

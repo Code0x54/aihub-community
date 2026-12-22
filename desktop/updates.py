@@ -18,7 +18,7 @@ import zipfile
 
 BASE = Path(__file__).resolve().parent
 STATE = BASE / ".desktop-updates"
-VERSION = "0.2.7"
+VERSION = "0.2.8"
 PUBLIC = "08ce2376aad6968cc397b0561f351803ec1aa20940f19c09f0e17b4dbb6a8f74"
 RELEASES = "https://github.com/Code0x54/aihub-community/releases/"
 INDEX = "desktop-release.json"

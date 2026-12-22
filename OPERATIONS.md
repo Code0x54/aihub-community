@@ -66,7 +66,11 @@ Type `ALL` again. Check the recovered records before changing client settings to
 
 Before upgrading an older store, use the working version to create and verify a backup. Stop the clients, install the new version in a separate environment, then run `& $hub --data-dir $store upgrade` with the new executable. If an upgrade fails, preserve both folders and all files next to the database.
 
-To uninstall, stop the clients and remove the MCP launch entry. Check the path before removing the dedicated virtual environment. Keep your stores, backups and exports. You can reconnect to the same store after reinstalling.
+**Windows desktop.** Windows registers the app and the Start menu shortcut for the current user on installation and when the updated workspace opens. In 0.2.7, select **Install and restart**. On 0.2.5 or 0.2.6, wait for the download, exit both workspaces and reopen AI Hub. With automatic updates disabled, run the installer in your existing folder.
+
+Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
+
+**Source installation.** To uninstall, stop the clients and remove the MCP launch entry. Check the path before removing the dedicated virtual environment. Keep your stores, backups and exports. You can reconnect to the same store after reinstalling.
 
 ## Troubleshooting
 

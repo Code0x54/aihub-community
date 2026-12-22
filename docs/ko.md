@@ -1,6 +1,8 @@
 # AI Hub Community · 한국어
 
-[**Windows용 다운로드 · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
+[**Windows용 다운로드 · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**소스로 시작하기**](../QUICKSTART.ko.md)
+
+**0.2.8** · 시작 메뉴에서 AI Hub를 여세요. 제거하려면 Windows 설정 → 앱 → 설치된 앱 → AI Hub Community → 제거를 선택하세요. 직접 삭제를 선택하지 않으면 MyHub 데이터는 PC에 남습니다.
 
 Windows 0.2.7부터 전용 창이 열립니다. ×를 누르면 종료됩니다. 업데이트 알림에서 바로 설치하고 다시 시작하거나 나중에 적용할 수 있습니다.
 
@@ -62,11 +64,11 @@ SHA256SUMS는 별도 EXE 전용입니다. 소스 ZIP은 압축 파일과 함께 
 
 ## 자주 묻는 질문과 문제 해결
 
-오프라인에서도 쓸 수 있나요? 네. 설치가 실패하면 세션을 모두 닫고 쓰기 권한을 확인한 뒤 같은 경로에서 재시도하세요. 업데이트 전에 백업하고 제거할 때는 설치 파일을 다시 여세요.
+오프라인에서도 쓸 수 있나요? 네. 설치가 실패하면 세션을 모두 닫고 쓰기 권한을 확인한 뒤 같은 경로에서 재시도하세요. 업데이트 전에 백업하세요.
 
 - **설치 또는 복구** — 폴더 쓰기 권한과 여유 공간을 확인하고 다시 시도하세요. MyHub는 보존하세요.
 - **중단된 업데이트 복구** — MyHub 데이터와 백업은 유지됩니다. 먼저 AI Hub와 연결된 앱을 닫으세요.
-- **앱 제거** — 앱을 제거했습니다. 데이터는 MyHub에 남아 있습니다.
+- **앱 제거** — AI Hub 창은 자동으로 닫힙니다. 기록과 백업, MCP 설정은 MyHub에 보관합니다. 구독은 별도로 해지해야 합니다.
 
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 

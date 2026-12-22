@@ -2,7 +2,9 @@
 
 Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf ARM, macOS, Linux und weitere Systeme sind ungeprüft. Keine Kompatibilitätsgarantie. Technischer Support ist nur für Windows 11 x64 geplant.
 
-[**Für Windows herunterladen · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+[**Für Windows herunterladen · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe)
+
+**0.2.8** · AI Hub über das Startmenü öffnen. Zum Entfernen Einstellungen → Apps → Installierte Apps → AI Hub Community → Deinstallieren wählen. MyHub-Daten bleiben standardmäßig erhalten.
 
 Ab Version 0.2.7 öffnet sich AI Hub unter Windows in einem eigenen Fenster. Mit × beenden Sie die App. Bei einem Update können Sie es sofort installieren und neu starten oder die Installation verschieben.
 

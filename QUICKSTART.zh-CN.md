@@ -2,7 +2,9 @@
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-[**下载 Windows 版 · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+[**下载 Windows 版 · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe)
+
+**0.2.8** · 从开始菜单打开 AI Hub。要卸载，请选择设置 → 应用 → 已安装的应用 → AI Hub Community → 卸载。默认保留 MyHub 数据。
 
 从 Windows 版 0.2.7 起，应用会在独立窗口中打开。点击 × 即可退出。收到更新通知时，可以立即安装并重启，也可以稍后更新。
 

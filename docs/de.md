@@ -1,6 +1,8 @@
 # AI Hub Community · Deutsch
 
-[**Für Windows herunterladen · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+[**Für Windows herunterladen · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+
+**0.2.8** · AI Hub über das Startmenü öffnen. Zum Entfernen Einstellungen → Apps → Installierte Apps → AI Hub Community → Deinstallieren wählen. MyHub-Daten bleiben standardmäßig erhalten.
 
 Ab Version 0.2.7 öffnet sich AI Hub unter Windows in einem eigenen Fenster. Mit × beenden Sie die App. Bei einem Update können Sie es sofort installieren und neu starten oder die Installation verschieben.
 
@@ -62,11 +64,11 @@ Daten liegen in MyHub. Keine Übermittlung von Nutzungsstatistiken. Prüfen Sie,
 
 ## Häufige Fragen und Fehlerbehebung
 
-Geht das offline? Ja. Bei Problemen alle Sitzungen schließen, Schreibrechte prüfen und denselben Pfad erneut verwenden. Vor Updates sichern. Zum Entfernen das Installationsprogramm erneut starten.
+Geht das offline? Ja. Bei Problemen alle Sitzungen schließen, Schreibrechte prüfen und denselben Pfad erneut verwenden. Vor Updates sichern.
 
 - **Installieren oder reparieren** — Schreibrechte und Speicherplatz prüfen und erneut versuchen. MyHub behalten.
 - **Unterbrochenes Update wiederherstellen** — Daten und Sicherungen in MyHub bleiben erhalten. Schließen Sie zuerst AI Hub und alle verbundenen Apps.
-- **App entfernen** — App entfernt. Ihre Daten bleiben in MyHub.
+- **App entfernen** — AI Hub wird automatisch geschlossen. Einträge, Sicherungen und MCP-Einstellungen bleiben in MyHub. Das Abo läuft weiter.
 
 Für die erste Version ist Windows 11 x64 vorgesehen. Windows 10, Windows auf ARM, macOS, Linux und weitere Systeme sind ungeprüft. Keine Kompatibilitätsgarantie. Technischer Support ist nur für Windows 11 x64 geplant.
 

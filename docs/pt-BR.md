@@ -1,6 +1,8 @@
 # AI Hub Community · Português do Brasil
 
-[**Baixar para Windows · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Começar pelo código-fonte**](../QUICKSTART.pt-BR.md)
+[**Baixar para Windows · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Começar pelo código-fonte**](../QUICKSTART.pt-BR.md)
+
+**0.2.8** · Abra o AI Hub pelo menu Iniciar. Para remover, acesse Configurações → Aplicativos → Aplicativos instalados → AI Hub Community → Desinstalar. Os dados do MyHub são mantidos por padrão.
 
 A partir da versão 0.2.7 para Windows, o AI Hub abre em uma janela própria. Clique em × para sair. Quando uma atualização estiver pronta, você pode instalá-la e reiniciar o aplicativo na hora ou deixar para depois.
 
@@ -62,11 +64,11 @@ Os dados ficam em MyHub. Não enviamos estatísticas de uso. Confira o que compa
 
 ## Dúvidas frequentes e solução de problemas
 
-Funciona offline? Sim. Em caso de falha, feche as sessões, verifique a permissão de gravação e tente de novo no mesmo local. Faça backup antes de atualizar. Para remover o aplicativo, execute o instalador novamente.
+Funciona offline? Sim. Em caso de falha, feche as sessões, verifique a permissão de gravação e tente de novo no mesmo local. Faça backup antes de atualizar.
 
 - **Instalar ou reparar** — Verifique a permissão de gravação e o espaço livre e tente novamente. Preserve MyHub.
 - **Recuperar atualização interrompida** — Os dados e backups de MyHub serão mantidos. Feche o AI Hub e os aplicativos conectados.
-- **Desinstalar** — Aplicativo removido. Os dados permanecem em MyHub.
+- **Desinstalar** — O AI Hub será fechado automaticamente. Os registros, backups e ajustes de MCP ficarão no MyHub. A assinatura continuará ativa.
 
 A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, macOS, Linux e outros sistemas ainda não foram validados. Não há garantia de compatibilidade. O suporte técnico está previsto apenas para Windows 11 x64.
 

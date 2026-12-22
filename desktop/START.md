@@ -1,4 +1,4 @@
-AI Hub Community 0.2.7
+AI Hub Community 0.2.8
 
 en · Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
 

@@ -12,7 +12,7 @@ Release target: Windows 11 x64. Other systems, including Windows 10, Windows on 
 - **A change conflicts.** Compare the new decision with the draft before resubmitting. A rejected proposal stays in history.
 - **Data looks wrong.** Stop writes, close clients and preserve the entire MyHub folder, including database side files. Use Backup and recovery to restore a known backup as a copy. Recheck the selected project, decisions and pending reviews before reconnecting clients. If the workspace cannot open, follow [Windows offline recovery](SUPPORT.md#windows-offline-recovery). Never initialize a replacement over your original.
 - **Interrupted maintenance.** Reopen the same installer on the same path. Use Recover interrupted update for a pending update, then verify the handoff before retrying. Install or repair retries initial setup. A changed program file can block repairs. Keep both copies and request help.
-- **Uninstall.** Close all clients. Rerun the matching installer on the same path and choose Remove app. It keeps MyHub, including local runtime files, records, backups and settings. Do not delete this folder to troubleshoot.
+- **Uninstall.** Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
 
 Report only the app and Windows versions, language, action, sanitized error and synthetic steps. See [security reporting](SECURITY.md).
 

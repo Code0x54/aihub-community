@@ -449,7 +449,12 @@ def pro_window():
     if not window:
         return
     print("ready",flush=True)
-    window.wait()
+    while window.poll() is None:
+        if removing():
+            window_command("quit")
+            window.wait(timeout=10)
+            break
+        time.sleep(.25)
     url=urlsplit(link)
     conn=HTTPConnection("127.0.0.1",url.port,timeout=5)
     try:
@@ -515,7 +520,27 @@ def replace_window(expected):
         closed.set()
 
 
+def removing():
+    return (kit / ".aihub-removing").exists()
+
+
 def serve(print_url):
+    if managed:
+        if removing():
+            return
+        # Also handles replacement hosts launched directly by 0.2.7 and
+        # desktops handed off by the browser-based 0.2.5/0.2.6 launcher.
+        import ctypes
+        try:
+            subprocess.run([str(kit / "Start.exe"), "--register"], cwd=kit,
+                           creationflags=subprocess.CREATE_NO_WINDOW, check=True, timeout=25)
+        except (OSError, subprocess.SubprocessError):
+            ko = ctypes.windll.kernel32.GetUserDefaultUILanguage() == 1042
+            ctypes.windll.user32.MessageBoxW(None,
+                "Windows 앱 등록 실패. 같은 폴더에 설치 또는 복구를 실행하세요." if ko else
+                "Windows registration failed. Run Install or repair in the same folder.", "AI Hub", 48)
+        if removing():
+            return
     global http, origin, touched
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as http:
         http.daemon_threads = False
@@ -532,7 +557,7 @@ def serve(print_url):
                 print(link, flush=True)
         http.timeout = .5
         while not closed.is_set() and (window is not None or time.monotonic() - touched < 3600):
-            if window and window.poll() is not None:
+            if (managed and removing()) or (window and window.poll() is not None):
                 break
             http.handle_request()
             if managed:
@@ -603,6 +628,8 @@ if __name__ == "__main__":
     root = safe(args.root)
     managed = (sys.platform=="win32" and root==kit/"MyHub" and
                (kit/"desktop-release.json").is_file() and (kit/"Community.id").is_file())
+    if managed and removing():
+        sys.exit(0)
     if managed and args.pro_window:
         pro_window()
     elif managed:

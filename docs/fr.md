@@ -1,6 +1,8 @@
 # AI Hub Community · Français
 
-[**Télécharger pour Windows · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+[**Télécharger pour Windows · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+
+**0.2.8** · Ouvrez AI Hub depuis le menu Démarrer. Pour le supprimer, ouvrez Paramètres → Applications → Applications installées → AI Hub Community → Désinstaller. Les données MyHub sont conservées par défaut.
 
 Depuis la version 0.2.7 pour Windows, AI Hub s’ouvre dans sa propre fenêtre. Cliquez sur × pour quitter. Lorsqu’une mise à jour est prête, vous pouvez l’installer et redémarrer immédiatement ou reporter l’installation.
 
@@ -62,11 +64,11 @@ Les données restent dans MyHub. Aucune statistique d’utilisation n’est envo
 
 ## Questions fréquentes et dépannage
 
-Puis-je travailler hors ligne ? Oui. En cas d’échec, fermez les sessions, vérifiez les droits d’écriture et réessayez au même endroit. Sauvegardez avant la mise à jour. Pour désinstaller, relancez le programme d’installation.
+Puis-je travailler hors ligne ? Oui. En cas d’échec, fermez les sessions, vérifiez les droits d’écriture et réessayez au même endroit. Sauvegardez avant la mise à jour.
 
 - **Installer ou réparer** — Vérifiez les droits d’écriture et l’espace disponible, puis réessayez. Conservez MyHub.
 - **Récupérer une mise à jour interrompue** — Les données et sauvegardes de MyHub seront conservées. Fermez AI Hub et les applications connectées.
-- **Désinstaller** — Application supprimée. Vos données restent dans MyHub.
+- **Désinstaller** — AI Hub se ferme automatiquement. Les données, sauvegardes et réglages MCP restent dans MyHub. L’abonnement reste actif.
 
 La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
 

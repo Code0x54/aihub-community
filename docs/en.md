@@ -1,6 +1,8 @@
 # AI Hub Community · English
 
-[**Download for Windows · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+[**Download for Windows · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+
+**0.2.8** · Open AI Hub from Start. To remove it, go to Settings → Apps → Installed apps → AI Hub Community → Uninstall. Your MyHub data stays on this PC unless you choose to delete it.
 
 Windows 0.2.7 opens in its own window. Close it with ×. When an update is ready, install and restart now or choose Later.
 
@@ -64,11 +66,11 @@ Local data stays in MyHub. No usage reports are sent. Review what you share with
 
 ## FAQ and troubleshooting
 
-Can I work offline? Yes. If setup fails, close all sessions, check permissions and retry in the same folder. Back up before updating. To remove the app, run setup again.
+Can I work offline? Yes. If setup fails, close all sessions, check permissions and retry in the same folder. Back up before updating.
 
 - **Install or repair** — Choose another folder or retry after checking write access and free space. Keep MyHub intact.
 - **Recover interrupted update** — Keep MyHub data and backups. Close AI Hub and connected clients first.
-- **Remove app** — Application removed. Your data remains in MyHub.
+- **Remove app** — AI Hub closes automatically. This keeps MyHub records, backups and MCP settings. Uninstalling does not cancel a subscription.
 
 Release target: Windows 11 x64. Other systems, including Windows 10, Windows on ARM, macOS and Linux, are unverified. Compatibility is not guaranteed. Technical support is planned only for Windows 11 x64.
 

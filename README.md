@@ -27,6 +27,8 @@ For a client that supports custom remote MCP and OAuth, enter https://mcp.centur
 
 ## Install on Windows
 
+**Windows 0.2.8.** Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
+
 Starting with the 0.2.7 Windows build, AI Hub opens in its own window using Microsoft Edge WebView2. Opening the shortcut twice brings the existing Community workspace forward. Close the window with × to exit. Sign-in, billing and cloud links can still open the default browser. If the runtime is unavailable, you can choose to continue in the browser.
 
 The Windows 11 x64 preview has an **unsigned installer**. Check the installer against the `SHA256SUMS` file on the [same release](https://github.com/Code0x54/aihub-community/releases/latest) before opening it. Windows 10, Windows on ARM, macOS, and Linux are unverified.
@@ -113,4 +115,4 @@ Set `AIHUB_LANG` to `en`, `ko`, `ja`, `zh-CN`, `es`, `pt-BR`, `fr`, or `de` for 
 
 ## Windows runtime
 
-The Windows 0.2.7 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.
+The Windows 0.2.8 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.

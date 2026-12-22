@@ -11,7 +11,7 @@ using System.Text;
 using System.Windows.Forms;
 using System.Net;
 
-class Community : Form {
+partial class Community : Form {
     const string Product = "AI Hub Community";
     const string Stamp = "AIHub.Community.0.2.3";
     static string[] tags = { "en","ko","ja","zh-CN","de","fr","es","pt-BR" };
@@ -20,13 +20,15 @@ class Community : Form {
     ComboBox language = new ComboBox();
     TextBox folder = new TextBox();
     Label policy = new Label(), help = new Label(), result = new Label(), caution = new Label();
-    CheckBox menu = new CheckBox(), desktop = new CheckBox();
+    CheckBox desktop = new CheckBox();
     Button browse = new Button(), install = new Button(), remove = new Button(), recover = new Button(), launch = new Button();
     ProgressBar progress = new ProgressBar();
     bool running;
     int message = -1;
 
     [STAThread] static int Main() {
+        AppContext.SetSwitch("Switch.System.IO.UseLegacyPathHandling",false);
+        AppContext.SetSwitch("Switch.System.IO.BlockLongPaths",false);
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
 #if SETUP
@@ -34,7 +36,10 @@ class Community : Form {
         return 0;
 #else
         if(Environment.GetCommandLineArgs().Length==2 && Environment.GetCommandLineArgs()[1]=="--prepare-window")return PrepareWindow();
-        try { Open(AppDomain.CurrentDomain.BaseDirectory); return 0; }
+        try {
+            string[] args=Environment.GetCommandLineArgs();
+            if(args.Length>1)return Maintenance(args);
+            Open(AppDomain.CurrentDomain.BaseDirectory); return 0; }
         catch(Exception e) { MessageBox.Show(e.Message,Product);return 2; }
 #endif
     }
@@ -68,7 +73,9 @@ static int PrepareWindow() {
     }
 
     static void Open(string dir) {
+        dir=Path.GetFullPath(dir).TrimEnd('\\');
         CheckLocation(dir);
+        if(File.Exists(EntryPath(dir,".aihub-removing")))return;
         var info = new ProcessStartInfo(Path.Combine(dir,@"MyHub\runtime\Scripts\python.exe"),"-I -B -X utf8 updates.py launch");
         info.WorkingDirectory=dir; info.UseShellExecute=false; info.CreateNoWindow=true;
         Process.Start(info);
@@ -114,12 +121,13 @@ static int PrepareWindow() {
             File.Move(temp,path);
         } finally {if(File.Exists(temp))File.Delete(temp);}
     }
-    void PrepareRuntime(string dir,bool deleting,List<string> files) {
+    void PrepareRuntime(string dir) {
+        int files=0;
         const string name="python.nupkg";
         const string sha="0EB85C2DFCCCCF1B17352DE4C397F69194035B7D37149EACC16F1147D93DE3B8";
         string archive=EntryPath(dir,name);
         ServicePointManager.SecurityProtocol=SecurityProtocolType.Tls12;
-        if(!deleting)Fetch(dir,name,"https://api.nuget.org/v3-flatcontainer/python/3.12.10/python.3.12.10.nupkg",sha);
+        Fetch(dir,name,"https://api.nuget.org/v3-flatcontainer/python/3.12.10/python.3.12.10.nupkg",sha);
         using(var raw=File.OpenRead(archive)){
             if(Digest(raw)!=sha)throw new InvalidDataException();
             raw.Position=0;
@@ -130,24 +138,19 @@ static int PrepareWindow() {
                     if(File.Exists(path)){
                         using(var local=File.OpenRead(path))using(var source=e.Open())
                             if(Digest(local)!=Digest(source))throw new InvalidDataException();
-                    } else if(!deleting){
+                    } else{
                         Directory.CreateDirectory(Path.GetDirectoryName(path));
                         string temp=path+"."+Guid.NewGuid().ToString("N")+".part";
                         using(var dest=File.OpenWrite(temp))using(var source=e.Open())source.CopyTo(dest);
                         File.Move(temp,path);
                     }
-                    files.Add(path);
-                    if(files.Count%50==0)Application.DoEvents();
+                    if(++files%50==0)Application.DoEvents();
                 }
             }
         }
-        files.Add(archive);
         int count=0;
         foreach(var item in packages){
-            string path=EntryPath(dir,item[0]);
-            if(!deleting)Fetch(dir,item[0],item[1],item[2]);
-            else if(File.Exists(path))using(var f=File.OpenRead(path))if(Digest(f)!=item[2])throw new InvalidDataException();
-            files.Add(path);
+            Fetch(dir,item[0],item[1],item[2]);
             Advance(53+32*++count/packages.Length);
         }
     }
@@ -161,30 +164,11 @@ static int PrepareWindow() {
             if(p.ExitCode!=0)throw new IOException();
         }
     }
-    void Links(string dir,bool deleting) {
-        string target=Path.Combine(dir,"Start.exe");
-        foreach(var choice in new[]{menu,desktop}){
-            if(!deleting&&!choice.Checked)continue;
-            string home=Environment.GetFolderPath(choice==menu?Environment.SpecialFolder.Programs:Environment.SpecialFolder.DesktopDirectory);
-            if(String.IsNullOrEmpty(home))continue;
-            string link=Path.Combine(home,Product+".lnk");
-            if(deleting&&!File.Exists(link))continue;
-            if(!deleting&&File.Exists(link))continue;
-            dynamic shell=Activator.CreateInstance(Type.GetTypeFromProgID("WScript.Shell"));
-            dynamic item=shell.CreateShortcut(link);
-            if(deleting){
-                if(item.Description==Stamp && String.Equals((string)item.TargetPath,target,StringComparison.OrdinalIgnoreCase)
-                    && String.IsNullOrEmpty((string)item.Arguments))File.Delete(link);
-            } else {
-                item.TargetPath=target;item.WorkingDirectory=dir;item.Description=Stamp;item.Save();
-            }
-        }
-    }
     // Accept only published bytes or this build. Never enumerate user data.
     // After interruption each destination is either the old or the new file.
     bool Upgrade(string dir,ZipArchive zip) {
         var previous=OLD_FILES;
-        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026;
+        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026; var current27=VERSION_027;
         var changes=new List<ZipArchiveEntry>();
         foreach(var e in zip.Entries){
             string path=EntryPath(dir,e.FullName);
@@ -194,7 +178,7 @@ static int PrepareWindow() {
                 using(var f=File.OpenRead(path))current=Digest(f);
                 using(var f=e.Open())if(Digest(f)==current)continue;
                 if((!previous.TryGetValue(e.FullName,out old)||current!=old) &&
-                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old))
+                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old) && (!current27.TryGetValue(e.FullName,out old)||current!=old))
                     throw new InvalidDataException();
                 previous[e.FullName]=current;
             }
@@ -234,15 +218,21 @@ static int PrepareWindow() {
         string dir;
         try{dir=Path.GetFullPath(folder.Text.Trim()).TrimEnd('\\');CheckLocation(dir);}
         catch{ShowStatus(11);return;}
-        bool deleting=mode=="remove";
-        if(deleting&&MessageBox.Show(this,L[8]+"?\n"+dir+"\n\n"+L[9],Product,MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
+        if(mode=="remove"){
+            try{
+                running=true;
+                if(RemoveDialog(dir,L)){ShowStatus(-1);launch.Visible=false;CloseAfterRemoval();}
+            }catch(Exception){ShowStatus(11);}
+            finally{running=false;}
+            return;
+        }
         running=true;
-        foreach(Control c in new Control[]{install,remove,recover,launch,browse,menu,desktop,folder,language})c.Enabled=false;
+        foreach(Control c in new Control[]{install,remove,recover,launch,browse,desktop,folder,language})c.Enabled=false;
         launch.Visible=false;
         ShowStatus(15);Advance(1);
         try {
-            string marker=Path.Combine(dir,"Community.id");
+            string marker=EntryPath(dir,"Community.id");
+            if(File.Exists(EntryPath(dir,".aihub-removing")))throw new IOException();
             bool existing=Directory.Exists(dir);
             if(File.Exists(dir) || (existing&&(!File.Exists(marker)||File.ReadAllText(marker)!=Stamp)) ||
                (!existing&&mode!="install")){ShowStatus(12);return;}
@@ -256,23 +246,21 @@ static int PrepareWindow() {
                        File.Exists(EntryPath(dir,"MyHub/runtime/Scripts/python.exe")) &&
                        File.Exists(EntryPath(dir,"Python/python.exe")) &&
                        !File.Exists(EntryPath(dir,"MyHub/update.pending")) && Upgrade(dir,zip)){
-                        ShowStatus(10);launch.Visible=true;Advance(100);return;
+                        Register(dir,desktop.Checked);ShowStatus(10);launch.Visible=true;Advance(100);return;
                     }
                     string stage=existing?dir:dir+"."+Guid.NewGuid().ToString("N")+".part";
                     if(!existing)Directory.CreateDirectory(stage);
                     CheckLocation(dir);
-                    var files=new List<string>();
                     int n=0;
                     foreach(var e in zip.Entries){
                         string path=EntryPath(stage,e.FullName);
                         if(File.Exists(path)){
                             using(var source=e.Open())using(var local=File.OpenRead(path))
                                 if(Digest(source)!=Digest(local)){ShowStatus(12);return;}
-                        } else if(!deleting) {
+                        } else {
                             Directory.CreateDirectory(Path.GetDirectoryName(path));
                             using(var source=e.Open())using(var dest=new FileStream(path,FileMode.CreateNew))source.CopyTo(dest);
                         }
-                        files.Add(path);
                         if(++n%20==0)Advance(5+40*n/zip.Entries.Count);
                     }
                     if(!existing){
@@ -281,19 +269,12 @@ static int PrepareWindow() {
                     }
                     Advance(50);
 #if ONLINE
-                    PrepareRuntime(dir,deleting,files);
+                    PrepareRuntime(dir);
 #endif
                     progress.Style=ProgressBarStyle.Marquee;
-                    if(deleting){
-                        if(File.Exists(Path.Combine(dir,@"MyHub\runtime\Lib\site-packages\aihub\__init__.py")))RunManager(dir,"remove");
-                        Links(dir,true);
-                        foreach(string file in files)if(File.Exists(file))File.Delete(file);
-                        ShowStatus(16);
-                    } else {
-                        RunManager(dir,mode);
-                        if(mode=="install")Links(dir,false);
-                        ShowStatus(10); launch.Visible=true;
-                    }
+                    RunManager(dir,mode);
+                    Register(dir,desktop.Checked);
+                    ShowStatus(10);launch.Visible=true;
                     Advance(100);
                 }
             }
@@ -303,18 +284,19 @@ static int PrepareWindow() {
         } finally{
             progress.Style=ProgressBarStyle.Blocks;
             running=false;
-            foreach(Control c in new Control[]{install,remove,recover,launch,browse,menu,desktop,folder,language})c.Enabled=true;
+            foreach(Control c in new Control[]{install,remove,recover,launch,browse,desktop,folder,language})c.Enabled=true;
         }
     }
+    void CloseAfterRemoval(){BeginInvoke((Action)Close);}
     void ShowStatus(int key){message=key;result.Text=key<0?"":L[key];}
     void Translate(){
-        policy.Text=L[2]; help.Text=L[4]+"\n"+L[3];caution.Text=L[19]+"\n"+L[9];
-        install.Text=L[5];menu.Text=L[6];desktop.Text=L[7];remove.Text=L[8];
+        policy.Text=L[2]; help.Text=L[4]+"\n"+L[3];caution.Text=L[19];
+        install.Text=L[5];desktop.Text=L[7];remove.Text=L[8];
         recover.Text=L[14];launch.Text=L[10];browse.Text=L[18];folder.AccessibleName=L[4];
         ShowStatus(message);
     }
     Community(){
-        Text=Product+" · 0.2.7"; Font=new Font("Segoe UI",10);
+        Text=Product+" · 0.2.8"; Font=new Font("Segoe UI",10);
         AutoScaleMode=AutoScaleMode.Dpi; StartPosition=FormStartPosition.CenterScreen;
         ClientSize=new Size(680,620); BackColor=Color.White; ForeColor=Color.FromArgb(26,38,70);
         var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,Padding=new Padding(22),WrapContents=false,FlowDirection=FlowDirection.TopDown};
@@ -330,16 +312,16 @@ static int PrepareWindow() {
         panel.Controls.Add(policy);panel.Controls.Add(help);
         folder.Width=466;folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Product);
         folder.TextChanged+=(s,e)=>{launch.Visible=false;ShowStatus(-1);};
-        foreach(var c in new Control[]{browse,menu,desktop,install,remove,recover,launch}){
+        foreach(var c in new Control[]{browse,desktop,install,remove,recover,launch}){
             c.AutoSize=true;c.Padding=new Padding(6,4,6,4);
         }
         foreach(var btn in new[]{launch,install}){
             btn.BackColor=Color.FromArgb(74,58,191);btn.ForeColor=Color.White;btn.FlatStyle=FlatStyle.Flat;
         }
-        foreach(var row in new[]{new Control[]{folder,browse},new Control[]{menu,desktop},new Control[]{install,remove},new Control[]{recover}}){
+        foreach(var row in new[]{new Control[]{folder,browse},new Control[]{desktop},new Control[]{install,remove},new Control[]{recover}}){
             var group=new FlowLayoutPanel{AutoSize=true,MaximumSize=new Size(608,0)};
             group.Controls.AddRange(row);panel.Controls.Add(group);
-            if(row[0]==menu)panel.Controls.Add(caution);
+            if(row[0]==desktop)panel.Controls.Add(caution);
         }
         progress.Width=580;progress.Height=12;panel.Controls.Add(progress);panel.Controls.Add(result);
         panel.Controls.Add(launch);launch.Visible=false;

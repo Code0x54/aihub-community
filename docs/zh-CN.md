@@ -1,6 +1,8 @@
 # AI Hub Community · 简体中文
 
-[**下载 Windows 版 · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
+[**下载 Windows 版 · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**从源代码开始**](../QUICKSTART.zh-CN.md)
+
+**0.2.8** · 从开始菜单打开 AI Hub。要卸载，请选择设置 → 应用 → 已安装的应用 → AI Hub Community → 卸载。默认保留 MyHub 数据。
 
 从 Windows 版 0.2.7 起，应用会在独立窗口中打开。点击 × 即可退出。收到更新通知时，可以立即安装并重启，也可以稍后更新。
 
@@ -62,11 +64,11 @@ SHA256SUMS 仅用于单独的 EXE 文件。请使用随源代码 ZIP 提供的�
 
 ## 常见问题与故障排除
 
-能离线使用吗？可以。如果安装失败，请关闭所有会话，检查写入权限，然后在同一位置重试。更新前请备份。卸载时请再次运行安装程序。
+能离线使用吗？可以。如果安装失败，请关闭所有会话，检查写入权限，然后在同一位置重试。更新前请备份。
 
 - **安装或修复** — 请检查写入权限和可用空间后重试。请保留 MyHub。
 - **恢复中断的更新** — 保留 MyHub 数据和备份。请先关闭 AI Hub 和已连接的应用。
-- **卸载应用** — 已卸载，数据仍保存在 MyHub 中。
+- **卸载应用** — AI Hub 将自动关闭。记录、备份和 MCP 设置将保存在 MyHub 中。卸载不会取消订阅。
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 

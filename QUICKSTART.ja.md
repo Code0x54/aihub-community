@@ -2,7 +2,9 @@
 
 初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。
 
-[**Windows 版をダウンロード · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+[**Windows 版をダウンロード · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe)
+
+**0.2.8** · スタートから AI Hub を開きます。削除するには、設定 → アプリ → インストールされているアプリ → AI Hub Community → アンインストールを選びます。削除を選択しない限り、MyHub データは残ります。
 
 Windows 版 0.2.7 からは専用ウィンドウで起動します。× で終了できます。更新通知が届いたら、すぐにインストールして再起動するか、後で適用するかを選べます。
 
