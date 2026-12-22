@@ -61,7 +61,7 @@ const L = (() => {
         const summary=document.createElement("summary");
         summary.textContent=text("about");
         details.append(summary);
-        for(const line of ["AI Hub Community 0.2.8",text("platform"),text("privacyNotice")]){
+        for(const line of ["AI Hub Community 0.3.0",text("platform"),text("privacyNotice")]){
           const p=document.createElement("p");p.textContent=line;details.append(p)
         }
 const build=details.querySelector("p");

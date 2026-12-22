@@ -207,7 +207,7 @@ def session_trust_only(raw, expected, session):
         return False
 
 
-def profiles(root, plan, op, *, home=None):
+def profiles(root, plan, op, *, home=None, only=None):
     import tomllib
 
     home = safe(home or root / "profiles")
@@ -229,7 +229,7 @@ def profiles(root, plan, op, *, home=None):
     if op == "preview":
         print(json.dumps(plan, ensure_ascii=False, indent=2))
         return
-    files = {n: safe(home / n) for n in plan}
+    files = {n: safe(home / n) for n in plan if only is None or n == only}
 
     def state(n):
         p = files[n]

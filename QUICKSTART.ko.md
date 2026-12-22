@@ -2,15 +2,15 @@
 
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 
-[**Windows용 다운로드 · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe)
+[**Windows용 다운로드 · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe)
 
-**0.2.8** · 시작 메뉴에서 AI Hub를 여세요. 제거하려면 Windows 설정 → 앱 → 설치된 앱 → AI Hub Community → 제거를 선택하세요. 직접 삭제를 선택하지 않으면 MyHub 데이터는 PC에 남습니다.
+**0.3.0** · 시작 메뉴에서 AI Hub를 여세요. 제거하려면 Windows 설정 → 앱 → 설치된 앱 → AI Hub Community → 제거를 선택하세요. 직접 삭제를 선택하지 않으면 MyHub 데이터는 PC에 남습니다.
 
 Windows 0.2.7부터 전용 창이 열립니다. ×를 누르면 종료됩니다. 업데이트 알림에서 바로 설치하고 다시 시작하거나 나중에 적용할 수 있습니다.
 
 **[원격 보관함 열기 ↗](https://aihub.centurymin.com/billing/cloud)** · PC를 꺼도 휴대폰에서 마지막 인수인계를 읽을 수 있습니다. 무료 1개, Pro 10개 프로젝트를 지원합니다.
 
-Windows 앱의 AI 연결에서 공유할 기록·결정·다음 작업을 선택하세요. 내용을 확인한 뒤 Google로 로그인하고 일회용 코드를 앱에 입력해 전송하세요. 휴대폰에서 같은 계정으로 보관함을 열면 됩니다.
+Windows 앱의 웹·모바일 연결에서 공유할 기록·결정·다음 작업을 선택하세요. 내용을 확인한 뒤 Google로 로그인하고 일회용 코드를 앱에 입력해 전송하세요. 휴대폰에서 같은 계정으로 보관함을 열면 됩니다.
 
 0.2.3·0.2.4 사용자는 AI Hub 종료 후 기존 폴더에 한 번만 업데이트하세요. 0.2.5부터 Windows 앱 실행 시 하루 한 번 GitHub에서 서명된 업데이트를 확인합니다. 앱에서 ‘Pro 열기 · 업그레이드’를 누르고 창을 열어 두세요. 결제가 확인되면 Pro가 자동으로 열립니다.
 

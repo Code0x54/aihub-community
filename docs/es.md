@@ -1,14 +1,14 @@
 # AI Hub Community · Español
 
-[**Descargar para Windows · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Empezar con el código fuente**](../QUICKSTART.es.md)
+[**Descargar para Windows · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe) · [**Empezar con el código fuente**](../QUICKSTART.es.md)
 
-**0.2.8** · Abre AI Hub desde Inicio. Para quitarlo, ve a Configuración → Aplicaciones → Aplicaciones instaladas → AI Hub Community → Desinstalar. Los datos de MyHub se conservan por defecto.
+**0.3.0** · Abre AI Hub desde Inicio. Para quitarlo, ve a Configuración → Aplicaciones → Aplicaciones instaladas → AI Hub Community → Desinstalar. Los datos de MyHub se conservan por defecto.
 
 A partir de la versión 0.2.7 para Windows, AI Hub se abre en su propia ventana. Pulsa × para salir. Cuando haya una actualización, puedes instalarla y reiniciar la aplicación al momento o dejarla para más tarde.
 
 **[Abrir copias en la nube ↗](https://aihub.centurymin.com/billing/cloud)** · Consulta el último resumen en el móvil aunque el PC esté apagado. Community incluye un proyecto y Pro incluye diez.
 
-En las conexiones de IA de la aplicación de Windows, selecciona las notas, las decisiones y el siguiente paso. Revisa el contenido, inicia sesión con Google e introduce el código de un solo uso en la aplicación para enviarlo. Usa la misma cuenta en el móvil.
+En Web y móvil de la aplicación de Windows, selecciona las notas, las decisiones y el siguiente paso. Revisa el contenido, inicia sesión con Google e introduce el código de un solo uso en la aplicación para enviarlo. Usa la misma cuenta en el móvil.
 
 Con 0.2.3 o 0.2.4, cierra AI Hub y actualiza una vez en la misma carpeta. Desde la versión 0.2.5, la aplicación de Windows busca actualizaciones firmadas en GitHub una vez al día al iniciarse. Abre Pro desde la aplicación y deja la pestaña abierta. Pro se abrirá automáticamente cuando se confirme el pago.
 
@@ -30,7 +30,9 @@ Versión preliminar sin firma. Compruebe la suma de verificación antes de insta
 
 La instalación inicial requiere internet para descargar Python y sus dependencias de NuGet y PyPI. Después, Community funciona sin conexión ni cuenta. Elige una carpeta local privada. No necesitas permisos de administrador. Los accesos directos son opcionales.
 
-**Menú Inicio** / **Acceso en el escritorio** → **Instalar o reparar** → **Abrir AI Hub** (`Start.exe`)
+**Instalar** → **Abrir AI Hub** → Nuevo proyecto → Primera nota → Conexiones de IA
+
+Opciones de instalación · Examinar / Acceso en el escritorio · Omitir guía · Primeros pasos
 
 ![Instalación](images/setup-es.png)
 
@@ -46,7 +48,11 @@ Lee la propuesta, indica el motivo y confirma. Revisa la decisión en la página
 
 Instala por separado el cliente que prefieras. Abre el perfil del proyecto y pide un resumen para retomar el trabajo. Crea perfiles exclusivos para este proyecto sin alterar los ajustes predeterminados.
 
-**Conexiones de IA** → **Configurar ambas apps** → **Repetir diagnóstico** → **Abrir Codex** / **Abrir Claude Code**
+**Conexiones de IA** → **Configurar** → **Abrir Codex** / **Abrir Claude Code** → Copiar pregunta → Repetir diagnóstico
+
+Puedes usar tu sesión y configuración de CLI actuales. No se modifican los ajustes globales.
+
+**Web y móvil** · ChatGPT no se conecta automáticamente. Envía las notas seleccionadas y añade esta URL MCP mediante OAuth en una aplicación compatible. https://mcp.centurymin.com/mcp
 
 La prueba local no inicia sesión. Las apps pueden enviar datos al proveedor y generar cargos.
 

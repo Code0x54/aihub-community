@@ -121,6 +121,85 @@ def handle(x,transmit=send,view=None):
         return {"error":"unknown"}
 
 
+def write_marker(file, value):
+    temp = safe(file.with_name(".marker-" + secrets.token_hex(16)))
+    try:
+        with temp.open("x", encoding="utf8") as f:
+            json.dump(value, f)
+        temp.replace(safe(file))
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def guide_state():
+    try:
+        value = json.loads(safe(root / "guide.json").read_bytes())
+        if isinstance(value, dict) and value.get("step") in ("note", "clients", "done"):
+            return value
+    except (ValueError, OSError):
+        pass
+    return {}
+
+
+CLIENTS = {"codex/config.toml": "codex", "claude-mcp.json": "claude_code"}
+
+
+def client_session(store, project, client):
+    # Only actual calls on this session can advance its last-read indicator.
+    import asyncio
+    from aihub import cli
+
+    if client not in CLIENTS.values() or not re.fullmatch(r"data|recovered-[0-9a-f]{32}", store):
+        raise ValueError()
+    if not re.fullmatch("[a-z0-9][a-z0-9_-]{0,63}", project):
+        raise ValueError()
+    receipt = safe(root / "connections" / store / project / ("read-" + client))
+
+    class Session(cli.Hub):
+        def call(self, name, **params):
+            answer = super().call(name, **params)
+            if name == "handoff" and answer.get("ok"):
+                try:
+                    write_marker(receipt, int(time.time()))
+                except (OSError, ValueError):
+                    pass
+            return answer
+
+    with cli.database(safe(root / store), "serve", "owner") as conn:
+        hub = Session(conn, project, client, reviewer=False)
+        hub.revision()
+        asyncio.run(cli.serve(hub))
+
+
+def session_command(binary, python, home, store, project, profile, isolated):
+    import os
+    # Keep the OS user and default browser. Never extract or transfer auth files.
+    env = {k: os.environ[k] for k in (
+        "SYSTEMROOT", "WINDIR", "COMSPEC", "PROCESSOR_ARCHITECTURE", "PATH",
+        "SYSTEMDRIVE", "PATHEXT", "USERPROFILE", "HOMEDRIVE", "HOMEPATH", "HOME",
+        "APPDATA", "LOCALAPPDATA", "TEMP", "TMP", "TMPDIR", "CODEX_HOME",
+        "CLAUDE_CONFIG_DIR", "USERNAME", "USERDOMAIN", "PROGRAMFILES", "PROGRAMDATA"
+    ) if k in os.environ}
+    codex = profile == "codex/config.toml"
+    if isolated:
+        if codex:
+            env["CODEX_HOME"] = str(home / "codex")
+            return [binary], env
+        env["CLAUDE_CONFIG_DIR"] = str(safe(home / "claude"))
+        return [binary, "--strict-mcp-config", "--mcp-config", str(home / profile),
+                "--setting-sources", ""], env
+    spec = dict(command=str(python), args=[
+        "-I", "-B", "-X", "utf8", str(kit / "desktop.py"), "--session-mcp",
+        str(root), store, project, CLIENTS[profile]
+    ])
+    if codex:
+        literal = lambda v: json.dumps(v, ensure_ascii=False)
+        server = "{command=" + literal(spec["command"]) + ",args=" + literal(spec["args"]) + "}"
+        return [binary, "-c", "mcp_servers.aihub=" + server], env
+    cfg = json.dumps({"mcpServers": {"aihub": spec}}, ensure_ascii=False)
+    return [binary, "--strict-mcp-config", "--mcp-config", cfg], env
+
+
 def dispatch(x):
     if closed.is_set():
         return {"error":"CLOSED"}
@@ -151,8 +230,16 @@ def dispatch(x):
     if not re.fullmatch(r"data|recovered-[0-9a-f]{32}", store):
         raise ValueError()
     data = safe(root / store)
+    if op == "guide":
+        step = x["step"]
+        project = x.get("project", "")
+        if step not in ("note", "clients", "done") or not re.fullmatch(r"[a-z0-9_-]{0,64}", project):
+            raise ValueError()
+        write_marker(root / "guide.json", dict(store=store, project=project, step=step))
+        return {}
     if op == "status":
         return dict(
+            guide=guide_state(),
             installed=marker.is_file()
             and python.is_file()
             and safe(root / "runtime" / SITE / "aihub/__init__.py").is_file(),
@@ -179,8 +266,11 @@ def dispatch(x):
         project = x["project"]
         plan = plans(python, data, project)
         home = safe(root / "connections" / store / project)
+        profile = x.get("client")
+        if profile is not None and profile not in CLIENTS:
+            raise ValueError()
         if op in ("connect", "reset"):
-            profiles(root, plan, "configure" if op == "connect" else "reset", home=home)
+            profiles(root, plan, "configure" if op == "connect" else "reset", home=home, only=profile)
         result = profiles(root, plan, "doctor", home=home)
         if sys.platform != "win32":
             import shlex
@@ -201,73 +291,43 @@ def dispatch(x):
                     + shlex.quote(str(home / "claude-mcp.json")),
                 },
             )
+        import os
+        binaries = {}
+        for key, client in CLIENTS.items():
+            name = "codex.exe" if client == "codex" else "claude.exe"
+            binaries[key] = next(
+                (str(Path(d) / name) for d in os.get_exec_path()
+                 if Path(d).is_absolute() and (Path(d) / name).is_file()), None
+            )
         if op == "launch":
-            import os
-
-            profile = x["client"]
             if result.get(profile) != "READY":
                 return {"error": "EDITED"}
-            is_codex = profile == "codex/config.toml"
-            name = "codex.exe" if is_codex else "claude.exe"
-            binary = next(
-                (
-                    str(Path(d) / name)
-                    for d in os.get_exec_path()
-                    if Path(d).is_absolute() and (Path(d) / name).is_file()
-                ),
-                None,
-            )
+            binary = binaries[profile]
             if not binary:
                 return {"error": "CLIENT_MISSING"}
             sandbox = safe(home / "session")
             sandbox.mkdir(exist_ok=True)
-            env = {
-                k: os.environ[k]
-                for k in (
-                    "SYSTEMROOT",
-                    "WINDIR",
-                    "COMSPEC",
-                    "PROCESSOR_ARCHITECTURE",
-                    "PATH",
-                )
-                if k in os.environ
-            }
-            env.update(
-                {
-                    k: str(sandbox)
-                    for k in (
-                        "HOME",
-                        "USERPROFILE",
-                        "TMP",
-                        "TMPDIR",
-                        "TEMP",
-                        "APPDATA",
-                        "LOCALAPPDATA",
-                    )
-                }
-            )
-            env["CODEX_HOME"] = str(home / "codex")
-            env["CLAUDE_CONFIG_DIR"] = str(safe(home / "claude"))
-            cmd = (
-                [binary]
-                if is_codex
-                else [
-                    binary,
-                    "--strict-mcp-config",
-                    "--mcp-config",
-                    str(home / profile),
-                    "--setting-sources",
-                    "",
-                ]
-            )
+            cmd, env = session_command(binary, python, home, store, project, profile,
+                                       x.get("isolated") is True)
             subprocess.Popen(
                 cmd, cwd=sandbox, env=env, creationflags=subprocess.CREATE_NEW_CONSOLE
             )
             return {"opened": True}
+        reads = {}
+        for key, client in CLIENTS.items():
+            receipt = safe(home / ("read-" + client))
+            if op == "reset" and profile in (None, key):
+                receipt.unlink(missing_ok=True)
+            try:
+                t = json.loads(receipt.read_bytes())
+                if isinstance(t, int) and 0 < t <= time.time():
+                    reads[key] = t
+            except (OSError, ValueError):
+                pass
         # Command arguments are static, with the private profile path quoted for PowerShell.
         path = str(home).replace("'", "''")
         return dict(
-            status=result,
+            status=result, reads=reads, detected={k:bool(v) for k,v in binaries.items()},
             folder=str(home),
             commands={
                 "codex/config.toml": f"$env:CODEX_HOME='{path}\\codex'; codex",
@@ -617,6 +677,10 @@ def start_host():
 
 if __name__ == "__main__":
     import contextlib
+    if sys.argv[1:2] == ["--session-mcp"]:
+        root = safe(Path(sys.argv[2]))
+        client_session(*sys.argv[3:])
+        sys.exit(0)
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", type=Path, default=kit / "MyHub")
     parser.add_argument("--print-url", action="store_true")

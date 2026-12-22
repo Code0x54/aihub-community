@@ -1,14 +1,14 @@
 # AI Hub Community · Deutsch
 
-[**Für Windows herunterladen · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+[**Für Windows herunterladen · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
 
-**0.2.8** · AI Hub über das Startmenü öffnen. Zum Entfernen Einstellungen → Apps → Installierte Apps → AI Hub Community → Deinstallieren wählen. MyHub-Daten bleiben standardmäßig erhalten.
+**0.3.0** · AI Hub über das Startmenü öffnen. Zum Entfernen Einstellungen → Apps → Installierte Apps → AI Hub Community → Deinstallieren wählen. MyHub-Daten bleiben standardmäßig erhalten.
 
 Ab Version 0.2.7 öffnet sich AI Hub unter Windows in einem eigenen Fenster. Mit × beenden Sie die App. Bei einem Update können Sie es sofort installieren und neu starten oder die Installation verschieben.
 
 **[Cloud-Kopien öffnen ↗](https://aihub.centurymin.com/billing/cloud)** · Lesen Sie die letzte Übergabe auf dem Smartphone, auch wenn der PC ausgeschaltet ist. Community umfasst ein Projekt, Pro bis zu zehn.
 
-Wählen Sie in der Windows-App unter KI-Verbindungen Notizen, Entscheidungen und den nächsten Schritt aus. Prüfen Sie die Auswahl, melden Sie sich mit Google an und geben Sie den Einmalcode zum Senden in der App ein. Verwenden Sie auf dem Smartphone dasselbe Konto.
+Wählen Sie in der Windows-App unter Web und Mobilgeräte Notizen, Entscheidungen und den nächsten Schritt aus. Prüfen Sie die Auswahl, melden Sie sich mit Google an und geben Sie den Einmalcode zum Senden in der App ein. Verwenden Sie auf dem Smartphone dasselbe Konto.
 
 Bei 0.2.3 oder 0.2.4 schließen Sie AI Hub und aktualisieren Sie einmal im selben Ordner. Ab 0.2.5 prüft die Windows-App beim Start einmal täglich auf signierte Updates von GitHub. Öffnen Sie Pro in der App und lassen Sie den Tab geöffnet. Nach der Zahlungsbestätigung startet Pro automatisch.
 
@@ -30,7 +30,9 @@ Unsignierte Vorabversion. Prüfen Sie die Prüfsumme vor der Installation.
 
 Die Ersteinrichtung lädt Python und Pakete von NuGet und PyPI und benötigt Internet. Danach läuft Community offline ohne Konto. Wählen Sie einen privaten lokalen Ordner. Administratorrechte sind nicht nötig. Verknüpfungen sind optional.
 
-**Startmenü** / **Desktopverknüpfung** → **Installieren oder reparieren** → **AI Hub öffnen** (`Start.exe`)
+**Installieren** → **AI Hub öffnen** → Neues Projekt → Erste Notiz → KI-Verbindungen
+
+Installationsoptionen · Durchsuchen / Desktopverknüpfung · Einrichtung überspringen · Erste Schritte
 
 ![Installation](images/setup-de.png)
 
@@ -46,7 +48,11 @@ Lesen Sie den Vorschlag, begründen und bestätigen Sie die Entscheidung. Prüfe
 
 Installieren Sie den gewünschten Client separat. Öffnen Sie das Projektprofil und bitten Sie um eine Übergabe. Eigene Profile für dieses Projekt erstellen. Standardeinstellungen bleiben erhalten.
 
-**KI-Verbindungen** → **Beide Apps einrichten** → **Erneut prüfen** → **Codex öffnen** / **Claude Code öffnen**
+**KI-Verbindungen** → **Einrichten** → **Codex öffnen** / **Claude Code öffnen** → Frage kopieren → Erneut prüfen
+
+Vorhandene CLI-Anmeldungen und Einstellungen können genutzt werden. Globale Einstellungen bleiben unverändert.
+
+**Web und Mobilgeräte** · ChatGPT wird nicht automatisch verbunden. Sende unten ausgewählte Einträge und füge diese MCP-URL per OAuth in einer kompatiblen App hinzu. https://mcp.centurymin.com/mcp
 
 Lokaler Test ohne Anmeldung. KI-Apps können Daten an Anbieter senden und Kosten verursachen.
 

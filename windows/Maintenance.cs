@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 // Compiled into both the installer and the existing signed desktop payload.
 // Never use a directory supplied by the registry as a recursive deletion target.
 partial class Community {
-    const string Release = "0.2.8";
+    const string Release = "0.3.0";
     const string ProgramsKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\";
     static string InstallId(string home) {
         using(var stream=new MemoryStream(Encoding.UTF8.GetBytes(home.ToUpperInvariant())))
@@ -15,12 +15,12 @@ partial class Community {
     static string KeyName(string home){return ProgramsKey+"AIHubCommunity-"+InstallId(home);}
     static bool Same(string a,string b){return String.Equals(a,b,StringComparison.OrdinalIgnoreCase);}
     static string StartPath(string dir){return EntryPath(dir,"Start.exe");}
-    static void Validate(string home) {
+    static void Validate(string home,bool retained=false) {
         CheckLocation(home);
         if(!Same(home,Path.GetFullPath(home)) ||
            File.ReadAllText(EntryPath(home,"Community.id"))!=Stamp ||
            !File.Exists(EntryPath(home,@"MyHub\installation.json")) ||
-           !File.Exists(StartPath(home)))throw new InvalidDataException();
+           (!retained && !File.Exists(StartPath(home))))throw new InvalidDataException();
     }
     [ComImport,Guid("000214F9-0000-0000-C000-000000000046"),InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
     interface IShellLinkW {
@@ -160,6 +160,8 @@ partial class Community {
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]
     static extern Microsoft.Win32.SafeHandles.SafeFileHandle CreateFile(string path,uint access,uint share,IntPtr sa,uint disposition,uint flags,IntPtr template);
     static void EnsureTree(string p) {
+        // Staging adds 41 characters. Preserve the extended path on every recursive call.
+        if(!p.StartsWith(@"\\?\"))p=@"\\?\"+p;
         var a=File.GetAttributes(p);
         if((a&FileAttributes.ReparsePoint)!=0)throw new IOException();
         if((a&FileAttributes.Directory)!=0){
@@ -168,7 +170,7 @@ partial class Community {
             // A directory rename alone does not prove its children can be removed.
             // Ask for DELETE access without deleting, including for long paths.
             if((a&FileAttributes.ReadOnly)!=0)throw new UnauthorizedAccessException();
-            using(var h=CreateFile(@"\\?\"+p,0x10000,7,IntPtr.Zero,3,0x00200000,IntPtr.Zero))
+            using(var h=CreateFile(p,0x10000,7,IntPtr.Zero,3,0x00200000,IntPtr.Zero))
                 if(h.IsInvalid)throw new IOException("File in use",Marshal.GetLastWin32Error());
         }
     }
@@ -188,7 +190,7 @@ partial class Community {
         }while(true);
     }
     static void RemoveOwned(string dir,bool wipe) {
-        Validate(dir);
+        Validate(dir,wipe && !Owned(dir) && !File.Exists(StartPath(dir)));
         using(var signal=new FileStream(EntryPath(dir,".aihub-removing"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,1,FileOptions.DeleteOnClose)){
             WaitUntilIdle(dir);
             var list=new List<string>();
@@ -243,17 +245,31 @@ partial class Community {
                 Unregister(dir);
             } catch {
                 while(undo.Count>0)undo.Pop()();
-                Directory.Delete(stage,true);
+                Directory.Delete(@"\\?\"+stage,true);
                 throw;
             }
             // Only this validated, private staging folder contains removal targets.
-            Directory.Delete(stage,true);
+            Directory.Delete(@"\\?\"+stage,true);
             foreach(var sub in new[]{"ui","Notices/aihub_community-0.2.3-py3-none-any","Notices"}){
                 var p=EntryPath(dir,sub);
                 if(Directory.Exists(p)&&Directory.GetFileSystemEntries(p).Length==0)Directory.Delete(p);
             }
         }
-        if(wipe && Directory.GetFileSystemEntries(dir).Length==0)Directory.Delete(dir);
+        if(wipe){
+            if(Directory.GetFileSystemEntries(dir).Length==0)Directory.Delete(dir);
+            // Multiple installations may share device activation. Never erase a
+            // file here. Only retire empty directories on a full uninstall.
+            try {
+                string local=Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+                if(!String.IsNullOrEmpty(local)){
+                    foreach(var name in new[]{"AIHub/Billing","AIHub"}){
+                        string path=EntryPath(local,name);
+                        if(Directory.Exists(path) && (File.GetAttributes(path)&FileAttributes.ReparsePoint)==0 &&
+                           Directory.GetFileSystemEntries(path).Length==0)Directory.Delete(path,false);
+                    }
+                }
+            }catch(IOException){}catch(UnauthorizedAccessException){}
+        }
     }
     static readonly string[] Payload=OWNED_PATHS;
 }

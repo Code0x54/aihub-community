@@ -2,15 +2,15 @@
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-[**下载 Windows 版 · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe)
+[**下载 Windows 版 · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe)
 
-**0.2.8** · 从开始菜单打开 AI Hub。要卸载，请选择设置 → 应用 → 已安装的应用 → AI Hub Community → 卸载。默认保留 MyHub 数据。
+**0.3.0** · 从开始菜单打开 AI Hub。要卸载，请选择设置 → 应用 → 已安装的应用 → AI Hub Community → 卸载。默认保留 MyHub 数据。
 
 从 Windows 版 0.2.7 起，应用会在独立窗口中打开。点击 × 即可退出。收到更新通知时，可以立即安装并重启，也可以稍后更新。
 
 **[打开云端快照 ↗](https://aihub.centurymin.com/billing/cloud)** · 电脑关机后也能用手机查看上次交接的内容。免费版支持 1 个项目，Pro 支持 10 个。
 
-在 Windows 应用的 AI 连接中选择记录、决策和下一步操作，确认后用 Google 登录，在应用中输入一次性代码并发送。在手机上用同一账号打开云端快照。
+在 Windows 应用的 网页和移动端中选择记录、决策和下一步操作，确认后用 Google 登录，在应用中输入一次性代码并发送。在手机上用同一账号打开云端快照。
 
 使用 0.2.3 或 0.2.4 时，请退出 AI Hub 并在原目录更新一次。从 0.2.5 起，Windows 版启动时每天检查一次 GitHub 上的签名更新。 请从应用中打开 Pro 并保留该标签页。确认付款后将自动打开 Pro。
 

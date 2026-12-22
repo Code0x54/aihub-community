@@ -98,6 +98,7 @@ static int PrepareWindow() {
         return p;
     }
     void Advance(int value) {
+        if(message==15)help.Text=L[15]+"   "+value+"%";
         progress.Value=value;progress.Refresh();Application.DoEvents();
     }
 #if ONLINE
@@ -168,7 +169,7 @@ static int PrepareWindow() {
     // After interruption each destination is either the old or the new file.
     bool Upgrade(string dir,ZipArchive zip) {
         var previous=OLD_FILES;
-        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026; var current27=VERSION_027;
+        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026; var current27=VERSION_027; var current28=VERSION_028;
         var changes=new List<ZipArchiveEntry>();
         foreach(var e in zip.Entries){
             string path=EntryPath(dir,e.FullName);
@@ -178,7 +179,7 @@ static int PrepareWindow() {
                 using(var f=File.OpenRead(path))current=Digest(f);
                 using(var f=e.Open())if(Digest(f)==current)continue;
                 if((!previous.TryGetValue(e.FullName,out old)||current!=old) &&
-                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old) && (!current27.TryGetValue(e.FullName,out old)||current!=old))
+                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old) && (!current27.TryGetValue(e.FullName,out old)||current!=old) && (!current28.TryGetValue(e.FullName,out old)||current!=old))
                     throw new InvalidDataException();
                 previous[e.FullName]=current;
             }
@@ -246,7 +247,7 @@ static int PrepareWindow() {
                        File.Exists(EntryPath(dir,"MyHub/runtime/Scripts/python.exe")) &&
                        File.Exists(EntryPath(dir,"Python/python.exe")) &&
                        !File.Exists(EntryPath(dir,"MyHub/update.pending")) && Upgrade(dir,zip)){
-                        Register(dir,desktop.Checked);ShowStatus(10);launch.Visible=true;Advance(100);return;
+                        Register(dir,desktop.Checked);ShowStatus(10);Advance(100);return;
                     }
                     string stage=existing?dir:dir+"."+Guid.NewGuid().ToString("N")+".part";
                     if(!existing)Directory.CreateDirectory(stage);
@@ -271,10 +272,10 @@ static int PrepareWindow() {
 #if ONLINE
                     PrepareRuntime(dir);
 #endif
-                    progress.Style=ProgressBarStyle.Marquee;
+                    Advance(90);progress.Style=ProgressBarStyle.Marquee;
                     RunManager(dir,mode);
                     Register(dir,desktop.Checked);
-                    ShowStatus(10);launch.Visible=true;
+                    ShowStatus(10);
                     Advance(100);
                 }
             }
@@ -285,46 +286,110 @@ static int PrepareWindow() {
             progress.Style=ProgressBarStyle.Blocks;
             running=false;
             foreach(Control c in new Control[]{install,remove,recover,launch,browse,desktop,folder,language})c.Enabled=true;
+            Page();
         }
     }
     void CloseAfterRemoval(){BeginInvoke((Action)Close);}
-    void ShowStatus(int key){message=key;result.Text=key<0?"":L[key];}
+    Label title=new Label(),brand=new Label();
+    Button more=new Button(),cancel=new Button();
+    FlowLayoutPanel options=new FlowLayoutPanel(), body=new FlowLayoutPanel(), actions=new FlowLayoutPanel();
+    bool expanded=false;
+    bool Found(){
+        try{return File.ReadAllText(EntryPath(Path.GetFullPath(folder.Text.Trim()),"Community.id"))==Stamp;}
+        catch{return false;}
+    }
+    void ShowStatus(int key){
+        message=key; result.Text=key<0?"":L[key];Page();
+    }
+    void Page(){
+        bool busy=message==15, complete=message==10, idle=!busy&&!complete, found=Found();
+        bool installed=found && File.Exists(Path.Combine(folder.Text.Trim(),"Start.exe"));
+        bool pending=found && File.Exists(Path.Combine(folder.Text.Trim(),"MyHub","update.pending"));
+        bool failed=message>=11 && message<=13;
+        SuspendLayout();body.SuspendLayout();actions.SuspendLayout();
+        title.Text=complete?"✓  "+L[26]:busy?L[25]:failed?L[31]:found?L[30]:L[24];
+        title.ForeColor=complete?Color.FromArgb(16,119,86):ForeColor;
+        help.Text=complete?L[32]:busy?L[15]:found?folder.Text:L[3];
+        help.Visible=!failed;
+        result.Visible=failed;
+        progress.Visible=busy;
+        more.Visible=idle;more.Text=(expanded?"−  ":"+  ")+L[27];
+        options.Visible=idle&&expanded;
+        policy.Visible=idle&&expanded;
+        caution.Visible=idle;
+        install.Visible=idle&&!pending&&(!installed||expanded||failed);
+        install.Text=found?L[5]:L[28];
+        remove.Visible=idle&&found&&expanded&&File.Exists(Path.Combine(folder.Text.Trim(),"MyHub","installation.json"));
+        recover.Visible=idle&&pending;
+        launch.Visible=complete||(installed&&idle&&!pending&&!failed&&!expanded);
+        cancel.Visible=!busy;cancel.Text=complete?L[29]:L[17];
+        language.Enabled=!busy;
+        AcceptButton=complete||installed&&!pending&&!expanded&&!failed?launch:pending?recover:install;
+        if(complete){
+            if(WindowState==FormWindowState.Normal)
+                Height=Math.Min(Screen.FromControl(this).WorkingArea.Height,Height-ClientSize.Height+314*head.Height/70);
+            launch.Focus();
+        }
+        actions.ResumeLayout();body.ResumeLayout();ResumeLayout();
+    }
     void Translate(){
-        policy.Text=L[2]; help.Text=L[4]+"\n"+L[3];caution.Text=L[19];
-        install.Text=L[5];desktop.Text=L[7];remove.Text=L[8];
+        policy.Text=L[2];caution.Text=L[19];desktop.Text=L[7];remove.Text=L[8];
         recover.Text=L[14];launch.Text=L[10];browse.Text=L[18];folder.AccessibleName=L[4];
         ShowStatus(message);
     }
+    Panel head;
     Community(){
-        Text=Product+" · 0.2.8"; Font=new Font("Segoe UI",10);
-        AutoScaleMode=AutoScaleMode.Dpi; StartPosition=FormStartPosition.CenterScreen;
-        ClientSize=new Size(680,620); BackColor=Color.White; ForeColor=Color.FromArgb(26,38,70);
-        var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,Padding=new Padding(22),WrapContents=false,FlowDirection=FlowDirection.TopDown};
-        Controls.Add(panel);
-        var heading=new Label{Text=Product,Font=new Font("Segoe UI",18,FontStyle.Bold),AutoSize=true};
-        panel.Controls.Add(heading);
-        language.DropDownStyle=ComboBoxStyle.DropDownList;language.Width=230;language.AccessibleName="Language";
+        Text=Product+" · "+Release;Font=new Font("Segoe UI",10);
+        AutoScaleDimensions=new SizeF(96,96);AutoScaleMode=AutoScaleMode.Dpi;
+        StartPosition=FormStartPosition.CenterScreen;
+        ClientSize=new Size(680,386);MinimumSize=new Size(480,320);BackColor=Color.White;ForeColor=Color.FromArgb(24,35,59);
+        var blue=Color.FromArgb(67,64,193);
+        head=new Panel{Dock=DockStyle.Top,Width=680,Height=70,BackColor=Color.FromArgb(242,244,253)};
+        brand.Text="◆  AI Hub   ·   Community";brand.Font=new Font("Segoe UI",13,FontStyle.Bold);brand.ForeColor=blue;brand.AutoSize=true;brand.Location=new Point(30,21);
+        language.DropDownStyle=ComboBoxStyle.DropDownList;language.SetBounds(484,21,160,30);language.AccessibleName="Language";
+        head.Controls.AddRange(new Control[]{brand,language});language.Anchor=AnchorStyles.Right|AnchorStyles.Top;
         foreach(var row in catalog)language.Items.Add(row[0]);
-        panel.Controls.Add(language);
-        foreach(var label in new[]{policy,help,caution,result}){
-            label.AutoSize=true;label.MaximumSize=new Size(596,0);label.Margin=new Padding(4,9,4,6);
+        body.Dock=DockStyle.Fill;body.AutoScroll=true;body.Padding=new Padding(29,18,12,12);body.WrapContents=false;body.FlowDirection=FlowDirection.TopDown;
+        foreach(var label in new[]{title,help,caution,result,policy}){
+            label.UseMnemonic=false;label.AutoSize=true;label.MaximumSize=new Size(599,0);label.Margin=new Padding(3,5,3,8);
+            label.ForeColor=Color.FromArgb(67,79,105);
         }
-        panel.Controls.Add(policy);panel.Controls.Add(help);
-        folder.Width=466;folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Product);
-        folder.TextChanged+=(s,e)=>{launch.Visible=false;ShowStatus(-1);};
-        foreach(var c in new Control[]{browse,desktop,install,remove,recover,launch}){
-            c.AutoSize=true;c.Padding=new Padding(6,4,6,4);
+        title.Font=new Font("Segoe UI",18,FontStyle.Bold);
+        caution.Font=policy.Font=new Font("Segoe UI",9);result.ForeColor=Color.Maroon;
+        options.AutoSize=true;options.FlowDirection=FlowDirection.TopDown;options.WrapContents=false;
+        var path=new FlowLayoutPanel{AutoSize=true,WrapContents=false};
+        folder.Width=440;folder.Text=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),Product);
+        folder.Margin=new Padding(3,9,5,3);
+        path.Controls.AddRange(new Control[]{folder,browse});
+        desktop.AutoSize=true;options.Controls.AddRange(new Control[]{path,desktop,policy});
+        progress.Width=582;progress.Height=9;progress.Margin=new Padding(3,20,3,8);
+        actions.FlowDirection=FlowDirection.RightToLeft;actions.Dock=DockStyle.Bottom;
+        actions.Padding=new Padding(10,12,23,9);actions.Height=78;actions.AutoScroll=true;actions.BackColor=Color.FromArgb(247,248,252);
+        foreach(var btn in new[]{install,recover,remove,browse,launch,more,cancel}){
+            btn.AutoSize=true;btn.FlatStyle=FlatStyle.Flat;btn.Padding=new Padding(11,5,11,5);btn.BackColor=Color.White;btn.Cursor=Cursors.Hand;
+            btn.FlatAppearance.BorderColor=Color.FromArgb(211,217,232);btn.Margin=new Padding(5,4,5,4);
         }
-        foreach(var btn in new[]{launch,install}){
-            btn.BackColor=Color.FromArgb(74,58,191);btn.ForeColor=Color.White;btn.FlatStyle=FlatStyle.Flat;
+        foreach(var btn in new[]{install,recover,launch}){
+            btn.BackColor=blue;btn.ForeColor=Color.White;btn.FlatAppearance.BorderSize=0;
         }
-        foreach(var row in new[]{new Control[]{folder,browse},new Control[]{desktop},new Control[]{install,remove},new Control[]{recover}}){
-            var group=new FlowLayoutPanel{AutoSize=true,MaximumSize=new Size(608,0)};
-            group.Controls.AddRange(row);panel.Controls.Add(group);
-            if(row[0]==desktop)panel.Controls.Add(caution);
-        }
-        progress.Width=580;progress.Height=12;panel.Controls.Add(progress);panel.Controls.Add(result);
-        panel.Controls.Add(launch);launch.Visible=false;
+        more.FlatAppearance.BorderSize=0;more.ForeColor=blue;more.Padding=new Padding(0,3,3,3);
+        remove.ForeColor=Color.Maroon;
+        actions.Controls.AddRange(new Control[]{launch,recover,install,cancel});
+        body.Controls.AddRange(new Control[]{title,help,result,progress,more,options,caution,remove});
+        Controls.Add(body);Controls.Add(actions);Controls.Add(head);
+        more.Click+=(s,e)=>{
+            expanded=!expanded;
+            if(WindowState==FormWindowState.Normal){
+                var area=Screen.FromControl(this).WorkingArea;
+                int goal=(expanded?580:386)*head.Height/70;
+                Height=Math.Min(area.Height,Height-ClientSize.Height+goal);
+                Top=Math.Max(area.Top,Math.Min(Top,area.Bottom-Height));
+            }
+            Page();
+            if(expanded){folder.Focus();body.ScrollControlIntoView(desktop);}
+        };
+        cancel.Click+=(s,e)=>Close();CancelButton=cancel;
+        folder.TextChanged+=(s,e)=>{if(language.SelectedIndex>=0)ShowStatus(-1);};
         language.SelectedIndexChanged+=(s,e)=>Translate();
         string code=CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
         language.SelectedIndex=Math.Max(0,Array.FindIndex(tags,x=>x.Split('-')[0]==code));
@@ -333,9 +398,8 @@ static int PrepareWindow() {
                 File.Exists(Path.Combine(dialog.SelectedPath,"Community.id"))?dialog.SelectedPath:Path.Combine(dialog.SelectedPath,Product);
         }};
         install.Click+=(s,e)=>Execute("install");remove.Click+=(s,e)=>Execute("remove");
-        recover.Click+=(s,e)=>Execute("recover");launch.Click+=(s,e)=>{try{Open(folder.Text);Close();}catch{ShowStatus(11);}};
+        recover.Click+=(s,e)=>Execute("recover");launch.Click+=(s,e)=>{try{Open(folder.Text.Trim());Close();}catch{ShowStatus(11);}};
         FormClosing+=(s,e)=>{if(running)e.Cancel=true;};
-        var area=Screen.FromControl(this).WorkingArea;
-        Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
+        Shown+=(s,e)=>{var area=Screen.FromControl(this).WorkingArea;Size=new Size(Math.Min(Width,area.Width),Math.Min(Height,area.Height));CenterToScreen();};
     }
 }

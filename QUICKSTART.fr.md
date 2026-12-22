@@ -2,15 +2,15 @@
 
 La première version vise Windows 11 x64. Windows 10, Windows sur ARM, macOS, Linux et les autres systèmes n’ont pas été validés. Compatibilité non garantie. L’assistance technique est prévue uniquement pour Windows 11 x64.
 
-[**Télécharger pour Windows · 0.2.8**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe)
+[**Télécharger pour Windows · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe)
 
-**0.2.8** · Ouvrez AI Hub depuis le menu Démarrer. Pour le supprimer, ouvrez Paramètres → Applications → Applications installées → AI Hub Community → Désinstaller. Les données MyHub sont conservées par défaut.
+**0.3.0** · Ouvrez AI Hub depuis le menu Démarrer. Pour le supprimer, ouvrez Paramètres → Applications → Applications installées → AI Hub Community → Désinstaller. Les données MyHub sont conservées par défaut.
 
 Depuis la version 0.2.7 pour Windows, AI Hub s’ouvre dans sa propre fenêtre. Cliquez sur × pour quitter. Lorsqu’une mise à jour est prête, vous pouvez l’installer et redémarrer immédiatement ou reporter l’installation.
 
 **[Ouvrir les copies en ligne ↗](https://aihub.centurymin.com/billing/cloud)** · Consultez le dernier résumé sur votre téléphone, même si le PC est éteint. Community inclut un projet et Pro en inclut dix.
 
-Dans les connexions IA de l’application Windows, choisissez les notes, les décisions et la prochaine étape. Vérifiez le contenu, connectez-vous avec Google et saisissez le code à usage unique dans l’application pour envoyer la copie. Utilisez le même compte sur votre téléphone.
+Dans Web et mobile de l’application Windows, choisissez les notes, les décisions et la prochaine étape. Vérifiez le contenu, connectez-vous avec Google et saisissez le code à usage unique dans l’application pour envoyer la copie. Utilisez le même compte sur votre téléphone.
 
 Pour les versions 0.2.3 et 0.2.4, fermez AI Hub et installez la mise à jour dans le même dossier. À partir de la version 0.2.5, l’application Windows vérifie les mises à jour signées sur GitHub une fois par jour au démarrage. Ouvrez Pro dans l’application et gardez l’onglet ouvert. Pro se lance automatiquement dès confirmation du paiement.
 

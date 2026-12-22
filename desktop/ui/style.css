@@ -847,3 +847,37 @@ body:has(>#language)>#shell{display:flex;flex-direction:column;flex:1;min-width:
 #language .supportInfo p:not(.releaseVersion){font-size:13px;color:#56627c}
 #language .releaseBar button:focus-visible,#language .updates button:focus-visible{outline:3px solid #2168aa;outline-offset:3px}
 @media(max-width:560px){#language .releaseBar{padding:14px;gap:10px}#language .releaseBar button{flex:1 1 auto}#language .releaseBar>div{flex-basis:100%}}
+
+/* Setup and connections use the same actions as the workspace. */
+.tour{display:flex;justify-content:center;align-items:flex-start;padding:clamp(18px,6vh,74px) 4%;max-width:none;min-height:calc(100dvh - 54px);background:radial-gradient(ellipse at top,#e7eaff,transparent 68%),#f6f8fd}
+.tourbox{width:min(100%,880px);background:white;border:1px solid #dce2ed;border-radius:22px;box-shadow:0 22px 55px #26356110;overflow:hidden}
+.tourbox>.spread{padding:22px 5%}
+.tourbox .brand{color:#18284a;display:flex;align-items:center;gap:10px}
+.tourbox .logo{display:inline-grid;place-items:center;color:white;background:#5147cd}
+.tourcontent{padding:clamp(22px,4vw,48px) 6%;gap:20px}
+.tourcontent h1{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.04em;line-height:1.28;word-break:keep-all;overflow-wrap:anywhere}
+.tourcontent p,.client p{margin:0;line-height:1.65;color:#475977}
+.choices{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.choices button{padding:14px 18px}
+.steps{margin:0;list-style:none;padding:16px 6%;background:#f6f7fc;border-block:1px solid #e5e9f4;display:flex;justify-content:space-between;gap:10px}
+.steps li{display:flex;align-items:center;gap:9px;font-size:14px;color:#57637a;font-weight:600;min-width:0}
+.steps li span{display:grid;place-items:center;background:white;border:1px solid #c7cfdf;border-radius:50%;width:28px;height:28px;flex:none}
+.steps .on{color:#4333af}.steps .on span{background:#5147cd;border-color:#5147cd;color:white}
+.tour textarea{resize:vertical;margin-top:8px}
+.client{min-width:0;align-content:start;box-shadow:0 4px 14px #18284a08}
+.client details>div{margin-top:12px;overflow-wrap:anywhere}
+.client .received{color:#16684d;display:flex;gap:6px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats button{justify-content:flex-start;gap:12px;padding:18px 20px;color:#424f6c;border-color:#dce2ed;border-radius:14px}
+.stats button svg{color:#5147cd}.stats button strong{margin-left:auto;font-size:23px;color:#18284a}
+.layout section{border-radius:16px}
+.layout .heading h1{letter-spacing:-.035em}
+#language{background:white;border-bottom:1px solid #e2e6f2}
+.layout{min-height:calc(100dvh - 54px)}
+@media(max-width:720px){.steps li,.stats button{flex-direction:column;text-align:center;font-size:12px}.stats button{padding:12px 6px;gap:6px}.stats button strong{margin:0}.tourcontent{padding:24px 5%}.choices{display:grid}.tourbox{border-radius:14px}.tourbox>.spread{padding-block:14px}.steps{align-items:start}.steps li{flex:1}.tour{padding-inline:2%}}
+
+#shell>.tour{width:100%;align-self:stretch;flex:1}
+.tour .tourbox{flex:0 1 880px;min-width:0}
+.tourcontent h1{word-break:normal}
+:lang(ko) .tourcontent h1{word-break:keep-all}
+.tourcontent>.actions{justify-content:flex-end}

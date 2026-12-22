@@ -59,3 +59,6 @@ if ($LASTEXITCODE -ne 0) { throw 'Check the project and backup before switching.
 ```
 
 6. Run Start.exe. Open **Backup and recovery** (also available on the error screen), then select the exact new **recovered-** folder under **Active store**. Choose your project and compare the handoff again. Reopen the app to confirm the selection. In **AI connections**, configure or verify this copy’s dedicated profiles and reopen your AI clients with those profiles. Keep the old store and its profiles until all checks pass. If the workspace still cannot open, keep both copies and request help.
+## Removing a Windows installation with long paths
+
+If 0.2.8 reports DirectoryNotFoundException or 80070003, open the 0.3.0 installer, expand Installation options, select the installed folder, and choose Remove. Check the displayed location. Keep MyHub unless you want to permanently erase the local records, connections and backups in that installation. Close any connected CLI session before retrying a locked file. Removing the app does not cancel a subscription.

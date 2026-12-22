@@ -81,3 +81,7 @@ Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**.
 | A search misses a phrase | Try the beginning of a word with at least two characters. Languages without spaces may need a longer prefix from the start of the phrase. |
 | Characters look garbled | Use a UTF-8 terminal and run the module with `.\.venv\Scripts\python.exe -I -X utf8 -m aihub.cli` followed by the same arguments. |
 
+
+## Windows 0.3.0
+
+Installation options contains the folder picker. Choose an existing folder to repair an earlier installation. If removal fails on 0.2.8 with 80070003, update first or select that folder in the 0.3.0 installer and use Remove. Confirm the displayed path before choosing whether to erase MyHub. Close external clients using that installation before removal.

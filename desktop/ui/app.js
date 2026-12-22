@@ -8,6 +8,7 @@ const token = location.hash.slice(1) || sessionStorage.getItem("access");
 history.replaceState(null, "", "/");
 if (token) sessionStorage.setItem("access", token);
 const paths = {
+  web:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0 M3 12h18 M12 3q-8 9 0 18q8-9 0-18",
   hub: "M5 7l7-4 7 4v10l-7 4-7-4z M5 7l7 5 7-5M12 12v9",
   home: "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
   review: "M8 4H5v17h14V4h-3 M9 2h6v5H9z M8 14l3 3 5-6",
@@ -73,6 +74,7 @@ const pages = () => ({
   review: T("k3"),
   records: T("k4"),
   connect: T("k5"),
+  web: T("u11"),
   projects: T("k6"),
   backup: T("k7"),
 });
@@ -483,67 +485,51 @@ function reviewPage() {
   );
 }
 
-function connections() {
-  const desc = {
-    READY: T("k79"),
-    MISSING: T("k80"),
-    EDITED: T("k81"),
-    NOT_CONFIGURED: T("k82"),
-    PROJECT_NOT_FOUND: T("k83"),
-    UNREACHABLE: T("k84"),
+const remoteURL="https://mcp.centurymin.com/mcp";
+const question=()=>T("ask",project);
+function connections(){
+  const desc={READY:T("u14"), MISSING:T("k80"), EDITED:T("k81"),
+    NOT_CONFIGURED:T("k82"), PROJECT_NOT_FOUND:T("k83"), UNREACHABLE:T("k84")};
+  const card=([n,v])=>{
+    const codex=n.includes("codex"),ready=v==="READY";
+    const missing=links.detected?.[n]===false;
+    const open=links.manual||missing?"":b("launch",codex?T("k91"):T("k92"),"arrow","primary",n);
+    return '<section class="stack client"><div class="spread"><h2>'+(codex?"Codex":"Claude Code")+'</h2>'+
+      label(desc[v],ready?"":"amber")+'</div>'+
+      (missing?"<small>"+esc(T("k8"))+"</small>":"")+(ready?open+(links.reads?.[n]?'<strong class="received">'+ico("check")+esc(T("u15"))+" · "+dt(links.reads[n])+'</strong>':"")+
+        '<details><summary>'+T("u19")+'</summary><div class="stack tight">'+
+        (!links.manual&&!missing?b("isolated",T("u16"),"lock","",n):"")+b("copy",T("k93"),"connect","",n)+
+        txt(links.commands[n])+b("reset",T("k89"),"","danger",n)+'</div></details>'
+       :v==="EDITED"?'<p class="warning">'+esc(msgs().EDITED)+'</p><small>'+esc(links.folder)+" / "+esc(n)+'</small>'
+       :v==="UNREACHABLE"||v==="PROJECT_NOT_FOUND"?'<p>'+esc(desc[v])+'</p>':
+       b("connectNow",T("u13"),"connect","primary",n))+'</section>';
   };
-  let values = Object.values(links.status),
-    edited = values.includes("EDITED"),
-    ready = values.every((x) => x === "READY");
-  return (
-    '<section class="stack"><h2>' +
-    esc(T("private",name())) + '</h2><p>' + T("k85") + '</p><div class="actions">' +
-    (!ready && !edited
-      ? b(
-          "connectNow",
-          values.includes("MISSING") ? T("k86") : T("k87"),
-          "connect",
-          "primary",
-        )
-      : "") +
-    b("connect", T("k88"), "refresh") +
-    (ready ? b("reset", T("k89"), "", "danger") : "") +
-    "</div>" +
-    (edited ? '<div class="warning">' + msgs().EDITED + "</div>" : "") +
-    "<small>" +
-    esc(links.folder) +
-    '</small></section><div class="grid">' +
-    Object.entries(links.status)
-      .map(
-        ([n, v]) =>
-          '<section class="stack"><div class="spread"><h2>' +
-          (n.includes("codex") ? "Codex" : "Claude Code") +
-          "</h2>" +
-          label(desc[v], v === "READY" ? "green" : "amber") +
-          "</div>" +
-          (v === "READY"
-            ? "<p>" + T("k90") + "</p>" +
-              (links.manual?"":b(
-                "launch",
-                n.includes("codex") ? T("k91") : T("k92"),
-                "arrow",
-                "primary",
-                n,
-              )) +
-              b("copy", T("k93"), "connect", "", n) +
-              "<details><summary>" + T("k94") + "</summary>" +
-              txt(links.commands[n]) +
-              "</details>"
-            : "<p>" + esc(n) + " · " + desc[v] + "</p>") +
-          "</section>",
-      )
-      .join("") +
-    '</div><section class="stack tight"><h3>' + T("k95") + '</h3>' +
-    txt(
-      T("ask",project),
-    ) +
-    "<small>" + T("k96") + "</small></section>"
-  );
+  return '<div class="stack"><div class="spread"><strong>'+esc(name())+'</strong>'+b("connect",T("k88"),"refresh","quiet")+'</div>'+
+    '<p>'+esc(T("u9"))+'</p><div class="grid">'+Object.entries(links.status).map(card).join("")+'</div>'+
+    '<section class="stack tight"><div class="spread"><h3>'+T("k95")+'</h3>'+b("question",T("u17"),"records")+'</div>'+
+    txt(question())+'<small>'+T("k96")+'</small></section></div>';
+}
+async function setGuide(step){
+  await api("guide",{step});
+  status.guide={step,project,store};
+}
+function welcome(step){
+  screen="setup";
+  const index=["start","note","clients"].indexOf(step);
+  const options=b("new",T("k135"),"add","primary")+b("sample",T("k136"),"projects")+b("backup",T("k137"),"backup","quiet");
+  const intro=step==="start", clients=step==="clients", empty=step==="done";
+  const steps=[T("k114"),T("u4"),T("k5")].map((t,i)=>
+    '<li class="'+(i<=index?"on":"")+'" '+(i===index?'aria-current="step"':'')+'><span>'+(i<index?ico("check"):i+1)+'</span>'+esc(t)+'</li>').join("");
+  const inside=(intro||empty)?'<p>'+esc(T("u2"))+'</p><div class="choices">'+options+'</div>':
+    clients?connections():'<label>'+esc(name())+'<textarea id="first" maxlength="8192" rows="5" placeholder="'+esc(T("u5"))+'"></textarea></label>';
+  shell.innerHTML='<main class="tour" id="main" tabindex="-1"><div class="tourbox">'+
+    '<div class="spread">'+brand+(empty?b("guide",T("u0"),"arrow"):clients?b("web",T("u11"),"web","quiet"):b("finish",T("u3"),"","quiet"))+'</div>'+
+    (empty?"":'<ol class="steps">'+steps+'</ol>')+
+    '<div class="tourcontent stack"><h1>'+esc(T(empty?"u20":intro?"u1":clients?"u8":"u4"))+'</h1>'+inside+
+    (step==="note"?'<div class="actions">'+b("firstNote",T("u6"),"check","primary")+b("later",T("u7"),"arrow","quiet")+'</div>':"")+
+    (clients?'<div class="actions">'+b("finish",T("u10"),"arrow","primary")+'</div>':"")+
+    '</div></div></main>';
+  $(".tour").focus();
 }
 function content() {
   if (page === "projects")
@@ -605,7 +591,8 @@ function content() {
         : "<p>" + T("k106") + "</p>") +
       "</section>"
     );
-  if (page === "connect") return cloudCard()+connections();
+  if (page === "connect") return connections();
+  if (page === "web") return '<section class="stack"><p>'+esc(T("u12"))+'</p><div class="spread"><code>'+remoteURL+'</code>'+b("url","MCP URL","connect")+'</div></section>'+cloudCard();
   if (page === "review") return reviewPage();
   if (page === "records")
     return (
@@ -614,7 +601,8 @@ function content() {
       b("add", T("k108"), "add", "primary") +
       '</div><label>' + T("k109") + '<input id="query" type="search" placeholder="' + T("k110") + '"></label><div id="results" class="stack"></div>'
     );
-  return overview();
+  return '<div class="stats">'+[["records",view.records.length],["review",pending().length],["projects",projects.length]]
+    .map(([k,count])=>'<button data-a="'+k+'">'+ico(k)+esc(pages()[k])+'<strong>'+count+'</strong></button>').join("")+'</div>'+overview();
 }
 function results() {
   const q = $("#query").value.normalize("NFC").toLowerCase(),
@@ -682,6 +670,7 @@ function render() {
     "</strong><small>" +
     esc(project) +
     '</small></div><div class="row">' +
+    b("guide",T("u0"),"hub","quiet") +
     b("refresh", T("k117"), "refresh", "quiet") +
     b("exit", T("k118"), "", "mobile") +
     '<span class="initial desk" aria-label="' + T("k119") + '">' + T("k120") + '</span></div></header><main id="main" tabindex="-1"><div class="heading spread"><div><h1>' +
@@ -751,14 +740,7 @@ async function load(next = page) {
   }
   if (!repainting) projects = (await api("projects")).projects;
   if (!projects.length) {
-    setup(
-      T("k132"),
-      T("k133"),
-      "<p>" + T("k134") + "</p>" +
-        b("new", T("k135"), "add", "primary") +
-        b("sample", T("k136"), "projects") +
-        b("backup", T("k137"), "backup", "quiet"),
-    );
+    welcome(status.guide?.step==="done"?"done":"start");
     return;
   }
   if (!projects.some((p) => p.id === project)) {
@@ -775,6 +757,11 @@ async function load(next = page) {
     return;
   }
   view = await api("view");
+  const guide=status.guide;
+  if(guide?.store===store && guide.project===project && ["note","clients"].includes(guide.step) && ["home","connect"].includes(page)){
+    if(guide.step==="clients"&&!repainting) links=await api("diagnose");
+    return welcome(guide.step);
+  }
   if (page === "connect") links = await api("diagnose");
   render();
 }
@@ -859,6 +846,7 @@ async function create(id, title, sample) {
     });
   }
   done(T("k151"));
+  if (!sample && $(".steps")) await setGuide("note");
   await load(sample ? "review" : "home");
 }
 function proposal(q, patch) {
@@ -930,6 +918,24 @@ function proposal(q, patch) {
 
 async function action(a, id) {
   dialogArgs=[a,id];
+  if(a==="guide"){
+    if(!projects.length){status.guide={};return welcome("start");}
+    await setGuide("note");return load("home");
+  }
+  if(a==="finish"||a==="web"){
+    await setGuide("done");return load(a==="web"?"web":"home");
+  }
+  if(a==="firstNote"||a==="later"){
+    if(a==="firstNote"){
+      const input=$("#first"),body=input.value.trim();
+      if(!body){input.focus();return tell(T("u5"))}
+      await api("add",{kind:"reference",source:T("k181"),body,key:crypto.randomUUID()});
+    }
+    await setGuide("clients");return load("connect");
+  }
+  if(a==="url"||a==="question"){
+    await navigator.clipboard.writeText(a==="url"?remoteURL:question());return tell(T("u18"));
+  }
   if (a === "cancel") {
     modal.close();
     return;
@@ -1055,8 +1061,8 @@ async function action(a, id) {
     return;
   }
   if (a === "connectNow") {
-    links = await api("connect");
-    render();
+    links = await api("connect",{client:id});
+    screen==="setup"?welcome("clients"):render();
     tell(T("k191"));
     return;
   }
@@ -1066,21 +1072,21 @@ async function action(a, id) {
       "<p>" + T("k192") + "</p>",
       T("k193"),
       async () => {
-        links = await api("reset");
+        links = await api("reset",{client:id});
         done(T("k194"));
-        render();
+        screen==="setup"?welcome("clients"):render();
       },
     );
     return;
   }
-  if (a === "launch") {
+  if (a === "launch" || a === "isolated") {
     form(
       T("k195"),
       "<p>" +
-        esc(T("launch",name())) + "</p>",
+        esc(T("launch",name()))+" "+esc(a==="isolated"?T("u16"):T("u9")) + "</p>",
       T("k196"),
       async () => {
-        await api("launch", { client: id });
+        await api("launch", { client: id, isolated:a==="isolated" });
         done(T("k197"));
       },
     );
@@ -1168,6 +1174,7 @@ modal.addEventListener("submit", (e) => {
 let screen, lastError, repainting=false, dialogArgs;
 async function repaint(){
   const expanded=[...document.querySelectorAll("details")].map(d=>d.open);
+  const first=$("#first")?.value;
   const query=$("#query")?.value;
   const draft=[...modal.querySelectorAll("[name]")].map(f=>[f.value,f.checked]);
   const error=lastError;
@@ -1177,6 +1184,7 @@ async function repaint(){
     if(screen==="main")render();
     else if(screen==="error")warn(error);
     else if(screen==="setup")await load();
+    if(first!=null && $("#first"))$("#first").value=first;
     if(query!=null && $("#query")){$("#query").value=query;results()}
     if(modal.open){
       await action(...dialogArgs);
@@ -1197,7 +1205,7 @@ function cloudCard(){
   const t=cloudText;
   const options=(title,rows,key)=>!rows.length?"":'<div><h3>'+esc(title)+'</h3>'+rows.map(s=>
     '<label class="check"><input type="checkbox" name="'+key+'"><span>'+esc(s)+'</span></label>').join("")+'</div>';
-  return '<details id="remote"><summary><span>'+esc(t("title"))+'</span><small>Free · 1 &nbsp; / &nbsp; Pro · 10</small></summary>'+
+  return '<details open id="remote"><summary><span>'+esc(t("title"))+'</span><small>Free · 1 &nbsp; / &nbsp; Pro · 10</small></summary>'+
     '<p>'+esc(t("intro"))+'</p><a target="_blank" rel="noreferrer noopener" href="'+cloudHome+'">'+esc(t("open"))+' ↗</a>'+
     '<h3>'+esc(project)+' · '+esc(t("version"))+' '+esc(view.revision)+'</h3>'+
     '<fieldset>'+options(T("k44"),view.records.map(r=>r.body),"notes")+options(t("decisions"),active().map(d=>d.statement),"decisions")+

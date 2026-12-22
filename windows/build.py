@@ -82,6 +82,8 @@ last=json.loads((here/"previous026.json").read_bytes())
 code=code.replace('VERSION_026','new Dictionary<string,string> {'+','.join('{'+json.dumps(n)+','+json.dumps(v.upper())+'}' for n,v in last.items())+'}')
 prior=json.loads((here/'previous027.json').read_bytes())
 code=code.replace('VERSION_027','new Dictionary<string,string> {'+','.join('{'+json.dumps(n)+','+json.dumps(v.upper())+'}' for n,v in prior.items())+'}')
+prior=json.loads((here/'previous028.json').read_bytes())
+code=code.replace('VERSION_028','new Dictionary<string,string> {'+','.join('{'+json.dumps(n)+','+json.dumps(v.upper())+'}' for n,v in prior.items())+'}')
 def compile_app(path,source,*args):
  cs=out/(path.stem+'.cs')
  cs.write_text(source,'utf-8-sig')

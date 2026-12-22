@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.0 · Guided setup and Windows removal
+
+- Installation, progress, completion and maintenance have separate controls. Skip the first-run guide or resume it from your workspace.
+- Set up Codex and Claude Code independently. Normal launches can reuse an existing CLI sign-in. Check the last successful handoff separately from the local server status. Use Web & mobile for optional snapshots.
+- Fix full removal failing with 80070003 on long nested paths. Update before uninstalling or choose the existing folder in Installation options. MyHub is kept by default. Erasing personal data requires a second confirmation. Subscription cancellation is separate.
+
 ## 0.2.8 · Windows app management
 
 - Register new and updated installations in Installed apps and Start, with a separate entry per installation path.

@@ -21,19 +21,21 @@ Claude Code proposes a deployment. **What should Codex do if you say no?** Try b
 
 ## Continue on your phone
 
-**Optional in 0.2.6.** Open AI connections on Windows. Pick the notes, decisions and next step you want to share. Review the selection, sign in with Google and enter the one-time code in the Windows app. [Open the snapshot on your phone](https://aihub.centurymin.com/billing/cloud) using the same account, even after turning off the PC. Community covers one project, Pro up to ten. Send again to update it.
+**Optional.** Open **Web & mobile** on Windows. Pick the notes, decisions and next step you want to share. Review the selection, sign in with Google and enter the one-time code in the Windows app. [Open the snapshot on your phone](https://aihub.centurymin.com/billing/cloud) using the same account, even after turning off the PC. Community covers one project, Pro up to ten. Send again to update it.
 
 For a client that supports custom remote MCP and OAuth, enter https://mcp.centurymin.com/mcp and approve one published project. The current OAuth callback is restricted to ChatGPT. Installing on Windows does not connect a chat automatically. Try “Call handoff and tell me when the snapshot was sent.” The remote tools are read-only. [Data and access limits](PRIVACY.md#optional-cloud-snapshots).
 
 ## Install on Windows
 
-**Windows 0.2.8.** Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
+![Create a project, open an example or restore a backup](docs/images/setup-en.png)
+
+**Windows 0.3.0.** Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
 
 Starting with the 0.2.7 Windows build, AI Hub opens in its own window using Microsoft Edge WebView2. Opening the shortcut twice brings the existing Community workspace forward. Close the window with × to exit. Sign-in, billing and cloud links can still open the default browser. If the runtime is unavailable, you can choose to continue in the browser.
 
 The Windows 11 x64 preview has an **unsigned installer**. Check the installer against the `SHA256SUMS` file on the [same release](https://github.com/Code0x54/aihub-community/releases/latest) before opening it. Windows 10, Windows on ARM, macOS, and Linux are unverified.
 
-1. **Install.** Run [AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe), choose a private folder, and select **Install or repair**. Allow 1 GB of space. Setup downloads Python and dependencies from NuGet and PyPI and verifies their hashes.
+1. **Install.** Run [AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe), select **Install** or use **Installation options** to change the folder. Allow 1 GB of space. Setup downloads Python and dependencies from NuGet and PyPI and verifies their hashes.
 2. **Review a proposal.** Select **Open AI Hub** and **Open sample project**. Read the proposal to hold a release, enter a reason, and approve it.
 3. **Check the handoff.** Return home to see the decision and the recovery test that still needs to run.
 
@@ -61,7 +63,7 @@ From 0.2.5, the Windows shortcut and `Start.exe` check GitHub for signed desktop
 
 ## Connect an assistant
 
-In **AI connections**, choose **Configure both apps** and then **Check again**. Open Claude Code or Codex with the same project profile. Your existing client defaults stay in place. Install the clients separately. They may send data to their providers and incur charges.
+In **AI connections**, select **Set up** for the app you use, then open it. Existing CLI sign-in and settings can be reused. **Server ready** only confirms that the local MCP server responded. Copy the suggested question into the client and check again for a handoff timestamp. Install the clients separately. They may send data to their providers and incur charges.
 
 Start a new session with a request like this, replacing `atlas` with your project ID.
 
@@ -115,4 +117,4 @@ Set `AIHUB_LANG` to `en`, `ko`, `ja`, `zh-CN`, `es`, `pt-BR`, `fr`, or `de` for 
 
 ## Windows runtime
 
-The Windows 0.2.8 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.
+The Windows 0.3.0 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.

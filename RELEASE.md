@@ -1,6 +1,10 @@
-# AI Hub Community 0.2.8 · Windows 11 x64
+# AI Hub Community 0.3.0 · Windows 11 x64
 
-[Download AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/download/v0.2.8/AIHub-Community.exe) · [Checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.2.8)
+[Download AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe) · [Checksums](https://github.com/Code0x54/aihub-community/releases/tag/v0.3.0)
+
+- Installation, progress, completion and maintenance have separate controls. Skip the first-run guide or resume it from your workspace.
+- Set up Codex and Claude Code independently. Normal launches can reuse an existing CLI sign-in. Check the last successful handoff separately from the local server status. Use Web & mobile for optional snapshots.
+- Fix full removal failing with 80070003 on long nested paths. Update before uninstalling or choose the existing folder in Installation options. MyHub is kept by default. Erasing personal data requires a second confirmation. Subscription cancellation is separate.
 
 **Upgrading from 0.2.3 or 0.2.4?** Back up MyHub, exit AI Hub, run this installer once and choose the existing folder containing Community.id and MyHub. Select **Install or repair**. Keep the same folder for your records, local MCP profiles and optional Pro module. First-time installation needs an internet connection for Python and dependencies.
 

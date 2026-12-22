@@ -23,7 +23,16 @@
     "Also delete this installation’s MyHub data and settings",
     "Permanently delete all local records, profiles and backups in MyHub? You cannot undo this.",
     "Removed the app and its MyHub data.",
-    "Close connected sessions, check folder permissions and retry."
+    "Close connected sessions, check folder permissions and retry.",
+    "Set up AI Hub",
+    "Installing AI Hub…",
+    "AI Hub is ready",
+    "Installation options",
+    "Install",
+    "Close",
+    "Manage AI Hub",
+    "Couldn’t finish setup",
+    "You can open AI Hub now or find it in the Start menu later."
   ],
   "ko": [
     "한국어",
@@ -49,7 +58,16 @@
     "이 설치본의 MyHub 데이터와 설정도 삭제",
     "MyHub 안의 모든 기록, 프로필과 백업을 영구 삭제할까요? 되돌릴 수 없습니다.",
     "앱과 해당 MyHub 데이터를 삭제했습니다.",
-    "연결된 세션을 닫고 폴더 권한을 확인한 후 다시 시도하세요."
+    "연결된 세션을 닫고 폴더 권한을 확인한 후 다시 시도하세요.",
+    "AI Hub 설치",
+    "AI Hub를 설치하고 있습니다",
+    "설치가 완료되었습니다",
+    "설치 옵션",
+    "설치",
+    "닫기",
+    "AI Hub 관리",
+    "설치를 완료하지 못했습니다",
+    "지금 AI Hub를 열거나 나중에 시작 메뉴에서 실행할 수 있습니다."
   ],
   "ja": [
     "日本語",
@@ -75,7 +93,16 @@
     "このインストールの MyHub データと設定も削除する",
     "MyHub 内の記録、プロファイル、バックアップを完全に削除しますか？ この操作は取り消せません。",
     "アプリと MyHub データを削除しました。",
-    "接続中のセッションを閉じ、フォルダーの権限を確認して再試行してください。"
+    "接続中のセッションを閉じ、フォルダーの権限を確認して再試行してください。",
+    "AI Hub のセットアップ",
+    "インストール中…",
+    "インストール完了",
+    "インストールの設定",
+    "インストール",
+    "閉じる",
+    "AI Hub の管理",
+    "セットアップできませんでした",
+    "今すぐ開くか、後でスタートメニューから起動できます。"
   ],
   "zh-CN": [
     "简体中文",
@@ -101,7 +128,16 @@
     "同时删除本次安装的 MyHub 数据和设置",
     "永久删除 MyHub 中的所有记录、配置和备份？此操作无法撤销。",
     "已删除应用及其 MyHub 数据。",
-    "请关闭已连接的会话，检查文件夹权限，然后重试。"
+    "请关闭已连接的会话，检查文件夹权限，然后重试。",
+    "安装 AI Hub",
+    "正在安装 AI Hub…",
+    "安装完成",
+    "安装选项",
+    "安装",
+    "关闭",
+    "管理 AI Hub",
+    "安装未完成",
+    "现在打开 AI Hub，或稍后从开始菜单启动。"
   ],
   "de": [
     "Deutsch",
@@ -127,7 +163,16 @@
     "Auch MyHub-Daten und Einstellungen dieser Installation löschen",
     "Alle Einträge, Profile und Sicherungen in MyHub unwiderruflich löschen?",
     "App und MyHub-Daten wurden gelöscht.",
-    "Verbundene Sitzungen schließen, Ordnerrechte prüfen und erneut versuchen."
+    "Verbundene Sitzungen schließen, Ordnerrechte prüfen und erneut versuchen.",
+    "AI Hub einrichten",
+    "AI Hub wird installiert…",
+    "AI Hub ist bereit",
+    "Installationsoptionen",
+    "Installieren",
+    "Schließen",
+    "AI Hub verwalten",
+    "Einrichtung fehlgeschlagen",
+    "Öffne AI Hub jetzt oder später über das Startmenü."
   ],
   "fr": [
     "Français",
@@ -153,7 +198,16 @@
     "Supprimer aussi les données et réglages MyHub de cette installation",
     "Supprimer définitivement les données, profils et sauvegardes de MyHub ? Cette action est irréversible.",
     "Application et données MyHub supprimées.",
-    "Fermez les sessions connectées, vérifiez les droits du dossier et réessayez."
+    "Fermez les sessions connectées, vérifiez les droits du dossier et réessayez.",
+    "Installer AI Hub",
+    "Installation en cours…",
+    "AI Hub est prêt",
+    "Options d’installation",
+    "Installer",
+    "Fermer",
+    "Gérer AI Hub",
+    "Échec de l’installation",
+    "Ouvrez AI Hub maintenant ou plus tard depuis le menu Démarrer."
   ],
   "es": [
     "Español",
@@ -179,7 +233,16 @@
     "Eliminar también los datos y ajustes de MyHub de esta instalación",
     "¿Eliminar definitivamente los registros, perfiles y copias de MyHub? No se puede deshacer.",
     "Se eliminaron la aplicación y sus datos de MyHub.",
-    "Cierra las sesiones conectadas, comprueba los permisos de la carpeta y vuelve a intentarlo."
+    "Cierra las sesiones conectadas, comprueba los permisos de la carpeta y vuelve a intentarlo.",
+    "Instalar AI Hub",
+    "Instalando AI Hub…",
+    "AI Hub está listo",
+    "Opciones de instalación",
+    "Instalar",
+    "Cerrar",
+    "Gestionar AI Hub",
+    "No se pudo instalar",
+    "Abre AI Hub ahora o más tarde desde el menú Inicio."
   ],
   "pt-BR": [
     "Português do Brasil",
@@ -205,6 +268,15 @@
     "Excluir também os dados e ajustes do MyHub desta instalação",
     "Excluir permanentemente os registros, perfis e backups do MyHub? Esta ação não pode ser desfeita.",
     "O aplicativo e os dados do MyHub foram removidos.",
-    "Feche as sessões conectadas, confira as permissões da pasta e tente novamente."
+    "Feche as sessões conectadas, confira as permissões da pasta e tente novamente.",
+    "Instalar o AI Hub",
+    "Instalando o AI Hub…",
+    "O AI Hub está pronto",
+    "Opções de instalação",
+    "Instalar",
+    "Fechar",
+    "Gerenciar o AI Hub",
+    "Falha na instalação",
+    "Abra o AI Hub agora ou mais tarde pelo menu Iniciar."
   ]
 }

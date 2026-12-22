@@ -17,3 +17,7 @@ Use Operations to export one project or make a backup of the whole store. Remova
 You choose whether to open an AI client. Providers may receive your project information under their own terms and charge fees. Browser history, operating system checks and client network activity are separate from AI Hub. Never post real profiles, credentials or database files.
 
 Initial Windows setup downloads Python from NuGet and dependencies from PyPI. Those services receive normal network request information. Opening Pro is optional. The app checks a linked subscription over HTTPS or opens the AI Hub billing website with your language and a temporary pairing challenge. Google handles sign-in and Paddle handles payment. The website returns a single-use code to this app on the local PC. Windows protects the device credential for your user account. Pro checks access online. Your project data, MCP profiles and local workspace token are not sent to billing. Use subscription management to disconnect devices.
+
+## Desktop client sessions
+
+A normal launch uses the client’s existing Windows profile. Other settings, tools and authorizations in that profile may apply. AI Hub does not copy passwords or cookies. It passes this project's MCP configuration for the new process and records the time of a successful handoff locally. The timestamp is not proof of identity or delivery to a particular person. Diagnostics do not set it. Separate-profile launches can require a new sign-in and do not update this timestamp.
