@@ -1,6 +1,8 @@
 # AI Hub Community · Deutsch
 
-[**Für Windows herunterladen · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+[**Für Windows herunterladen · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Mit dem Quellcode starten**](../QUICKSTART.de.md)
+
+Ab Version 0.2.7 öffnet sich AI Hub unter Windows in einem eigenen Fenster. Mit × beenden Sie die App. Bei einem Update können Sie es sofort installieren und neu starten oder die Installation verschieben.
 
 **[Cloud-Kopien öffnen ↗](https://aihub.centurymin.com/billing/cloud)** · Lesen Sie die letzte Übergabe auf dem Smartphone, auch wenn der PC ausgeschaltet ist. Community umfasst ein Projekt, Pro bis zu zehn.
 

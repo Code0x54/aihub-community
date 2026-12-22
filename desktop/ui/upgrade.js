@@ -22,6 +22,7 @@ async function run(result){
     const body=result?{action:"finish",challenge:result[1],code:result[2]}:{action:"begin"};
     const res=await fetch("/api",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+access},body:JSON.stringify({op:"upgrade",...body})});
     const data=await res.json();
+    if(data.native){statusText.textContent="AI Hub Pro ✓";return}
     if(data.url && /^http:\/\/127\.0\.0\.1:\d{1,5}\/#[\w-]{43}$/.test(data.url)){
       sessionStorage.removeItem("access");
       location.replace(data.url);

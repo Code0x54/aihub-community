@@ -1,6 +1,8 @@
 # AI Hub Community · English
 
-[**Download for Windows · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+[**Download for Windows · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+
+Windows 0.2.7 opens in its own window. Close it with ×. When an update is ready, install and restart now or choose Later.
 
 **[Open cloud snapshots ↗](https://aihub.centurymin.com/billing/cloud)** · Read your last handoff on your phone, even with your PC off. Community includes one project and Pro includes ten.
 

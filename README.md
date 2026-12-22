@@ -27,6 +27,8 @@ For a client that supports custom remote MCP and OAuth, enter https://mcp.centur
 
 ## Install on Windows
 
+Starting with the 0.2.7 Windows build, AI Hub opens in its own window using Microsoft Edge WebView2. Opening the shortcut twice brings the existing Community workspace forward. Close the window with × to exit. Sign-in, billing and cloud links can still open the default browser. If the runtime is unavailable, you can choose to continue in the browser.
+
 The Windows 11 x64 preview has an **unsigned installer**. Check the installer against the `SHA256SUMS` file on the [same release](https://github.com/Code0x54/aihub-community/releases/latest) before opening it. Windows 10, Windows on ARM, macOS, and Linux are unverified.
 
 1. **Install.** Run [AIHub-Community.exe](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe), choose a private folder, and select **Install or repair**. Allow 1 GB of space. Setup downloads Python and dependencies from NuGet and PyPI and verifies their hashes.
@@ -47,7 +49,7 @@ The Windows 11 x64 preview has an **unsigned installer**. Check the installer ag
 
 **Coming from 0.2.3 or 0.2.4?** Back up `MyHub`, exit AI Hub, and run the installer once in the existing folder containing `Community.id` and `MyHub`. Select **Install or repair** to keep your records and MCP profiles.
 
-From 0.2.5, the Windows shortcut and `Start.exe` check GitHub for signed desktop updates at startup, once a day after a successful check. Downloads that finish while you work are applied on the next clean start. You can change this under **About AI Hub**. [Update details](RELEASE.md)
+From 0.2.5, the Windows shortcut and `Start.exe` check GitHub for signed desktop updates at startup, once a day after a successful check. In 0.2.7 and later choose **Install and restart** or **Later** in the notification. A deferred update can be applied from **About AI Hub** or on the next clean start. If Pro is still open, close that window and retry. On a 0.2.5 or 0.2.6 installation, use **Exit** in each old workspace before reopening. [Update details](RELEASE.md)
 
 **Optional Pro.** Open Pro in Community and keep the tab open during checkout. Once the subscription is verified, Pro opens in the same workspace. If you already subscribed, use the same Google account. [Compare editions](docs/EDITIONS.md)
 
@@ -108,3 +110,7 @@ Set `AIHUB_LANG` to `en`, `ko`, `ja`, `zh-CN`, `es`, `pt-BR`, `fr`, or `de` for 
 [Apache License 2.0](LICENSE) applies to the Community source. [Third-party dependencies](THIRD_PARTY.md) have their own licenses. AI coding tools were used in design and implementation.
 
 [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Release notes](RELEASE.md) · [Backup and recovery](OPERATIONS.md#back-up-and-restore)
+
+## Windows runtime
+
+The Windows 0.2.7 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.

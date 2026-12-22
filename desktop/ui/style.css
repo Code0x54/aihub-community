@@ -827,3 +827,23 @@ dialog .formerror:empty {display:none}
 #remoteConfirm:not(:empty){margin-top:14px}
 #remoteConfirm section{background:#fafaff}
 #remoteCode{font:18px monospace;letter-spacing:2px;max-width:100%;width:280px}
+
+/* The update notification stays in normal flow at narrow widths and 200% zoom. */
+body:has(>#language){display:flex;flex-direction:column;min-height:100dvh}
+body:has(>#language)>#shell{display:flex;flex-direction:column;flex:1;min-width:0}
+#shell>.start,#shell>.layout{min-height:0;flex:1}
+@media(min-width:901px){.layout>aside{height:auto;align-self:stretch;max-height:100dvh}}
+#language .releaseBar{flex:1 0 100%;min-width:0;display:flex;align-items:center;gap:12px;flex-wrap:wrap;text-align:left;background:#fff;color:#22214d;border:1px solid #cbc8f1;border-left:4px solid #5946c6;box-shadow:0 4px 12px #241b7710;border-radius:12px;padding:16px 20px;line-height:1.5}
+#language [hidden]{display:none!important}
+.releaseBar>div{flex:1 1 310px;min-width:0;overflow-wrap:anywhere;font-size:14px;color:#505978}
+.releaseBar strong{display:block;color:#27234e;font-size:17px;font-variant-numeric:tabular-nums}
+.releaseBar button,#showUpdate{font-size:14px;min-height:42px;font-weight:650;padding:10px 16px;border:1px solid #d0d4e5;background:white;color:#35385c;border-radius:9px;cursor:pointer}
+#restartUpdate,#showUpdate{background:#5137b8;border-color:#5137b8;color:white}
+#restartUpdate:hover,#showUpdate:hover{background:#392181}
+#language .updates{border-bottom:1px solid #dbe2f0;background:#f8f9fe;color:#414e69;font-size:14px}
+#language .updates .problem{color:#993614}
+#language .releaseVersion{font-weight:700;color:#22214d;font-size:16px}
+#language .supportInfo[open]{flex:1 1 28rem;min-width:0}
+#language .supportInfo p:not(.releaseVersion){font-size:13px;color:#56627c}
+#language .releaseBar button:focus-visible,#language .updates button:focus-visible{outline:3px solid #2168aa;outline-offset:3px}
+@media(max-width:560px){#language .releaseBar{padding:14px;gap:10px}#language .releaseBar button{flex:1 1 auto}#language .releaseBar>div{flex-basis:100%}}

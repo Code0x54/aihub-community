@@ -21,6 +21,7 @@ guard = threading.Lock()
 secret = secrets.token_urlsafe(32)
 touched = time.monotonic()
 closed = threading.Event()
+managed = just_updated = False
 
 
 def run(args, body=None):
@@ -121,6 +122,8 @@ def handle(x,transmit=send,view=None):
 
 
 def dispatch(x):
+    if closed.is_set():
+        return {"error":"CLOSED"}
     op = x["op"]
     if op == "language":
         return preference(root, x, safe)
@@ -133,10 +136,17 @@ def dispatch(x):
     marker = safe(root / "installation.json")
     if op == "updates" and sys.platform == "win32" and root == kit / "MyHub" and marker.is_file() and (kit / "desktop-release.json").is_file():
         import updates
-        return updates.status(x.get("action"))
+        if x.get("action") == "restart":
+            if not managed:
+                return {"state":"blocked"}
+            return replace_window(x.get("target"))
+        return dict(updates.status(x.get("action")), updated=just_updated)
     if op == "upgrade" and root == kit / "MyHub" and marker.is_file() and python.is_file():
         import upgrade
-        return upgrade.handle(x, http.server_port, python)
+        result=upgrade.handle(x, http.server_port, python)
+        if managed and window and result.get("url") and open_pro(result["url"]):
+            return {"native":True}
+        return result
     store = x.get("store", "data")
     if not re.fullmatch(r"data|recovered-[0-9a-f]{32}", store):
         raise ValueError()
@@ -346,7 +356,8 @@ class Handler(BaseHTTPRequestHandler):
             if not 0 < n <= 131072:
                 raise ValueError()
             x = json.loads(self.rfile.read(n), object_pairs_hook=strict)
-            touched = time.monotonic()
+            if not (isinstance(x,dict) and x.get("op")=="updates" and x.get("action")=="status"):
+                touched = time.monotonic()
             with guard:
                 answer = dispatch(x)
         except SystemExit as e:
@@ -369,21 +380,232 @@ class Handler(BaseHTTPRequestHandler):
         self.send(200, answer)
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=kit / "MyHub")
-    parser.add_argument("--print-url", action="store_true")
-    args = parser.parse_args()
-    root = safe(args.root)
+window = None
+
+def window_command(command):
+    if window and window.poll() is None:
+        try:
+            window.stdin.write(command.encode("ascii")+b"\n")
+            window.stdin.flush()
+        except OSError:
+            pass
+
+
+def open_window(url, pro=False):
+    global window
+    import updates
+    # The address carries a transient secret. Never pass it on the command line.
+    try:
+        key = subprocess.check_output([str(kit/"Start.exe"),"--prepare-window"],cwd=kit,
+                 timeout=20,creationflags=subprocess.CREATE_NO_WINDOW).decode('ascii').strip()
+        if not re.fullmatch("[A-F0-9]{64}",key):
+            raise ValueError()
+        path = updates.local(updates.STATE / ("window-"+key) / "AIHubWindow.exe")
+        updates.local(updates.STATE / "WebView")
+        window = subprocess.Popen([str(path)]+(["--pro"] if pro else []),cwd=kit,stdin=subprocess.PIPE,stdout=subprocess.PIPE,
+                           stderr=subprocess.DEVNULL,creationflags=subprocess.CREATE_NO_WINDOW)
+        window_command(url)
+        timer = threading.Timer(35, window.kill)
+        timer.start()
+        try:
+            ready = window.stdout.readline(24).strip()==b"ready"
+        finally:
+            timer.cancel()
+        if ready:
+            return
+    except (OSError,ValueError,subprocess.SubprocessError):
+        pass
+    window_command("quit")
+    window = None
+    if pro:
+        return
+    import ctypes
+    ko = ctypes.windll.kernel32.GetUserDefaultUILanguage() == 1042
+    message = ("앱 창을 열지 못했습니다. Microsoft Edge WebView2 런타임을 확인하세요.\n기본 브라우저에서 계속할까요?"
+               if ko else "Cannot open the app window. Check the Microsoft Edge WebView2 Runtime.\nContinue in your default browser?")
+    if ctypes.windll.user32.MessageBoxW(None,message,"AI Hub",0x24)!=6 or not webbrowser.open(url):
+        closed.set()
+
+
+def open_pro(link):
+    if not re.fullmatch(r"http://127\.0\.0\.1:\d{1,5}/#[A-Za-z0-9_-]{43}",link):
+        raise ValueError()
+    proc=subprocess.Popen([sys.executable,"-IB","desktop.py","--pro-window"],cwd=kit,
+                          creationflags=subprocess.CREATE_NO_WINDOW,stdin=subprocess.PIPE,
+                          stdout=subprocess.PIPE,stderr=subprocess.DEVNULL)
+    with proc.stdin:
+        proc.stdin.write(link.encode("ascii")+b"\n")
+    with proc.stdout:
+        return proc.stdout.readline(16).strip()==b"ready"
+
+
+def pro_window():
+    from http.client import HTTPConnection
+    from urllib.parse import urlsplit
+    link=sys.stdin.readline(256).strip()
+    if not re.fullmatch(r"http://127\.0\.0\.1:\d{1,5}/#[A-Za-z0-9_-]{43}",link):
+        return
+    open_window(link,True)
+    if not window:
+        return
+    print("ready",flush=True)
+    window.wait()
+    url=urlsplit(link)
+    conn=HTTPConnection("127.0.0.1",url.port,timeout=5)
+    try:
+        conn.request("POST","/query",body=b'{"op":"exit"}',headers={
+            "Authorization":"Bearer "+url.fragment,"Content-Type":"application/json","Origin":"http://"+url.netloc})
+        conn.getresponse().read()
+    except (OSError,HTTPException):
+        pass
+    finally:
+        conn.close()
+
+
+def activate():
+    """Open another tab of the existing workspace without storing its access URL."""
+    import updates
+    updates.write(updates.STATE / "show", b"1")
+
+
+def replace_window(expected):
+    import updates
+    if any(v[-1]>time.monotonic() for v in pending.values()) or closed.is_set():
+        return {"state":"busy"}
+    if expected != updates.available() or not expected or not updates.enabled():
+        return updates.status("status")
+    if updates.status("status")["state"]=="modified":
+        return {"state":"modified"}
+    result = updates.apply_worker()
+    if result == 2:
+        return {"state":"blocked"}
+    if result != 0:
+        if (updates.STATE / "transaction").exists():
+            return {"state":"repair"}
+        return {"state":"modified" if updates.status("status")["state"]=="modified" else "failed"}
+    # Only the verified, newly installed host receives this lock. The new URL
+    # travels through anonymous pipes and an authenticated same-origin response.
+    import os
+    from threading import Timer
+    try:
+        os.set_handle_inheritable(instance, True)
+        try:
+            child = subprocess.Popen([sys.executable,"-I","-B","-X","utf8","desktop.py",
+                                      "--replacement",str(instance)]+(["--native"] if window else []),cwd=kit,
+                        creationflags=subprocess.CREATE_NO_WINDOW,
+                        startupinfo=subprocess.STARTUPINFO(lpAttributeList={"handle_list":[instance]}),
+                        stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        finally:
+            os.set_handle_inheritable(instance, False)
+        timeout = Timer(60, child.kill)
+        timeout.start()
+        try:
+            with child.stdout as pipe:
+                url = pipe.readline(256).decode("ascii").strip()
+            if window and url=="native":
+                return {"state":"native"}
+            if not re.fullmatch(r"http://127\.0\.0\.1:\d{1,5}/#[A-Za-z0-9_-]{43}",url):
+                raise OSError("new window did not start")
+        finally:
+            timeout.cancel()
+        return {"state":"restarted","url":url}
+    except Exception:
+        return {"state":"reopen"}
+    finally:
+        closed.set()
+
+
+def serve(print_url):
+    global http, origin, touched
     with ThreadingHTTPServer(("127.0.0.1", 0), Handler) as http:
         http.daemon_threads = False
         origin = "http://127.0.0.1:" + str(http.server_port)
         link = origin + "/#" + secret
-        if args.print_url:
+        if managed and (not print_url or args.native):
+            open_window(link)
+            if print_url:
+                print("native" if window else link, flush=True)
+        elif print_url:
             print(link, flush=True)
         else:
             if not webbrowser.open(link):
                 print(link, flush=True)
-        http.timeout = 1
-        while not closed.is_set() and time.monotonic() - touched < 3600:
+        http.timeout = .5
+        while not closed.is_set() and (window is not None or time.monotonic() - touched < 3600):
+            if window and window.poll() is not None:
+                break
             http.handle_request()
+            if managed:
+                import updates
+                show = updates.local(updates.STATE / "show")
+                if show.is_file():
+                    show.unlink(missing_ok=True)
+                    touched = time.monotonic()
+                    if window:
+                        window_command("activate")
+                    elif not print_url:
+                        webbrowser.open(link)
+        window_command("quit")
+
+
+def start_host():
+    global instance, just_updated
+    import _winapi
+    import updates
+    updates.local(updates.STATE).mkdir(exist_ok=True)
+    if args.replacement is not None:
+        instance = args.replacement
+        just_updated = True
+        try:
+            serve(True)
+        finally:
+            _winapi.CloseHandle(instance)
+        return
+    if not args.managed and not args.print_url:
+        # Older launchers hold a shared update lock until this entry point returns.
+        updates.launch()
+        return
+    with contextlib.ExitStack() as stack:
+        try:
+            instance = stack.enter_context(updates.lock("instance"))
+        except OSError as exc:
+            if exc.winerror not in (32,33):
+                raise
+            activate()
+            return
+        updates.local(updates.STATE / "show").unlink(missing_ok=True)
+        if (updates.STATE / "transaction").exists() or (updates.STATE / "pending").exists():
+            result = updates.apply_worker()
+            if result == 0 or (json.loads((kit/"desktop-release.json").read_bytes())["version"] != updates.VERSION):
+                # Relaunch only after this process releases its host lock.
+                stack.close()
+                updates.launch()
+                return
+            if (updates.STATE / "transaction").exists():
+                import ctypes
+                ctypes.windll.user32.MessageBoxW(None,"AI Hub could not restore the previous version. Open the installer to repair it.","AI Hub",16)
+                return
+        if updates.enabled() and not (updates.STATE / "pending").exists():
+            updates.start_check()
+        serve(args.print_url)
+
+
+if __name__ == "__main__":
+    import contextlib
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--root", type=Path, default=kit / "MyHub")
+    parser.add_argument("--print-url", action="store_true")
+    parser.add_argument("--native",action="store_true")
+    parser.add_argument("--managed", action="store_true")
+    parser.add_argument("--pro-window", action="store_true")
+    parser.add_argument("--replacement", type=int)
+    args = parser.parse_args()
+    root = safe(args.root)
+    managed = (sys.platform=="win32" and root==kit/"MyHub" and
+               (kit/"desktop-release.json").is_file() and (kit/"Community.id").is_file())
+    if managed and args.pro_window:
+        pro_window()
+    elif managed:
+        start_host()
+    else:
+        serve(args.print_url)

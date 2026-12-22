@@ -2,7 +2,9 @@
 
 初回リリースの対象は Windows 11 x64 です。Windows 10、Windows ARM、macOS、Linux などは未検証で、互換性は保証されません。技術サポートは Windows 11 x64 に限る予定です。
 
-[**Windows 版をダウンロード · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe)
+[**Windows 版をダウンロード · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+
+Windows 版 0.2.7 からは専用ウィンドウで起動します。× で終了できます。更新通知が届いたら、すぐにインストールして再起動するか、後で適用するかを選べます。
 
 **[クラウド保管庫を開く ↗](https://aihub.centurymin.com/billing/cloud)** · PC の電源を切っても、最後に送った引き継ぎをスマホで読めます。無料版は 1 件、Pro は 10 件のプロジェクトに対応します。
 

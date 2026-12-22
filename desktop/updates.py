@@ -18,7 +18,7 @@ import zipfile
 
 BASE = Path(__file__).resolve().parent
 STATE = BASE / ".desktop-updates"
-VERSION = "0.2.6"
+VERSION = "0.2.7"
 PUBLIC = "08ce2376aad6968cc397b0561f351803ec1aa20940f19c09f0e17b4dbb6a8f74"
 RELEASES = "https://github.com/Code0x54/aihub-community/releases/"
 INDEX = "desktop-release.json"
@@ -144,7 +144,11 @@ def check(manual=False):
         try:
             raw = fetch(RELEASES + "latest/download/AIHub-Update.json", 2048)
             meta = signed(raw)
-            require(version(meta["version"]) >= version(VERSION))
+            if version(meta["version"]) < version(VERSION):
+                # A local preview or a withdrawn release must never downgrade.
+                note("current")
+                write(stamp,b"")
+                return
             if version(meta["version"]) > version(VERSION):
                 archive = fetch(RELEASES + "download/v" + meta["version"] + "/AIHub-Desktop.zip", meta["size"])
                 check_zip(meta, archive)
@@ -240,28 +244,58 @@ def apply():
 
 
 def worker():
-    return [sys.executable, "-I", "-B", "-X", "utf8", str(BASE / "updates.py")]
+    return [str(BASE / "MyHub/runtime/Scripts/python.exe"), "-I", "-B", "-X", "utf8", str(BASE / "updates.py")]
+
+
+def available():
+    p = local(STATE / "pending")
+    if not p.is_file():
+        return None
+    try:
+        value = json.loads(p.read_bytes())["version"]
+        if version(value) > version(VERSION):
+            return value
+    except (ValueError, OSError, KeyError, TypeError):
+        pass
+    return None
+
+
+def install():
+    # Run only under the private runtime. Exit codes are consumed by the browser host.
+    try:
+        with lock("network"):
+            pending = local(STATE / "pending")
+            if not (STATE / "transaction").exists() and pending.exists() and not available():
+                # An in-place installer can overtake an older queued download.
+                pending.unlink()
+                local(STATE / "package.zip").unlink(missing_ok=True)
+                local(STATE / "last").unlink(missing_ok=True)
+                note("idle")
+                return 3
+            with lock("windows"):
+                recover()
+                if not enabled() or not pending.exists():
+                    return 3
+                apply()
+                return 0 if not pending.exists() else 3
+    except OSError as exc:
+        if getattr(exc, "winerror", 0) in (32, 33):
+            return 2
+        return 4
+    except Exception:
+        return 4
 
 
 def launch():
-    desktop = [str(BASE / "Python/python.exe"), "-I", "-B", "-X", "utf8", "desktop.py"]
-    # The network worker never modifies the running application.
-    if enabled() and not (STATE / "transaction").exists():
-        try:
-            job = subprocess.Popen(worker() + ["check"], cwd=BASE, creationflags=subprocess.CREATE_NO_WINDOW)
-            job.wait(timeout=2)
-        except (OSError, subprocess.TimeoutExpired):
-            pass
-    if (STATE / "pending").exists() or (STATE / "transaction").exists():
-        try:
-            with lock("windows"), lock("network"):
-                apply()
-        except Exception:
-            if (STATE / "transaction").exists():
-                ctypes.windll.user32.MessageBoxW(None, "Close AI Hub and retry Start.exe to restore the previous version.", "AI Hub", 16)
-                return 1
-    with lock("windows", shared=True):
-        return subprocess.call(desktop, cwd=BASE, creationflags=subprocess.CREATE_NO_WINDOW)
+    # The desktop owns its lifetime lock. Do not keep a second Python process alive.
+    subprocess.Popen([str(BASE / "Python/python.exe"), "-I", "-B", "-X", "utf8",
+                      "desktop.py", "--managed"], cwd=BASE, creationflags=subprocess.CREATE_NO_WINDOW)
+    return 0
+
+
+def start_check(manual=False):
+    subprocess.Popen(worker()+["manual" if manual else "check"], cwd=BASE,
+                     creationflags=subprocess.CREATE_NO_WINDOW)
 
 
 def status(action):
@@ -271,21 +305,33 @@ def status(action):
         write(flag, b"")
     elif action == "on":
         flag.unlink(missing_ok=True)
-    if action in ("now", "on") and enabled():
-        subprocess.Popen([str(BASE / "MyHub/runtime/Scripts/python.exe"), "-I", "-B",
-                          str(BASE / "updates.py"), "manual"], cwd=BASE, creationflags=subprocess.CREATE_NO_WINDOW)
     result = local(STATE / "status")
     state = result.read_text("ascii") if result.exists() else "idle"
+    target = available()
     if not enabled():
         state = "off"
-    elif local(STATE / "pending").exists() and state != "modified":
+    elif target and state != "modified":
         state = "ready"
-    return {"enabled": enabled(), "state": state}
+    elif action in ("now", "on") and not target:
+        note("checking")
+        start_check(True)
+        state = "checking"
+    elif state == "checking" and time.time() - result.stat().st_mtime > 45:
+        state = "failed"
+    elif state == "ready" and not target:
+        state = "idle"
+    return {"enabled": enabled(), "state": state, "version": VERSION, "target": target}
+
+
+def apply_worker():
+    return subprocess.run(worker()+["install"], cwd=BASE, creationflags=subprocess.CREATE_NO_WINDOW).returncode
 
 
 if __name__ == "__main__":
     local(STATE).mkdir(exist_ok=True)
     if sys.argv[1:] == ["launch"]:
         sys.exit(launch())
+    if sys.argv[1:] == ["install"]:
+        sys.exit(install())
     if sys.argv[1:] in (["check"], ["manual"]):
         check(sys.argv[1] == "manual")

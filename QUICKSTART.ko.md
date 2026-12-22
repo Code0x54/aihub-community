@@ -2,7 +2,9 @@
 
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 
-[**Windows용 다운로드 · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe)
+[**Windows용 다운로드 · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+
+Windows 0.2.7부터 전용 창이 열립니다. ×를 누르면 종료됩니다. 업데이트 알림에서 바로 설치하고 다시 시작하거나 나중에 적용할 수 있습니다.
 
 **[원격 보관함 열기 ↗](https://aihub.centurymin.com/billing/cloud)** · PC를 꺼도 휴대폰에서 마지막 인수인계를 읽을 수 있습니다. 무료 1개, Pro 10개 프로젝트를 지원합니다.
 

@@ -136,7 +136,7 @@ def handle(x, port, python):
             del PENDING[k]
     path = safe(Path(os.environ["LOCALAPPDATA"]) / "AIHub" / "Billing" / "device.bin")
     action = x["action"]
-    if action == "begin":
+    if action in ("begin", "tryOpen"):
         if path.is_file():
             try:
                 token = protect(path.read_bytes(), False).decode("ascii")
@@ -144,6 +144,8 @@ def handle(x, port, python):
                 token = ""
             if token and request("access", token)["active"] is True:
                 return launch(install(token), python)
+        if action=="tryOpen":
+            return {"login":True}
         verifier = secrets.token_urlsafe(40)
         key = hashlib.sha256(verifier.encode("ascii")).hexdigest()
         if len(PENDING) >= 10:

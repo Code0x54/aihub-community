@@ -33,9 +33,38 @@ class Community : Form {
         Application.Run(new Community());
         return 0;
 #else
+        if(Environment.GetCommandLineArgs().Length==2 && Environment.GetCommandLineArgs()[1]=="--prepare-window")return PrepareWindow();
         try { Open(AppDomain.CurrentDomain.BaseDirectory); return 0; }
         catch(Exception e) { MessageBox.Show(e.Message,Product);return 2; }
 #endif
+    }
+
+static int PrepareWindow() {
+        try{
+            string home=AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
+            CheckLocation(home);
+            string folder=".desktop-updates/window-WINDOW_DIGEST";
+            using(var raw=Assembly.GetExecutingAssembly().GetManifestResourceStream("workspace")){
+                if(Digest(raw)!="WINDOW_DIGEST")return 3;
+                raw.Position=0;
+                using(var z=new ZipArchive(raw,ZipArchiveMode.Read)){
+                    foreach(var e in z.Entries){
+                        if(e.Name!=e.FullName)throw new IOException();
+                        var dest=EntryPath(home,folder+"/"+e.Name);
+                        Directory.CreateDirectory(Path.GetDirectoryName(dest));
+                        if(!File.Exists(dest)){
+                            string tmp=dest+"."+Guid.NewGuid().ToString("N")+".tmp";
+                            using(var input=e.Open())using(var output=new FileStream(tmp,FileMode.CreateNew))input.CopyTo(output);
+                            File.Move(tmp,dest);
+                        }
+                        using(var input=e.Open())using(var disk=File.OpenRead(dest))
+                            if(Digest(input)!=Digest(disk))return 4;
+                    }
+                }
+            }
+            Console.WriteLine("WINDOW_DIGEST");
+            return 0;
+        } catch(Exception){return 5;}
     }
 
     static void Open(string dir) {
@@ -155,7 +184,7 @@ class Community : Form {
     // After interruption each destination is either the old or the new file.
     bool Upgrade(string dir,ZipArchive zip) {
         var previous=OLD_FILES;
-        var later=VERSION_024; var recent=VERSION_025;
+        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026;
         var changes=new List<ZipArchiveEntry>();
         foreach(var e in zip.Entries){
             string path=EntryPath(dir,e.FullName);
@@ -165,7 +194,7 @@ class Community : Form {
                 using(var f=File.OpenRead(path))current=Digest(f);
                 using(var f=e.Open())if(Digest(f)==current)continue;
                 if((!previous.TryGetValue(e.FullName,out old)||current!=old) &&
-                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old))
+                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old))
                     throw new InvalidDataException();
                 previous[e.FullName]=current;
             }
@@ -285,7 +314,7 @@ class Community : Form {
         ShowStatus(message);
     }
     Community(){
-        Text=Product+" · 0.2.6"; Font=new Font("Segoe UI",10);
+        Text=Product+" · 0.2.7"; Font=new Font("Segoe UI",10);
         AutoScaleMode=AutoScaleMode.Dpi; StartPosition=FormStartPosition.CenterScreen;
         ClientSize=new Size(680,620); BackColor=Color.White; ForeColor=Color.FromArgb(26,38,70);
         var panel=new FlowLayoutPanel{Dock=DockStyle.Fill,AutoScroll=true,Padding=new Padding(22),WrapContents=false,FlowDirection=FlowDirection.TopDown};

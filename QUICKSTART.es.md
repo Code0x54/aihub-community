@@ -2,7 +2,9 @@
 
 La primera versión se dirige a Windows 11 x64. Windows 10, Windows en ARM, macOS, Linux y otros sistemas siguen sin verificar. No se garantiza la compatibilidad. Solo se prevé asistencia técnica para Windows 11 x64.
 
-[**Descargar para Windows · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe)
+[**Descargar para Windows · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+
+A partir de la versión 0.2.7 para Windows, AI Hub se abre en su propia ventana. Pulsa × para salir. Cuando haya una actualización, puedes instalarla y reiniciar la aplicación al momento o dejarla para más tarde.
 
 **[Abrir copias en la nube ↗](https://aihub.centurymin.com/billing/cloud)** · Consulta el último resumen en el móvil aunque el PC esté apagado. Community incluye un proyecto y Pro incluye diez.
 

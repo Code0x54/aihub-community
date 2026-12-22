@@ -2,7 +2,9 @@
 
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-[**下载 Windows 版 · 0.2.6**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.6/AIHub-Community.exe)
+[**下载 Windows 版 · 0.2.7**](https://github.com/Code0x54/aihub-community/releases/download/v0.2.7/AIHub-Community.exe)
+
+从 Windows 版 0.2.7 起，应用会在独立窗口中打开。点击 × 即可退出。收到更新通知时，可以立即安装并重启，也可以稍后更新。
 
 **[打开云端快照 ↗](https://aihub.centurymin.com/billing/cloud)** · 电脑关机后也能用手机查看上次交接的内容。免费版支持 1 个项目，Pro 支持 10 个。
 

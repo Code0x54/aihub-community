@@ -1,5 +1,11 @@
 # Changes
 
+## 0.2.7 · Windows application preview
+
+- Open Community in its own window. Close it with × and use the shortcut to bring an open window forward.
+- Apply signed updates from the notification or choose Later. Keep existing databases and connection settings.
+- Show Pro in a dedicated window after device verification. Continue external sign-in in the default browser.
+
 ## 0.2.6 · Windows desktop
 
 - Send a selected handoff to a private, read-only cloud snapshot, with a manual review and confirmation code.
