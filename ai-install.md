@@ -75,8 +75,16 @@ Local changes stay on the PC until the user shares them.
 
 ## Maintenance on request
 
-Use backup --json for the active store. Use update --json with the workspace closed
-to check and apply the signed desktop update if automatic updates are enabled.
+Use backup --json for the active store. For 0.3.1 use the desktop update control.
+The 0.3.1 command wrapper uses the bootstrap Python interpreter, so its update command
+cannot verify signatures. For agent-driven maintenance, use the app's private runtime
+with the workspace closed and automatic updates enabled. Do not skip verification.
+
+~~~powershell
+$homeDir = $apps[0].InstallLocation
+& (Join-Path $homeDir 'MyHub\runtime\Scripts\python.exe') -I -B -X utf8 (Join-Path $homeDir 'desktop.py') --cli update --json
+~~~
+
 In Windows Settings > Apps > Installed apps select AI Hub Community to uninstall.
 Silent removal via the registered QuietUninstallString keeps MyHub, backups and profiles.
 No removal or subscription change is part of setup.

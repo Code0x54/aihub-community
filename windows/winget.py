@@ -90,7 +90,7 @@ def prepare_branch(version, docs):
     upstream = "repos/" + UPSTREAM
     prefix = "repos/" + FORK + "/git/"
     base = api(upstream + "/commits/master")
-    folder = "manifests/c/Centurymin/" + PRODUCT + "/" + version
+    folder = "manifests/c/" + PRODUCT.replace(".", "/") + "/" + version
     query = urllib.parse.quote(f'repo:{UPSTREAM} is:pr is:open "{PRODUCT}"')
     check(not api("search/issues?q=" + query)["total_count"], "existing PR, review before submitting")
     # Read the exact tree path. Only a confirmed 404 means absent.
