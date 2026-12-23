@@ -32,6 +32,28 @@ partial class Community : Form {
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
 #if SETUP
+        var args=Environment.GetCommandLineArgs();
+        if(args.Length>1){
+            try{
+                if(args[1]!="--silent" || !(args.Length==2 || (args.Length==4 && args[2]=="--install-dir")))return 87;
+                using(var mutex=new Mutex(false,@"Local\AIHubCommunitySetup")){
+                    try{if(!mutex.WaitOne(0))return 1618;}catch(AbandonedMutexException){}
+                    try{
+                        using(var form=new Community()){
+                            if(args.Length==4){
+                                if(!Regex.IsMatch(args[3],@"^[a-zA-Z]:[\\/]"))return 87;
+                                form.folder.Text=args[3];
+                            }else form.folder.Text=SingleHome(form.folder.Text);
+                            var target=Path.GetFullPath(form.folder.Text.Trim()).TrimEnd('\\');
+                            CheckLocation(target);
+                            if(Owned(target))WaitUntilIdle(target);
+                            form.Execute("install");
+                            return form.message==10 && Owned(target)?0:form.message==13?112:1603;
+                        }
+                    }finally{mutex.ReleaseMutex();}
+                }
+            }catch(Exception){return 1603;}
+        }
         Application.Run(new Community());
         return 0;
 #else
@@ -40,7 +62,7 @@ partial class Community : Form {
             string[] args=Environment.GetCommandLineArgs();
             if(args.Length>1)return Maintenance(args);
             Open(AppDomain.CurrentDomain.BaseDirectory); return 0; }
-        catch(Exception e) { MessageBox.Show(e.Message,Product);return 2; }
+        catch(Exception e) { if(Array.Exists(Environment.GetCommandLineArgs(),a=>a.StartsWith("--quiet-")))return 1603; MessageBox.Show(e.Message,Product);return 2; }
 #endif
     }
 
@@ -169,7 +191,7 @@ static int PrepareWindow() {
     // After interruption each destination is either the old or the new file.
     bool Upgrade(string dir,ZipArchive zip) {
         var previous=OLD_FILES;
-        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026; var current27=VERSION_027; var current28=VERSION_028;
+        var later=VERSION_024; var recent=VERSION_025; var last=VERSION_026; var current27=VERSION_027; var current28=VERSION_028; var current30=VERSION_030;
         var changes=new List<ZipArchiveEntry>();
         foreach(var e in zip.Entries){
             string path=EntryPath(dir,e.FullName);
@@ -179,7 +201,8 @@ static int PrepareWindow() {
                 using(var f=File.OpenRead(path))current=Digest(f);
                 using(var f=e.Open())if(Digest(f)==current)continue;
                 if((!previous.TryGetValue(e.FullName,out old)||current!=old) &&
-                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old) && (!current27.TryGetValue(e.FullName,out old)||current!=old) && (!current28.TryGetValue(e.FullName,out old)||current!=old))
+                   (!later.TryGetValue(e.FullName,out old)||current!=old) && (!recent.TryGetValue(e.FullName,out old)||current!=old) && (!last.TryGetValue(e.FullName,out old)||current!=old) && (!current27.TryGetValue(e.FullName,out old)||current!=old) && (!current28.TryGetValue(e.FullName,out old)||current!=old) &&
+                   (!current30.TryGetValue(e.FullName,out old)||current!=old))
                     throw new InvalidDataException();
                 previous[e.FullName]=current;
             }
@@ -234,6 +257,8 @@ static int PrepareWindow() {
         try {
             string marker=EntryPath(dir,"Community.id");
             if(File.Exists(EntryPath(dir,".aihub-removing")))throw new IOException();
+            var alias=EntryPath(dir,"aihub.cmd");
+            if(File.Exists(alias) && File.ReadAllText(alias)!=CliText){ShowStatus(12);return;}
             bool existing=Directory.Exists(dir);
             if(File.Exists(dir) || (existing&&(!File.Exists(marker)||File.ReadAllText(marker)!=Stamp)) ||
                (!existing&&mode!="install")){ShowStatus(12);return;}

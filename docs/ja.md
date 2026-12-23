@@ -1,8 +1,12 @@
 # AI Hub Community · 日本語
 
-[**Windows 版をダウンロード · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe) · [**ソースコードから始める**](../QUICKSTART.ja.md)
+[**AI にインストールを依頼**](https://aihub.centurymin.com/ja/#agent-install)
 
-**0.3.0** · スタートから AI Hub を開きます。削除するには、設定 → アプリ → インストールされているアプリ → AI Hub Community → アンインストールを選びます。削除を選択しない限り、MyHub データは残ります。
+> https://aihub.centurymin.com/ai-install.md に従って、この PC に AI Hub Community をインストールしてください。ファイルを検証し、既存のデータと設定を維持してください。プロジェクト選択を手伝い、このクライアントに接続してローカル MCP の引き継ぎ応答を確認してください。
+
+[**Windows 版をダウンロード · 0.3.1**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.1/AIHub-Community.exe) · [**ソースコードから始める**](../QUICKSTART.ja.md)
+
+**0.3.1** · スタートから AI Hub を開きます。削除するには、設定 → アプリ → インストールされているアプリ → AI Hub Community → アンインストールを選びます。削除を選択しない限り、MyHub データは残ります。
 
 Windows 版 0.2.7 からは専用ウィンドウで起動します。× で終了できます。更新通知が届いたら、すぐにインストールして再起動するか、後で適用するかを選べます。
 

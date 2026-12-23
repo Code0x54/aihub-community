@@ -675,8 +675,116 @@ def start_host():
         serve(args.print_url)
 
 
+def agent_cli(argv):
+    """Local project profiles only. Never mutate an AI client's global config."""
+    import updates
+    import manage
+    parser = argparse.ArgumentParser(prog="aihub", allow_abbrev=False, description=(
+        "Windows desktop management. Use connect codex|claude|--all --project ID, "
+        "then verify. Use open codex|claude to start a new session."))
+    parser.add_argument("command", choices="status projects create doctor connect verify open backup update".split())
+    parser.add_argument("client", choices=["codex", "claude"], nargs="?")
+    parser.add_argument("--project")
+    parser.add_argument("--name")
+    parser.add_argument("--all", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    def result(ok, **details):
+        data = dict(ok=ok, version=updates.VERSION, **details)
+        print(json.dumps(data, ensure_ascii=False, indent=None if "--json" in argv else 2))
+        return 0 if ok else 1
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return result(False, error="INVALID_ARGUMENTS") if exc.code else 0
+    action = args.command
+    if ((args.client or args.all) and action not in ("doctor", "connect", "verify", "open")
+            or args.client and args.all or action == "connect" and not (args.client or args.all)
+            or action == "open" and not args.client or args.name and action != "create"
+            or args.project and action in ("projects", "update", "status", "backup")):
+        return result(False, error="INVALID_ARGUMENTS")
+    try:
+        if removing() or safe(root / "update.pending").exists():
+            return result(False, error="MAINTENANCE_REQUIRED")
+        info = dispatch(dict(op="status"))
+        if not info.get("installed"):
+            return result(False, error="NOT_INSTALLED")
+        choice = info["selection"]
+        if choice == {}:
+            return result(False, error="INVALID_SELECTION")
+        store = (choice or {}).get("store", "data")
+        if action == "status":
+            return result(True, installed=True, store=store, selection=choice,
+                          updates_enabled=updates.enabled())
+        if action == "update":
+            updates.local(updates.STATE).mkdir(exist_ok=True)
+            if not updates.enabled():
+                return result(False, error="UPDATES_DISABLED")
+            updates.check(True)
+            state = updates.status(None)
+            if state["state"] == "modified":
+                return result(False, error="MODIFIED_FILES")
+            if state["target"]:
+                rc = updates.apply_worker()
+                if rc:
+                    return result(False, error="BUSY" if rc == 2 else "UPDATE_NOT_APPLIED")
+                current = json.loads(safe(kit / updates.INDEX).read_bytes())["version"]
+                if current != state["target"]:
+                    return result(False, error="UPDATE_NOT_APPLIED")
+                reg = subprocess.run([str(kit / "Start.exe"), "--register"], cwd=kit,
+                                     timeout=25, creationflags=subprocess.CREATE_NO_WINDOW)
+                return result(reg.returncode == 0, applied=state["target"], registered=not reg.returncode)
+            return result(state["state"] == "current", state=state["state"])
+        if action in ("doctor", "verify", "connect", "open"):
+            manage.verify()
+        if not safe(root / store / "core.db").is_file():
+            return result(False, error="DATABASE_MISSING")
+        def invoke(op, **kwargs):
+            response = dispatch(dict(op=op, store=store, **kwargs))
+            if response.get("error"):
+                raise ValueError(response["error"])
+            return response
+        if action == "backup":
+            return result(True, store=store, backup=invoke("backup")["id"])
+        projects = invoke("projects")["projects"]
+        if action == "projects":
+            return result(True, store=store, projects=projects)
+        project = args.project or (choice or {}).get("project")
+        if action == "create":
+            if not args.project or not re.fullmatch("[a-z0-9][a-z0-9_-]{0,63}", project):
+                return result(False, error="INVALID_PROJECT")
+            if any(p["id"] == project for p in projects):
+                return result(False, error="ALREADY_EXISTS")
+            invoke("create", project=project, name=args.name or project, key=secrets.token_hex(16))
+            return result(True, store=store, project=project)
+        if not project and action == "doctor" and not (args.client or args.all):
+            return result(True, store=store, projects=len(projects), mcp="NO_PROJECT_SELECTED")
+        if not project or not any(p["id"] == project for p in projects):
+            return result(False, error="PROJECT_NOT_FOUND" if project else "PROJECT_REQUIRED")
+        keys = {"codex": "codex/config.toml", "claude": "claude-mcp.json"}
+        selected = keys.get(args.client)
+        if action == "open":
+            return result(True, **invoke("launch", project=project, client=selected))
+        answer = invoke("connect" if action == "connect" else "diagnose",
+                        project=project, client=selected)
+        clients = {label: dict(profile=answer["status"][key],
+                               executable_detected=answer["detected"][key],
+                               last_session_read=answer["reads"].get(CLIENTS[key]))
+                   for label, key in keys.items() if not selected or key == selected}
+        ready = all(c["profile"] == "READY" for c in clients.values())
+        return result(ready, store=store, project=project, profiles=clients,
+                      scope="dedicated", tools_and_handoff=ready)
+    except (SystemExit, ValueError) as exc:
+        reason = str(exc).split(" ", 1)[0]
+        return result(False, error=reason if re.fullmatch("[A-Z_]{2,48}", reason) else "CHECK_FAILED")
+    except Exception:
+        return result(False, error="OPERATION_FAILED")
+
+
 if __name__ == "__main__":
     import contextlib
+    if sys.argv[1:2] == ["--cli"]:
+        root = safe(kit / "MyHub")
+        sys.exit(agent_cli(sys.argv[2:]))
     if sys.argv[1:2] == ["--session-mcp"]:
         root = safe(Path(sys.argv[2]))
         client_session(*sys.argv[3:])

@@ -82,6 +82,30 @@ Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**.
 | Characters look garbled | Use a UTF-8 terminal and run the module with `.\.venv\Scripts\python.exe -I -X utf8 -m aihub.cli` followed by the same arguments. |
 
 
-## Windows 0.3.0
+## Windows 0.3.1
 
-Installation options contains the folder picker. Choose an existing folder to repair an earlier installation. If removal fails on 0.2.8 with 80070003, update first or select that folder in the 0.3.0 installer and use Remove. Confirm the displayed path before choosing whether to erase MyHub. Close external clients using that installation before removal.
+Installation options contains the folder picker. Choose an existing folder to repair an earlier installation. If removal fails on 0.2.8 with 80070003, update first or select that folder in the 0.3.1 installer and use Remove. Confirm the displayed path before choosing whether to erase MyHub. Close external clients using that installation before removal.
+
+## Windows package publishing
+
+The native x64 EXE uses --silent for unattended install and repair. An optional
+--install-dir accepts an absolute local folder. With multiple registered copies
+select a folder explicitly. Exit codes include 0 for success, 87 for invalid switches,
+112 for low disk space, 1618 for another setup and 1603 for failure. Unattended
+uninstall preserves user records. Use the per-installation QuietUninstallString.
+See [agent setup](ai-install.md) for the management command and project isolation.
+
+For maintainers, run the following from the release checkout after publishing.
+The Windows publisher downloads the versioned EXE, checks both SHA256SUMS files,
+generates all three YAML documents and runs WinGet validation. It does not use
+an API key in the app. Replace the version for each release.
+
+~~~powershell
+python windows/winget.py 0.3.1 "$env:TEMP/AIHubWinGet"
+~~~
+
+The Code0x54 publisher can append --submit for future updates using local GitHub CLI
+authorization. This creates a new branch on the fork from upstream master, then an
+update PR. Only add --tested-install after actually installing that manifest.
+A duplicate PR, failed verification or an existing version stops submission.
+Publishing a GitHub release alone does not update Microsoft's catalog.

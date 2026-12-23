@@ -1,10 +1,14 @@
 [Windows · Português do Brasil](docs/pt-BR.md)
 
+[**Instalar com IA**](https://aihub.centurymin.com/pt-br/#agent-install)
+
+> Instale o AI Hub Community neste computador seguindo https://aihub.centurymin.com/ai-install.md. Verifique o download e preserve meus dados e configurações. Ajude-me a escolher um projeto, conecte este cliente e confira a resposta de transferência do MCP local.
+
 A primeira versão tem como alvo o Windows 11 x64. Windows 10, Windows em ARM, macOS, Linux e outros sistemas ainda não foram validados. Não há garantia de compatibilidade. O suporte técnico está previsto apenas para Windows 11 x64.
 
-[**Baixar para Windows · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe)
+[**Baixar para Windows · 0.3.1**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.1/AIHub-Community.exe)
 
-**0.3.0** · Abra o AI Hub pelo menu Iniciar. Para remover, acesse Configurações → Aplicativos → Aplicativos instalados → AI Hub Community → Desinstalar. Os dados do MyHub são mantidos por padrão.
+**0.3.1** · Abra o AI Hub pelo menu Iniciar. Para remover, acesse Configurações → Aplicativos → Aplicativos instalados → AI Hub Community → Desinstalar. Os dados do MyHub são mantidos por padrão.
 
 A partir da versão 0.2.7 para Windows, o AI Hub abre em uma janela própria. Clique em × para sair. Quando uma atualização estiver pronta, você pode instalá-la e reiniciar o aplicativo na hora ou deixar para depois.
 

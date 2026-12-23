@@ -1,8 +1,12 @@
 # AI Hub Community · Français
 
-[**Télécharger pour Windows · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+[**Installer avec une IA**](https://aihub.centurymin.com/fr/#agent-install)
 
-**0.3.0** · Ouvrez AI Hub depuis le menu Démarrer. Pour le supprimer, ouvrez Paramètres → Applications → Applications installées → AI Hub Community → Désinstaller. Les données MyHub sont conservées par défaut.
+> Installe AI Hub Community sur ce PC en suivant https://aihub.centurymin.com/ai-install.md. Vérifie le fichier téléchargé et conserve mes données et mes paramètres. Aide-moi à choisir le projet, connecte ce client et vérifie la réponse de passation du serveur MCP local.
+
+[**Télécharger pour Windows · 0.3.1**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.1/AIHub-Community.exe) · [**Démarrer à partir du code source**](../QUICKSTART.fr.md)
+
+**0.3.1** · Ouvrez AI Hub depuis le menu Démarrer. Pour le supprimer, ouvrez Paramètres → Applications → Applications installées → AI Hub Community → Désinstaller. Les données MyHub sont conservées par défaut.
 
 Depuis la version 0.2.7 pour Windows, AI Hub s’ouvre dans sa propre fenêtre. Cliquez sur × pour quitter. Lorsqu’une mise à jour est prête, vous pouvez l’installer et redémarrer immédiatement ou reporter l’installation.
 

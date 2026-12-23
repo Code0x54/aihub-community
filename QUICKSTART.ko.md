@@ -1,10 +1,14 @@
 [Windows · 한국어](docs/ko.md)
 
+[**AI에게 설치 맡기기**](https://aihub.centurymin.com/ko/#agent-install)
+
+> https://aihub.centurymin.com/ai-install.md 안내에 따라 이 PC에 AI Hub Community를 설치해 줘. 다운로드 파일을 검증하고 기존 데이터와 설정은 유지해. 프로젝트 선택을 도와주고 지금 쓰는 클라이언트에 연결한 뒤 로컬 MCP 인수인계 응답까지 확인해 줘.
+
 출시 대상은 Windows 11 x64입니다. Windows 10, Windows ARM, macOS, Linux 등은 미검증으로 호환성을 보장하지 않습니다. 기술지원은 Windows 11 x64에 한해 제공할 예정입니다.
 
-[**Windows용 다운로드 · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe)
+[**Windows용 다운로드 · 0.3.1**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.1/AIHub-Community.exe)
 
-**0.3.0** · 시작 메뉴에서 AI Hub를 여세요. 제거하려면 Windows 설정 → 앱 → 설치된 앱 → AI Hub Community → 제거를 선택하세요. 직접 삭제를 선택하지 않으면 MyHub 데이터는 PC에 남습니다.
+**0.3.1** · 시작 메뉴에서 AI Hub를 여세요. 제거하려면 Windows 설정 → 앱 → 설치된 앱 → AI Hub Community → 제거를 선택하세요. 직접 삭제를 선택하지 않으면 MyHub 데이터는 PC에 남습니다.
 
 Windows 0.2.7부터 전용 창이 열립니다. ×를 누르면 종료됩니다. 업데이트 알림에서 바로 설치하고 다시 시작하거나 나중에 적용할 수 있습니다.
 

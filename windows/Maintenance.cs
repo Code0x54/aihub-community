@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 // Compiled into both the installer and the existing signed desktop payload.
 // Never use a directory supplied by the registry as a recursive deletion target.
 partial class Community {
-    const string Release = "0.3.0";
+    const string Release = "0.3.1";
     const string ProgramsKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\";
     static string InstallId(string home) {
         using(var stream=new MemoryStream(Encoding.UTF8.GetBytes(home.ToUpperInvariant())))
@@ -14,6 +14,22 @@ partial class Community {
     }
     static string KeyName(string home){return ProgramsKey+"AIHubCommunity-"+InstallId(home);}
     static bool Same(string a,string b){return String.Equals(a,b,StringComparison.OrdinalIgnoreCase);}
+    static string SingleHome(string fallback){
+        string found=null;
+        using(var list=Registry.CurrentUser.OpenSubKey(ProgramsKey.TrimEnd('\\'))){
+            if(list==null)return fallback;
+            foreach(string name in list.GetSubKeyNames()){
+                if(!name.StartsWith("AIHubCommunity-",StringComparison.OrdinalIgnoreCase))continue;
+                using(var key=list.OpenSubKey(name)){
+                    string path=key.GetValue("InstallLocation") as string;
+                    if(path==null || !Same(KeyName(path),ProgramsKey+name) || found!=null)throw new InvalidDataException();
+                    Validate(path);
+                    found=path;
+                }
+            }
+        }
+        return found??fallback;
+    }
     static string StartPath(string dir){return EntryPath(dir,"Start.exe");}
     static void Validate(string home,bool retained=false) {
         CheckLocation(home);
@@ -65,15 +81,25 @@ partial class Community {
         }
         return true;
     }
+    const string CliText="@echo off\r\nsetlocal DisableDelayedExpansion\r\n\"%~dp0Python\\python.exe\" -I -B -X utf8 \"%~dp0desktop.py\" --cli %*\r\nexit /b %errorlevel%\r\n";
     static void Register(string dir,bool desktopLink) {
         Validate(dir);
         if(File.Exists(EntryPath(dir,".aihub-removing")))return;
         string start=StartPath(dir);
+        var cli=EntryPath(dir,"aihub.cmd");
+        if(File.Exists(cli) && File.ReadAllText(cli)!=CliText)throw new InvalidDataException();
+        if(!File.Exists(cli)){
+            using(var output=new FileStream(cli,FileMode.CreateNew,FileAccess.Write)){
+                var bytes=Encoding.ASCII.GetBytes(CliText);
+                output.Write(bytes,0,bytes.Length);
+            }
+        }
         using(var k=Registry.CurrentUser.CreateSubKey(KeyName(dir))) {
             string existing=k.GetValue("InstallLocation") as string;
             if(existing!=null && !Same(existing,dir))throw new IOException();
             k.SetValue("InstallLocation",dir);
             k.SetValue("UninstallString","\""+start+"\" --uninstall");
+            k.SetValue("QuietUninstallString","\""+start+"\" --quiet-uninstall");
             k.SetValue("DisplayIcon","\""+start+"\",0");
             k.SetValue("DisplayVersion",Release);
             k.SetValue("Publisher","Centurymin");
@@ -104,21 +130,38 @@ partial class Community {
     static int Maintenance(string[] args) {
         string here=AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\');
         if(args.Length==2 && args[1]=="--register"){Register(here,false);return 0;}
-        if(args.Length==2 && args[1]=="--uninstall"){
+        bool silent=args.Length==2 && args[1]=="--quiet-uninstall";
+        if(silent || (args.Length==2 && args[1]=="--uninstall")){
             Validate(here);
             if(!Owned(here))throw new IOException();
             // The bootstrapper must leave the install tree before its own removal.
             string tmp=Path.Combine(Path.GetTempPath(),"AIHub-Remove-"+Guid.NewGuid().ToString("N")+".exe");
             File.Copy(Application.ExecutablePath,tmp,false);
+            if(silent){
+                string id=Guid.NewGuid().ToString("N");
+                using(var done=new EventWaitHandle(false,EventResetMode.ManualReset,@"Local\AIHubDone-"+id))
+                using(var worker=Process.Start(new ProcessStartInfo(tmp,"--quiet-remove \""+here+"\" "+id){
+                    UseShellExecute=false,WorkingDirectory=Path.GetTempPath()})){
+                    while(!done.WaitOne(100))if(worker.HasExited)return worker.ExitCode;
+                    return 0;
+                }
+            }
             Process.Start(new ProcessStartInfo(tmp,"--remove-from \""+here+"\""){UseShellExecute=false,WorkingDirectory=Path.GetTempPath()});
             return 0;
         }
-        if(args.Length!=3 || args[1]!="--remove-from")return 2;
+        bool quiet=args.Length==4 && args[1]=="--quiet-remove" && Regex.IsMatch(args[3],"^[a-f0-9]{32}$");
+        if(!quiet && (args.Length!=3 || args[1]!="--remove-from"))return 2;
         string dir=args[2];
         Validate(dir);
         if(!Owned(dir) || Same(dir,here))throw new IOException();
         using(var own=File.OpenRead(Application.ExecutablePath))using(var target=File.OpenRead(StartPath(dir)))
             if(Digest(own)!=Digest(target))throw new IOException();
+        if(quiet){
+            using(var done=EventWaitHandle.OpenExisting(@"Local\AIHubDone-"+args[3])){
+                RemoveOwned(dir,false,done);
+            }
+            return 0;
+        }
         int index=Array.IndexOf(tags,System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
         if(index<0)index=Array.FindIndex(tags,x=>x.Split('-')[0]==System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName);
         return RemoveDialog(dir,catalog[Math.Max(0,index)])?0:1;
@@ -189,12 +232,16 @@ partial class Community {
             }catch(IOException){if(clock.Elapsed.TotalSeconds>18)throw;}
         }while(true);
     }
-    static void RemoveOwned(string dir,bool wipe) {
+    static void RemoveOwned(string dir,bool wipe,EventWaitHandle done=null) {
         Validate(dir,wipe && !Owned(dir) && !File.Exists(StartPath(dir)));
         using(var signal=new FileStream(EntryPath(dir,".aihub-removing"),FileMode.CreateNew,FileAccess.Write,FileShare.Read,1,FileOptions.DeleteOnClose)){
             WaitUntilIdle(dir);
             var list=new List<string>();
             foreach(string name in Payload)if(File.Exists(EntryPath(dir,name)))list.Add(name);
+            var cli=EntryPath(dir,"aihub.cmd");
+            if(File.Exists(cli) && File.ReadAllText(cli)==CliText)list.Add("aihub.cmd");
+            // Release the calling EXE only after the rest of the removal commits.
+            if(done!=null)list.Remove("Start.exe");
             foreach(string name in new[]{"python.nupkg","Python","wheels",".desktop-updates","Pro-024","MyHub/runtime"})
                 if(Directory.Exists(EntryPath(dir,name)) || File.Exists(EntryPath(dir,name)))list.Add(name);
             foreach(var path in Directory.GetDirectories(dir,"Previous-*")){
@@ -253,6 +300,21 @@ partial class Community {
             foreach(var sub in new[]{"ui","Notices/aihub_community-0.2.3-py3-none-any","Notices"}){
                 var p=EntryPath(dir,sub);
                 if(Directory.Exists(p)&&Directory.GetFileSystemEntries(p).Length==0)Directory.Delete(p);
+            }
+            if(done!=null){
+                // The caller's mapped image can remain locked briefly after exit.
+                done.Set();
+                for(int retry=0;;retry++){
+                    Thread.Sleep(120);
+                    try{
+                        using(var own=File.OpenRead(Application.ExecutablePath))
+                        using(var target=File.OpenRead(StartPath(dir)))
+                            if(Digest(own)!=Digest(target))throw new InvalidDataException();
+                        File.Delete(StartPath(dir));
+                        break;
+                    }catch(UnauthorizedAccessException){if(retry==80)throw;}
+                    catch(IOException){if(retry==80)throw;}
+                }
             }
         }
         if(wipe){

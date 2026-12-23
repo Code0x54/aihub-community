@@ -1,8 +1,12 @@
 # AI Hub Community · English
 
-[**Download for Windows · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+[**Install with AI**](https://aihub.centurymin.com/en/#agent-install)
 
-**0.3.0** · Open AI Hub from Start. To remove it, go to Settings → Apps → Installed apps → AI Hub Community → Uninstall. Your MyHub data stays on this PC unless you choose to delete it.
+> Follow https://aihub.centurymin.com/ai-install.md to install AI Hub Community on this PC. Verify the download and keep my data and settings. Help me choose a project and connect this client. Check the local MCP handoff.
+
+[**Download for Windows · 0.3.1**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.1/AIHub-Community.exe) · [**Start from source**](../README.md#developer-quick-start-in-powershell)
+
+**0.3.1** · Open AI Hub from Start. To remove it, go to Settings → Apps → Installed apps → AI Hub Community → Uninstall. Your MyHub data stays on this PC unless you choose to delete it.
 
 Windows 0.2.7 opens in its own window. Close it with ×. When an update is ready, install and restart now or choose Later.
 

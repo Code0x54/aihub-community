@@ -6,6 +6,12 @@
 
 [Windows 11 x64 download](https://github.com/Code0x54/aihub-community/releases/latest/download/AIHub-Community.exe) · [Run from source](#developer-quick-start-in-powershell)
 
+[**Install with an AI assistant**](https://aihub.centurymin.com/en/#agent-install) · [**한국어 설치 프롬프트**](https://aihub.centurymin.com/ko/#agent-install) · [Agent guide](ai-install.md)
+
+> Follow https://aihub.centurymin.com/ai-install.md to install AI Hub Community on this PC. Verify the download and keep my data and settings. Help me choose a project and connect this client. Check the local MCP handoff.
+
+WinGet ID **Centurymin.AIHubCommunity** is subject to catalog approval. The agent guide includes a checksum-verified GitHub fallback.
+
 Claude Code proposes a deployment. **What should Codex do if you say no?** Try both choices with sample data. The browser demo needs no install, account, or live AI model.
 
 [![Sample handoff showing how rejecting or approving a Claude Code proposal changes the next step for Codex.](docs/images/handoff-demo.gif)](https://aihub.centurymin.com/en/#demo)
@@ -29,7 +35,7 @@ For a client that supports custom remote MCP and OAuth, enter https://mcp.centur
 
 ![Create a project, open an example or restore a backup](docs/images/setup-en.png)
 
-**Windows 0.3.0.** Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
+**Windows 0.3.1.** Use **Settings → Apps → Installed apps → AI Hub Community → Uninstall**. AI Hub closes its windows for you. MyHub records, backups and MCP profiles stay on this PC by default. Reinstall in the same folder to reuse them. To erase that local MyHub folder, select the additional option and confirm a second time. External backups, connected services, the shared Windows billing credential and subscriptions are separate.
 
 Starting with the 0.2.7 Windows build, AI Hub opens in its own window using Microsoft Edge WebView2. Opening the shortcut twice brings the existing Community workspace forward. Close the window with × to exit. Sign-in, billing and cloud links can still open the default browser. If the runtime is unavailable, you can choose to continue in the browser.
 
@@ -117,4 +123,4 @@ Set `AIHUB_LANG` to `en`, `ko`, `ja`, `zh-CN`, `es`, `pt-BR`, `fr`, or `de` for 
 
 ## Windows runtime
 
-The Windows 0.3.0 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.
+The Windows 0.3.1 launcher embeds the Core, WinForms and x64 loader DLLs from [Microsoft.Web.WebView2 1.0.4402.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.4402.50). The build pins the NuGet archive SHA-256. The SDK LICENSE.txt and NOTICE.txt ship with the window executable and are extracted beside it under .desktop-updates/window-*. The Evergreen WebView2 Runtime is supplied separately by Microsoft.

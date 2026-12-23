@@ -1,10 +1,14 @@
 [Windows · 简体中文](docs/zh-CN.md)
 
+[**让 AI 帮你安装**](https://aihub.centurymin.com/zh-cn/#agent-install)
+
+> 请按照 https://aihub.centurymin.com/ai-install.md 在此电脑上安装 AI Hub Community。校验下载文件，保留已有数据和设置。请协助我选择项目，连接当前客户端并检查本地 MCP 的交接响应。
+
 首发目标为 Windows 11 x64。Windows 10、Windows ARM、macOS、Linux 等系统尚未验证，不保证兼容。计划仅为 Windows 11 x64 提供技术支持。
 
-[**下载 Windows 版 · 0.3.0**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.0/AIHub-Community.exe)
+[**下载 Windows 版 · 0.3.1**](https://github.com/Code0x54/aihub-community/releases/download/v0.3.1/AIHub-Community.exe)
 
-**0.3.0** · 从开始菜单打开 AI Hub。要卸载，请选择设置 → 应用 → 已安装的应用 → AI Hub Community → 卸载。默认保留 MyHub 数据。
+**0.3.1** · 从开始菜单打开 AI Hub。要卸载，请选择设置 → 应用 → 已安装的应用 → AI Hub Community → 卸载。默认保留 MyHub 数据。
 
 从 Windows 版 0.2.7 起，应用会在独立窗口中打开。点击 × 即可退出。收到更新通知时，可以立即安装并重启，也可以稍后更新。
 

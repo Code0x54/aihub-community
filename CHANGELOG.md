@@ -1,5 +1,11 @@
 # Changes
 
+## 0.3.1 · Install with an AI assistant
+
+- Install or repair with the Windows EXE and --silent. The installer detects a single registered copy. Unattended removal keeps MyHub.
+- Use aihub.cmd in the installation folder to set up project-specific Codex and Claude Code profiles. Check five local MCP tools and handoff independently of model sign-in.
+- [Copy a prompt](https://aihub.centurymin.com/en/#agent-install) or [read the agent guide](https://aihub.centurymin.com/ai-install.md). WinGet availability depends on Microsoft catalog approval.
+
 ## 0.3.0 · Guided setup and Windows removal
 
 - Installation, progress, completion and maintenance have separate controls. Skip the first-run guide or resume it from your workspace.
